@@ -1,0 +1,2465 @@
+﻿# Additions
+
+99950001 = { # Melun/Chailly
+	name = "Adam"
+	dynasty = ps_dynasty_melun
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_diplomacy_3
+	
+	1033.1.1 = {
+		birth = "1033.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}	
+	1099.1.1 = {
+		death = "1099.1.1"
+	}
+}
+
+99950002 = { # Thibaud de Montmorency Connétable de France
+	name = "Thibaud"
+	dynasty = 5073 # Montmorency
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_martial_3
+	
+	1031.1.1 = {
+		birth = "1031.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}	
+	1099.1.1 = {
+		death = "1099.1.1"
+	}
+}
+
+99950003 = { # Lisiard de Beaumont
+	name = "Lisiard"
+	dynasty = ps_dynasty_beaumont_gatinais
+
+	religion = "catholic"
+	culture = french
+
+	father = 99950009	
+	
+	1045.1.1 = {
+		birth = "1045.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1099.1.1 = {
+		death = "1099.1.1"
+	}
+}
+
+99950004 = { # Geoffroy de Poissy
+	name = "Geoffroy"
+	dynasty = ps_dynasty_poissy
+
+	religion = "catholic"
+	culture = french
+
+	1040.1.1 = {
+		birth = "1040.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1099.1.1 = {
+		death = "1099.1.1"
+	}
+}
+
+99950005 = { # Raoul II le Bouteiller de Senlis
+	name = "Raoul"
+	dynasty = ps_dynasty_bouteiller_senlis
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_stewardship_3
+	
+	1040.1.1 = {
+		birth = "1040.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}	
+	1099.1.1 = {
+		death = "1099.1.1"
+	}
+}
+
+99950006 = { # Arnoul de Vierzon
+	name = "Arnoul"
+	dynasty = ps_dynasty_vierzon
+
+	religion = "catholic"
+	culture = french
+
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+		# TODO or holder of b_vierzon
+	}		
+	1108.1.1 = {
+		death = "1108.1.1"
+	}
+}
+
+99950007 = { # Pierre Hideux de Chambly
+	name = "Pierre"
+	dynasty = ps_dynasty_chambly
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_diplomacy_3
+	
+	1031.1.1 = {
+		birth = "1031.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950008 = { # Raoul Mauvoisin
+	name = "Raoul"
+	dynasty = ps_dynasty_mauvoisin
+
+	religion = "catholic"
+	culture = french
+
+	1033.1.1 = {
+		birth = "1033.1.1"
+	}
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950009 = { # Ansoud III le Riche (Ansoud de Paris)
+	name = "Ansoud"
+	dynasty = ps_dynasty_le_riche
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_stewardship_3
+	
+	1020.1.1 = {
+		birth = "1020.1.1"
+	}
+	1060.1.1 = {
+		effect = {
+			set_relation_friend = { reason = friend_generic_history target = character:214 } # Councillor of King Philippe
+		}
+	}	
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950010 = { # Pierre de Maule
+	name = "Pierre"
+	dynasty = ps_dynasty_le_riche
+
+	religion = "catholic"
+	culture = french
+
+	father = 99950009		
+	
+	1043.1.1 = {
+		birth = "1043.1.1"
+	}	
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1101.1.1 = {
+		death = "1101.1.1"
+	}
+}
+
+99950011 = { # Guitier de Dampierre
+	name = "Guitier"
+	dynasty = 92 # Dampierre
+
+	religion = "catholic"
+	culture = french
+
+	1025.1.1 = {
+		birth = "1025.1.1"
+	}	
+	1066.1.1 = {
+		employer = 394 # Thibaud de Blois
+	}		
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950012 = { # Deodat de Trainel
+	name = "Deodat"
+	dynasty = ps_dynasty_trainel
+
+	religion = "catholic"
+	culture = french
+
+	1028.1.1 = {
+		birth = "1028.1.1"
+	}	
+	1066.1.1 = {
+		employer = 394 # Thibaud de Blois
+	}		
+	1079.1.1 = {
+		death = "1079.1.1"
+	}
+}
+
+99950013 = { # Clarembaud de Chappes
+	name = "Clarembaud"
+	dynasty = ps_dynasty_chappes
+
+	religion = "catholic"
+	culture = french
+	
+	1021.1.1 = {
+		birth = "1021.1.1"
+	}	
+	1066.1.1 = {
+		employer = 394 # Thibaud de Blois
+	}		
+	1081.1.1 = {
+		death = "1081.1.1"
+	}
+}
+
+99950014 = { # Raynaud/Renaud (Raginaldus) de Mont Saint Jean
+	name = "Raynaud"
+	dynasty = ps_dynasty_mont_saint_jean
+
+	religion = "catholic"
+	culture = french
+
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}
+	1066.1.1 = {
+		employer = 210 # Duke Robert de Bourgogne
+	}
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950015 = { # Gérard de Grancey
+	name = "GE_rard"
+	dynasty = ps_dynasty_grancey
+
+	religion = "catholic"
+	culture = french
+
+	1027.1.1 = {
+		birth = "1027.1.1"
+	}
+	1066.1.1 = {
+		employer = 210 # Duke Robert de Bourgogne
+	}
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950016 = { # Aymon de Tilchâtel
+	name = "Aymon"
+	dynasty = ps_dynasty_tilchatel
+
+	religion = "catholic"
+	culture = french
+
+	1010.1.1 = {
+		birth = "1010.1.1"
+	}
+	1066.1.1 = {
+		employer = 210 # Duke Robert de Bourgogne
+	}
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950017 = { # Josserand de Brancion
+	name = "Josserand"
+	dynasty = ps_dynasty_brancion
+
+	religion = "catholic"
+	culture = french
+
+	1024.1.1 = {
+		birth = "1024.1.1"
+	}
+	1066.1.1 = {
+		employer = 210 # Duke Robert de Bourgogne
+	}
+	1094.1.1 = {
+		death = "1094.1.1"
+	}
+}
+
+99950018 = { # Thibaud de Sennecey
+	name = "Thibaud"
+	dynasty = ps_dynasty_sennecey
+
+	religion = "catholic"
+	culture = french
+
+	1038.1.1 = {
+		birth = "1038.1.1"
+	}
+	1066.1.1 = {
+		employer = 210 # Duke Robert de Bourgogne
+	}
+	1113.1.1 = {
+		death = "1113.1.1"
+	}
+}
+
+99950019 = { # Rostain de Sabran
+	name = "Rostain"
+	dynasty = 5019 # Sabran
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_martial_3
+	
+	1020.1.1 = {
+		birth = "1020.1.1"
+	}
+	1066.1.1 = {
+		employer = 336 # Toulouse
+	}
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950020 = { # Bertrand de Venasque
+	name = "Bertrand"
+	dynasty = ps_dynasty_venasque
+
+	religion = "catholic"
+	culture = occitan
+
+	1030.1.1 = {
+		birth = "1030.1.1"
+	}
+	1066.1.1 = {
+		employer = 32534 # Venaissin
+	}
+	1084.1.1 = {
+		death = "1084.1.1"
+	}
+}
+
+99950021 = { # Rostain d'Agoult
+	name = "Rostain"
+	dynasty = ps_dynasty_agoult
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_martial_3
+
+	father = 99950100 # Guillaume d'Apt	
+	
+	1025.1.1 = {
+		birth = "1025.1.1"
+	}
+	1060.1.1 = {
+		add_spouse = 99950092 # Gisèle de Nice
+	}	
+	1066.1.1 = {
+		employer = 40802 # Forcalquier
+	}
+	1078.1.1 = {
+		death = "1078.1.1"
+	}
+}
+
+99950022 = { # Guillaume II Vicomte de Marseille
+	name = "Guillaume"
+	dynasty = 13104 # Marseille
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_martial_2
+	
+	1005.1.1 = {
+		birth = "1005.1.1"
+	}
+	1050.1.1 = {
+		death = "1050.1.1"
+	}
+}
+
+99950023 = { # Guillaume III Vicomte de Marseille
+	name = "Guillaume"
+	dynasty = 13104
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_martial_3
+	father = 99950022
+	
+	1025.1.1 = {
+		birth = "1025.1.1"
+	}
+	1066.1.1 = {
+		employer = 420 # Provence
+	}
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950024 = { # Hugues, count of Valence
+	name = "Hugues"
+	dynasty = ps_dynasty_adhemar
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_diplomacy_3
+	
+	1015.1.1 = {
+		birth = "1015.1.1"
+	}
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950025 = { # Guillaume-Hugues, lord of Monteil
+	name = "Guillaume-Hugues"
+	dynasty = ps_dynasty_adhemar
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950024
+	
+	trait = education_martial_3
+	
+	1042.1.1 = {
+		birth = "1042.1.1"
+	}
+	1066.1.1 = {
+		employer = 32534 # Comtat
+	}
+	1130.1.1 = {
+		death = "1130.1.1"
+	}
+}
+
+99950026 = { # Adhémar, bishop of Le Puy 1082
+	name = "AdhE_mar"
+	dynasty = ps_dynasty_adhemar
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_learning_4
+	father = 99950024
+	
+	1045.1.1 = {
+		birth = "1045.1.1"
+	}
+	1066.1.1 = {
+		employer = 32534 # Comtat
+	}
+	1098.1.8 = {
+		death = "1098.1.8" # Antioch
+	}
+}
+
+99950027 = { # Dragonet de Mondragon
+	name = "Dragonet"
+	dynasty = ps_dynasty_mondragon
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_martial_3
+	
+	1042.1.1 = {
+		birth = "1042.1.1"
+	}
+	1066.1.1 = {
+		employer = 32534 # Comtat
+	}
+	1110.1.1 = {
+		death = "1110.1.1"
+	}
+}
+
+99950028 = { # Pierre d'Aups
+	name = "Pierre"
+	dynasty = ps_dynasty_aups
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950097
+	
+	1046.1.1 = {
+		birth = "1046.1.1"
+	}
+	1066.1.1 = {
+		employer = 420 # Provence
+	}
+	1110.1.1 = {
+		death = "1110.1.1"
+	}
+}
+
+99950029 = { # Guillaume de Briançon
+	name = "Guillaume"
+	dynasty = ps_dynasty_briancon
+
+	religion = "catholic"
+	culture = french
+	
+	1037.1.1 = {
+		birth = "1037.1.1"
+	}
+	1066.1.1 = {
+		employer = 1182 # Savoie
+	}
+	1099.1.1 = {
+		death = "1099.1.1"
+	}
+}
+
+99950030 = { # Louis de Faucigny
+	name = "Louis"
+	dynasty = 8687 # Faucigny
+
+	religion = "catholic"
+	culture = french
+	
+	1025.1.1 = {
+		birth = "1025.1.1"
+	}
+	1066.1.1 = {
+		employer = 20292 # Genève
+		# TODO holder of b_faucigny
+	}
+	1083.1.1 = {
+		death = "1083.1.1"
+	}
+}
+
+99950031 = { # Eudes, Vicomte de Corbeil
+	name = "Eudes"
+	dynasty = ps_dynasty_corbeil
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_diplomacy_3	
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}	
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950032 = { # Siboud de Clermont
+	name = "Siboud"
+	dynasty = ps_dynasty_clermont
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_diplomacy_3
+	
+	1024.1.1 = {
+		birth = "1024.1.1"
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1094.1.1 = {
+		death = "1094.1.1"
+	}
+}
+
+99950033 = { # Bornon de Bressieux
+	name = "Bornon"
+	dynasty = ps_dynasty_bressieux
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_martial_2
+	
+	1027.1.1 = {
+		birth = "1027.1.1"
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1088.1.1 = {
+		death = "1088.1.1"
+	}
+}
+
+99950034 = { # François Bérenger
+	name = "FranC_ois"
+	dynasty = ps_dynasty_royans
+
+	religion = "catholic"
+	culture = french
+	
+	1024.1.1 = {
+		birth = "1024.1.1"
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950035 = { # Artaud de Roussillon
+	name = "Artaud"
+	dynasty = ps_dynasty_roussillon
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_martial_3
+	
+	1019.1.1 = {
+		birth = "1019.1.1"
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950036 = { # Robert de Beynes
+	name = "Robert"
+	dynasty = ps_dynasty_beynes
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_martial_3
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 214 # King Philippe
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950037 = { # Guigues de Tullins
+	name = "Guigues"
+	dynasty = ps_dynasty_tullins
+
+	religion = "catholic"
+	culture = french
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+# 99950038 TODO
+
+99950039 = { # Silvion de Clérieux
+	name = "Silvion"
+	dynasty = ps_dynasty_clerieux
+
+	religion = "catholic"
+	culture = french
+	
+	trait = education_diplomacy_3
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950040 = { # Isoard de Mison, comte de Die
+	name = "Isoard"
+	dynasty = ps_dynasty_die
+
+	religion = "catholic"
+	culture = french
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 40462 # Albon-Viennois
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950041 = { # Foulques de Pontevès
+	name = "Foulques"
+	dynasty = ps_dynasty_ponteves
+
+	religion = "catholic"
+	culture = occitan
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 420 # Provence (ou Forcalquier)
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950042 = { # Laugier de Vence
+	name = "Laugier"
+	dynasty = ps_dynasty_vence
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_diplomacy_3
+	
+	990.1.1 = {
+		birth = "990.1.1"
+	}		
+	1055.1.1 = {
+		death = "1055.1.1"
+	}
+}
+
+99950043 = { # Guillaume de Mornas (Venasque-Mornas)
+	name = "Guillaume"
+	dynasty = ps_dynasty_mornas
+
+	religion = "catholic"
+	culture = occitan
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 32534 # Comtat
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950044 = { # Ripert de Mévouillon
+# Ideally he should be connected to the Nice-Orange characters as he is a cousin of the count of Orange (descending from Laugier de Vence's brother Pons)
+	name = "Ripert"
+	dynasty = ps_dynasty_mevouillon # Orange-Mevouillon (ancestors of Nice-Orange, Mondragon & Venasque-Mornas)
+
+	religion = "catholic"
+	culture = occitan
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 32534 # Comtat
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950045 = { # Bermond de Sauve
+	name = "Bermond"
+	dynasty = 5103 # Sauve/Anduze
+
+	religion = "catholic"
+	culture = occitan
+	
+	trait = education_martial_3
+	
+	1016.1.1 = {
+		birth = "1016.1.1"
+	}	
+	1066.1.1 = {
+		employer = 336 # Toulouse
+	}		
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950046 = { # Raymond de Posquières
+	name = "Raymond"
+	dynasty = ps_dynasty_uzes # Posquières/Uzès
+
+	religion = "catholic"
+	culture = occitan
+	
+	1033.1.1 = {
+		birth = "1033.1.1"
+	}
+	1066.1.1 = {
+		employer = 336 # Toulouse
+	}		
+	1096.1.1 = {
+		death = "1096.1.1"
+	}
+}
+
+99950047 = { # Bernard de Beaufort
+	name = "Bernard"
+	dynasty = ps_dynasty_beaufort
+
+	religion = "catholic"
+	culture = french
+	
+	1018.1.1 = {
+		birth = "1018.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1182 # Savoie
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950048 = { # Othon de Blonay
+	name = "Othon"
+	dynasty = ps_dynasty_blonay
+
+	religion = "catholic"
+	culture = french
+	
+	1021.1.1 = {
+		birth = "1021.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1182 # Savoie
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950049 = { # Adalbert de Grandson
+	name = "Adalbert"
+	dynasty = 1029990 # Grandson
+
+	religion = "catholic"
+	culture = french
+	
+	1020.1.1 = {
+		birth = "1020.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950050 = { # Guifred de Miolans
+	name = "Geoffroy"
+	dynasty = ps_dynasty_miolans
+
+	religion = "catholic"
+	culture = french
+	
+	1024.1.1 = {
+		birth = "1024.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1182 # Savoie
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950051 = { # Humbert d'Arvillard
+	name = "Humbert"
+	dynasty = ps_dynasty_arvillard
+
+	religion = "catholic"
+	culture = french
+	
+	1028.1.1 = {
+		birth = "1028.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1182 # Savoie
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950052 = { # Aymon d'Allinges
+	name = "Aymon"
+	dynasty = ps_dynasty_allinges
+
+	religion = "catholic"
+	culture = french
+	
+	1026.1.1 = {
+		birth = "1026.1.1" # TODO
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950053 = { # Hugues de Ternier
+	name = "Hugues"
+	dynasty = ps_dynasty_ternier
+
+	religion = "catholic"
+	culture = french
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950054 = { # Othon de Compey
+	name = "Othon"
+	dynasty = ps_dynasty_compey
+
+	religion = "catholic"
+	culture = french
+	
+	1019.1.1 = {
+		birth = "1019.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950055 = { # Aymon de Duyn
+	name = "Aymon"
+	dynasty = ps_dynasty_duyn
+
+	religion = "catholic"
+	culture = french
+	
+	1021.1.1 = {
+		birth = "1021.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950056 = { # Manasses de Coligny
+	name = "Manasses"
+	dynasty = ps_dynasty_coligny
+
+	religion = "catholic"
+	culture = french
+	
+	1017.1.1 = {
+		birth = "1017.1.1"
+	}	
+	1066.1.1 = {
+		employer = 280 # Ivrée-Bourgogne
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950057 = { # Ulrich de Baugé
+	name = "Ulrich"
+	dynasty = ps_dynasty_bauge
+
+	religion = "catholic"
+	culture = french
+	
+	1020.1.1 = {
+		birth = "1020.1.1"
+	}	
+	1066.1.1 = {
+		employer = 280 # Ivrée-Bourgogne
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950058 = { # Hugues de Thoire
+	name = "Hugues"
+	dynasty = ps_dynasty_thoire
+
+	religion = "catholic"
+	culture = french
+	
+	1031.1.1 = {
+		birth = "1031.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20290 # Lyon
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950059 = { # Gérard de Grailly
+	name = "GE_rard"
+	dynasty = ps_dynasty_grailly
+
+	religion = "catholic"
+	culture = french
+	
+	1024.1.1 = {
+		birth = "1024.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950060 = { # Amalric de Mont
+	name = "Amalric"
+	dynasty = ps_dynasty_mont
+
+	religion = "catholic"
+	culture = french
+	
+	1029.1.1 = {
+		birth = "1029.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950061 = { # Ulrich de Cossonay
+	name = "Ulrich"
+	dynasty = ps_dynasty_cossonay
+
+	religion = "catholic"
+	culture = french
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}	
+	1066.1.1 = {
+		employer = 20292 # Genève
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950062 = { # Boniface de Castellane
+	name = "Boniface"
+	dynasty = ps_dynasty_castellane
+
+	religion = "catholic"
+	culture = occitan
+	
+	1030.1.1 = {
+		birth = "1030.1.1"
+	}	
+	1066.1.1 = {
+		employer = 420 # Provence
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950063 = { # Guillaume Féraud, seigneur de Thorame
+	name = "Guillaume"
+	dynasty = ps_dynasty_feraud
+
+	religion = "catholic"
+	culture = occitan
+	
+	1035.1.1 = {
+		birth = "1035.1.1"
+	}	
+	1066.1.1 = {
+		employer = 420 # Provence
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950064 = { # Guillaume Artaud, seigneur d'Aix-en-Diois
+	name = "Guillaume"
+	dynasty = ps_dynasty_artaud
+
+	religion = "catholic"
+	culture = occitan
+	
+	1031.1.1 = {
+		birth = "1031.1.1"
+	}	
+	1066.1.1 = {
+		employer = 40462 # Die
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950065 = { # Armand de Polignac
+	name = "Armand"
+	dynasty = ps_dynasty_polignac
+
+	religion = "catholic"
+	culture = occitan
+	
+	1023.1.1 = {
+		birth = "1023.1.1"
+	}	
+	1066.1.1 = {
+		employer = 10040 # Velay
+	}		
+	1085.1.1 = {
+		death = "1085.1.1"
+	}
+}
+
+99950066 = { # Roger d'Arnes
+	name = "Roger"
+	dynasty = ps_dynasty_arnes
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3	
+	
+	972.1.1 = {
+		birth = "972.1.1"
+	}		
+	1043.1.1 = {
+		death = "1043.1.1" # (1023) because of Turgis' 1035 birth date
+	}
+}
+
+99950067 = { # Anger d'Arnes
+	name = "Anger"
+	dynasty = ps_dynasty_arnes
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950066	
+	
+	1038.1.1 = {
+		birth = "1038.1.1" # Younger than Turgis
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1104.1.1 = {
+		death = "1104.1.1"
+	}
+}
+
+99950068 = { # Robert fitz Anger
+	name = "Robert"
+	dynasty = ps_dynasty_filangeri
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950067
+	
+	1054.1.1 = {
+		birth = "1054.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1115.1.1 = {
+		death = "1115.1.1"
+	}
+}
+
+99950069 = { # Guillaume fitz Anger
+	name = "Guillaume"
+	dynasty = ps_dynasty_filangeri
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950067
+	
+	1055.1.1 = {
+		birth = "1055.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1115.1.1 = {
+		death = "1115.1.1"
+	}
+}
+
+99950070 = { # Roger fitz Anger
+	name = "Roger"
+	dynasty = ps_dynasty_filangeri
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950067
+	
+	1057.1.1 = {
+		birth = "1057.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1115.1.1 = {
+		death = "1115.1.1"
+	}
+}
+
+99950071 = { # Tancrède fitz Anger
+	name = "Tancrede"
+	dynasty = ps_dynasty_filangeri
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950067
+	
+	1058.1.1 = {
+		birth = "1058.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1085.1.1 = {
+		death = "1104.1.1"
+	}
+}
+
+99950072 = { # Guimond de Moulins
+	name = "Guimond"
+	dynasty = ps_dynasty_moulins
+
+	religion = "catholic"
+	culture = norman
+	
+	1012.1.1 = {
+		birth = "1012.1.1"
+	}	
+	1066.1.1 = {
+		employer = 140 # Normandie
+	}		
+	1082.1.1 = {
+		death = "1082.1.1"
+	}
+}
+
+99950073 = { # Raoul de Moulins, comte de Boiano
+	name = "Raoul"
+	dynasty = ps_dynasty_moulins
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950072
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1092.1.1 = {
+		death = "1092.1.1"
+	}
+}
+
+99950074 = { # Guimond II
+	name = "Guimond"
+	dynasty = ps_dynasty_moulins
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950072	
+	
+	1034.1.1 = {
+		birth = "1034.1.1"
+	}	
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1095.1.1 = {
+		death = "1095.1.1"
+	}
+}
+
+99950075 = { # Guillaume de Montreuil
+	name = "Guillaume"
+	dynasty = ps_dynasty_giroie
+
+	religion = "catholic"
+	culture = norman
+	
+	1004.1.1 = {
+		birth = "1004.1.1"
+	}	
+	1057.5.2 = {
+		death = "1057.5.2" # Gaeta
+	}
+}
+
+99950076 = { # Arnaud Giroie
+	name = "Arnaud"
+	dynasty = ps_dynasty_giroie
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950075	
+	
+	1024.1.1 = {
+		birth = "1024.1.1"
+	}		
+	1065.1.1 = {
+		death = "1065.1.1"
+	}
+}
+
+99950077 = { # Guillaume Giroie, duc de Gaeta 1064
+	name = "Guillaume"
+	dynasty = ps_dynasty_giroie
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950075	
+	
+	1028.1.1 = {
+		birth = "1028.1.1"
+	}	
+	1064.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1068.1.1 = {
+		death = "1068.1.1"
+	}
+}
+
+99950078 = { # Guillaume Giroie, son of Arnaud, first served king Philippe then went to Apulia
+	name = "Guillaume"
+	dynasty = ps_dynasty_giroie
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950076	
+	
+	1046.1.1 = {
+		birth = "1046.1.1"
+	}	
+	1066.1.1 = {
+		employer = 214 # France
+	}		
+	1120.1.1 = {
+		death = "1120.1.1"
+	}
+}
+
+99950079 = { # Thurstan de Bastembourg
+	name = "Thurstan"
+	dynasty = ps_dynasty_bricquebec
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	
+	995.1.1 = {
+		birth = "995.1.1"
+	}		
+	1050.1.1 = {
+		death = "1050.1.1"
+	}
+}
+
+99950080 = { # Guillaume Bertand de Bricquebec
+	name = "Guillaume"
+	dynasty = ps_dynasty_bricquebec
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_2
+	father = 99950079 # Thurstan	
+	
+	1012.1.1 = {
+		birth = "1012.1.1"
+	}		
+	1089.1.1 = {
+		death = "1089.1.1" # last mention
+	}
+}
+
+99950081 = { # Hugues de Montfort
+	name = "Hugues"
+	dynasty = ps_dynasty_montfort_risle
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950079 # Thurstan	
+	
+	1015.1.1 = {
+		birth = "1015.1.1"
+	}		
+	1045.1.1 = {
+		death = "1045.1.1"
+	}
+}
+
+99950082 = { # Robert le Torz Bertrand
+	name = "Robert"
+	dynasty = ps_dynasty_bricquebec
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950080 # Guillaume I Bertrand	
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950083 = { # Hugues II de Montfort
+	name = "Hugues"
+	dynasty = ps_dynasty_montfort_risle
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950081 # Hugues I	
+	
+	1035.1.1 = {
+		birth = "1035.1.1"
+	}		
+	1088.1.1 = {
+		death = "1088.1.1"
+	}
+}
+
+# Married sister of Guillaume Giroie 99950075
+99950084 = { # Roger du Merle, seigneur du Merle-Raoul (Merlerault)
+	name = "Roger"
+	dynasty = ps_dynasty_merle
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	
+	1010.1.1 = {
+		birth = "1010.1.1"
+	}		
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950085 = { # Raoul du Merle
+	name = "Raoul"
+	dynasty = ps_dynasty_merle
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950084
+	
+	1030.1.1 = {
+		birth = "1030.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950086 = { # Guillaume du Merle
+	name = "Guillaume"
+	dynasty = ps_dynasty_merle
+
+	religion = "catholic"
+	culture = norman
+	
+	trait = education_martial_3
+	father = 99950084
+	
+	1035.1.1 = {
+		birth = "1035.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950087 = { # Geoffroy Ridel, duc Gaeta 1067
+	name = "Geoffroy"
+	dynasty = ps_dynasty_ridel
+
+	religion = "catholic"
+	culture = norman # Although possibly from Touraine
+	
+	1031.1.1 = {
+		birth = "1031.1.1"
+	}		
+	1066.1.1 = {
+		employer = 1128 # Sicily
+	}		
+	1084.1.1 = {
+		death = "1084.1.1"
+	}
+}
+
+99950088 = { # Renaud Ridel
+	name = "Renaud"
+	dynasty = ps_dynasty_ridel
+
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950087 # Geoffroy Ridel
+	
+	1050.1.1 = {
+		birth = "1050.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950089 = { # Raimbaud de Nice-Orange
+# We'll pretend the game's count of Orange (Rainaut) is his last son Bertrand, the historical count of Orange ca 1066
+# and introduce several of his seven known children
+	name = "Raimbaud"
+	dynasty = ps_dynasty_vence
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950042 # Laugier de Vence
+	
+	1012.1.1 = {
+		birth = "1012.1.1"
+	}		
+	1062.1.1 = {
+		death = "1062.1.1"
+	}
+}
+
+99950090 = { # Laugier de Nice
+	name = "Laugier"
+	dynasty = ps_dynasty_vence
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950089 # Raimbaud de Nice
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950091 = { # Rostain de Nice
+	name = "Rostain"
+	dynasty = ps_dynasty_vence
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950089 # Raimbaud de Nice
+	
+	1035.1.1 = {
+		birth = "1035.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950092 = { # Gisèle de Nice wife of Rostain d'Agoult
+	name = "Gisela"
+	dynasty = ps_dynasty_vence
+	female = yes
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950089 # Raimbaud de Nice
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950093 = { # Amic de Nice
+	name = "Amic"
+	dynasty = ps_dynasty_vence
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950089 # Raimbaud de Nice
+	
+	1038.1.1 = {
+		birth = "1038.1.1"
+	}		
+	1100.1.1 = {
+		death = "1100.1.1"
+	}
+}
+
+99950094 = { # Raimbaud comte d'Orange ca 1080
+	name = "Raimbaud"
+	dynasty = 7248 # Orange
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 32534 # Rainaut (aka Bertrand)
+	
+	1062.1.1 = {
+		birth = "1062.1.1" # About as old as we can make him
+	}		
+	1120.1.1 = {
+		death = "1120.1.1"
+	}
+}
+
+99950095 = { # Pierre-Bermond de Sauve
+	name = "Pierre-Bermond"
+	dynasty = 5103 # Sauve/Anduze
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950045 # Bermond de Sauve
+	
+	1038.1.1 = {
+		birth = "1038.1.1"
+	}	
+	1066.1.1 = {
+		employer = 336 # Toulouse
+	}		
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950096 = { # Bernard d'Anduze
+	name = "Bernard"
+	dynasty = 5103 # Sauve/Anduze
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950045 # Bermond de Sauve	
+	
+	1042.1.1 = {
+		birth = "1042.1.1"
+	}	
+	1066.1.1 = {
+		employer = 336 # Toulouse
+	}		
+	1083.1.1 = {
+		death = "1083.1.1"
+	}
+}
+
+99950097 = { # Blacas d'Aups
+	name = "Blacas"
+	dynasty = ps_dynasty_aups
+
+	religion = "catholic"
+	culture = occitan
+	
+	1020.1.1 = {
+		birth = "1020.1.1"
+	}
+	1065.1.1 = {
+		death = "1065.1.1"
+	}
+}
+
+99950098 = { # Guy de Fos
+	name = "Guy"
+	dynasty = ps_dynasty_fos
+
+	religion = "catholic"
+	culture = occitan
+	
+	1026.1.1 = {
+		birth = "1026.1.1"
+	}
+	1066.1.1 = {
+		employer = 420 # Provence
+	}
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950099 = { # Amiel de Fos
+	name = "Amiel"
+	dynasty = ps_dynasty_fos
+
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950098 # Guy, seigneur de Fos ca 1060
+	
+	1044.1.1 = {
+		birth = "1044.1.1"
+	}
+	1066.1.1 = {
+		employer = 420 # Provence
+	}
+	1094.1.1 = {
+		death = "1094.1.1"
+	}
+}
+
+99950100 = { # Guillaume d'Apt
+	name = "Guillaume"
+	dynasty = ps_dynasty_apt # Apt-Agoult
+
+	religion = "catholic"
+	culture = occitan
+	
+	995.1.1 = {
+		birth = "995.1.1"
+	}
+	1045.1.1 = {
+		death = "1045.1.1"
+	}
+}
+
+99950101 = { # Inauris d'Apt
+	name = "Inauris"
+	dynasty = ps_dynasty_apt # Apt-Agoult
+	female = yes
+	
+	religion = "catholic"
+	culture = occitan
+	
+	father = 99950100
+	
+	1026.1.1 = {
+		birth = "1026.1.1"
+	}
+	1040.1.1 = {
+		add_spouse = 40472 # Hugues des Baux
+	}		
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950102 = { # Hamon de Dinan
+	name = "Hamon"
+	dynasty = 309 # Dinan
+	
+	religion = "catholic"
+	culture = breton
+	
+	1000.1.1 = {
+		birth = "1000.1.1"
+	}
+	1050.1.1 = {
+		death = "1050.1.1"
+	}
+}
+
+99950103 = { # Joscelin de Dinan
+	name = "Iocilin"
+	dynasty = 309 # Dinan
+	
+	religion = "catholic"
+	culture = breton
+	
+	father = 99950102
+	
+	1026.1.1 = {
+		birth = "1026.1.1"
+	}
+	1066.1.1 = {
+		employer = 346 # Penthièvre
+	}	
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950104 = { # Riwallon de Dinan/de Dol
+	name = "Riwallon"
+	dynasty = ps_dynasty_dol
+	
+	religion = "catholic"
+	culture = breton
+	
+	father = 99950102
+	
+	1028.1.1 = {
+		birth = "1028.1.1"
+	}
+	1060.1.1 = {
+		add_spouse = 99950105 # Eremburge de Breteuil
+	}		
+	1066.1.1 = {
+		employer = 348 # Brittany
+	}	
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950105 = { # Eremburge de Breteuil
+	name = "Eremburga"
+	dynasty = 561 # Le Puiset (should be Breteuil)
+	female = yes
+	
+	religion = "catholic"
+	culture = french
+	
+	father = 90058 # Erard de Breteuil
+	# mother Eremburge de Sours
+	
+	1037.1.1 = {
+		birth = "1037.1.1"
+	}
+	1066.1.1 = {
+		employer = 348 # Brittany
+	}	
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950106 = { # Baudry de Clisson fl 1060-1080
+	name = "Baudry"
+	dynasty = ps_dynasty_clisson
+	
+	religion = "catholic"
+	culture = french
+	
+	1035.1.1 = {
+		birth = "1035.1.1"
+	}
+	1066.1.1 = {
+		employer = 348 # Brittany
+	}	
+	1080.1.1 = {
+		death = "1080.1.1"
+	}
+}
+
+99950107 = { # Meen de Fougères fl 1055-1080
+	name = "Meen"
+	dynasty = ps_dynasty_fougeres
+	
+	religion = "catholic"
+	culture = breton
+	
+	father = 99950108 # Alfred
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}
+	
+	1066.1.1 = {
+		employer = 348 # Brittany
+	}	
+	1089.1.1 = {
+		death = "1089.1.1"
+	}
+}
+
+99950108 = { # Alfred de Fougères
+	name = "Alfred"
+	dynasty = ps_dynasty_fougeres
+	
+	religion = "catholic"
+	culture = breton
+
+	father = 91249 # Meen de Rennes
+	
+	970.1.1 = {
+		birth = "970.1.1"
+	}
+	1048.1.1 = {
+		death = "1048.1.1"
+	}
+}
+
+99950109 = { # Robert de Vitré fl 1040-1090
+	name = "Robert"
+	dynasty = 310 # Vitré
+	
+	religion = "catholic"
+	culture = breton
+
+	father = 99950110 # Triscan
+	mother = 91250 # Inoguen
+	
+	980.1.1 = {
+		birth = "980.1.1" # Obviously stretched
+	}
+	1048.1.1 = {
+		death = "1048.1.1"
+	}
+}
+
+99950110 = { # Triscan de Vitré fl 1010-1045
+	name = "Triscan"
+	dynasty = 310 # Vitré
+	
+	religion = "catholic"
+	culture = breton
+	
+	930.1.1 = {
+		birth = "930.1.1" # Also adjusted because of Inoguen's dates
+	}
+	950.1.1 = {
+		add_spouse = 91250 # Inoguen de Rennes
+	}		
+	1005.1.1 = {
+		death = "1005.1.1"
+	}
+}
+
+99950111 = { # Daniel du Pont (Pontchâteau) fl 1060-96
+	name = "Daniel"
+	dynasty = ps_dynasty_pontchateau
+	
+	religion = "catholic"
+	culture = breton
+	
+	1040.1.1 = {
+		birth = "1040.1.1"
+	}
+	1066.1.1 = {
+		employer = 178 # Cornouaille
+	}		
+	1096.1.1 = {
+		death = "1096.1.1"
+	}
+}
+
+99950112 = { # Friold de Donges fl 1060-92
+	name = "Friold"
+	dynasty = ps_dynasty_donges
+	
+	religion = "catholic"
+	culture = breton
+	
+	1037.1.1 = {
+		birth = "1037.1.1"
+	}
+	1066.1.1 = {
+		employer = 178 # Cornouaille
+	}		
+	1092.1.1 = {
+		death = "1092.1.1"
+	}
+}
+
+99950113 = { # Briant de Châteaubriant fl 1020-50
+	name = "Briant"
+	dynasty = ps_dynasty_chateaubriant
+	
+	religion = "catholic"
+	culture = breton
+	
+	1007.1.1 = {
+		birth = "1007.1.1"
+	}
+	1063.1.1 = {
+		death = "1063.1.1"
+	}
+}
+
+99950114 = { # Geoffroy de Châteaubriant (+ osp)
+	name = "Geoffroy"
+	dynasty = ps_dynasty_chateaubriant
+	
+	religion = "catholic"
+	culture = breton
+	
+	father = 99950113
+	
+	1032.1.1 = {
+		birth = "1032.1.1"
+	}
+	1066.1.1 = {
+		employer = 178 # Cornouaille
+	}		
+	1067.1.1 = {
+		death = "1067.1.1"
+	}
+}
+
+99950115 = { # Tehel de Châteaubriant
+	name = "Tehel"
+	dynasty = ps_dynasty_chateaubriant
+	
+	religion = "catholic"
+	culture = breton
+	
+	father = 99950113
+	
+	1035.1.1 = {
+		birth = "1035.1.1"
+	}
+	1066.1.1 = {
+		employer = 178 # Cornouaille
+	}		
+	1084.1.1 = {
+		death = "1084.1.1"
+	}
+}
+
+99950116 = { # Amiel de Porcellets
+	name = "Amiel"
+	dynasty = ps_dynasty_porcellets
+	
+	religion = "catholic"
+	culture = occitan
+	
+	1031.1.1 = {
+		birth = "1031.1.1"
+	}
+	1066.1.1 = {
+		employer = 32534 # Arles
+	}		
+	1067.1.1 = {
+		death = "1067.1.1"
+	}
+}
+
+99950117 = { # Raoul I Taisson fl 1040-60
+	name = "Raoul"
+	dynasty = ps_dynasty_taisson
+	
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950121	
+	
+	1025.1.1 = {
+		birth = "1025.1.1"
+	}
+	1066.1.1 = {
+		employer = 140 # Normandie
+	}			
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950118 = { # Erneis, brother of Raoul I Taisson (wikipedia has a different tree)
+	name = "Erneis"
+	dynasty = ps_dynasty_fitzerneis
+	
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950121	
+	
+	1028.1.1 = {
+		birth = "1028.1.1"
+	}
+	1066.1.1 = {
+		employer = 140 # Normandie
+	}			
+	1070.1.1 = {
+		death = "1070.1.1"
+	}
+}
+
+99950119 = { # Robert fitz Erneis
+	name = "Robert"
+	dynasty = ps_dynasty_fitzerneis
+	
+	religion = "catholic"
+	culture = norman
+	
+	father = 99950118
+	
+	1046.1.1 = {
+		birth = "1046.1.1"
+	}
+	1066.1.1 = {
+		employer = 140 # Normandie
+	}			
+	1066.10.17 = {
+		death = "1066.10.17" # Hastings
+	}
+}
+
+99950120 = { # Raoul II Taisson
+	name = "Raoul"
+	dynasty = ps_dynasty_taisson
+	
+	religion = "catholic"
+	culture = norman
+
+	father = 99950117
+	
+	1048.1.1 = {
+		birth = "1048.1.1"
+	}
+	1066.1.1 = {
+		employer = 140 # Normandie
+	}			
+	1090.1.1 = {
+		death = "1090.1.1"
+	}
+}
+
+99950121 = { # Raoul l'angevin fl 1020
+	name = "Raoul"
+	dynasty = ps_dynasty_taisson
+	
+	religion = "catholic"
+	culture = norman
+	
+	995.1.1 = {
+		birth = "995.1.1"
+	}		
+	1040.1.1 = {
+		death = "1040.1.1"
+	}
+}
+
+### Domesday book characters (or slightly later)
+# TODO randomize their dates
+
+99950122 = { # Roger Corbet
+	name = "Roger"
+	dynasty = ps_dynasty_corbet
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950123 = { # Patrick de Chaources
+	name = "Patrick"
+	dynasty = ps_dynasty_chaources
+	
+	religion = "catholic"
+	culture = french # angevin
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950124 = { # Guillaume d'Aubigné (Albini Brito)
+	name = "Guillaume"
+	dynasty = ps_dynasty_aubigny
+	
+	religion = "catholic"
+	culture = breton
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950125 = { # Hugues de Bolbec
+	name = "Hugues"
+	dynasty = ps_dynasty_bolbec
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950126 = { # Guillaume Bisset
+	name = "Guillaume"
+	dynasty = ps_dynasty_bisset
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950127 = { # Robert fitz Ivo
+	name = "Robert"
+	dynasty = ps_dynasty_beauchamp
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950128 = { # Godric fitz William
+	name = "Godric"
+	dynasty = ps_dynasty_fitzwilliam
+	
+	religion = "catholic"
+	culture = norman
+	
+	1048.1.1 = {
+		birth = "1048.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950129 = { # Reginald/Renaud Foliot
+	name = "Reginald"
+	dynasty = ps_dynasty_foliot
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950130 = { # Robert de Glanville
+	name = "Robert"
+	dynasty = ps_dynasty_glanville
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950131 = { # Nigel/Neel de Gournay
+	name = "Nigel"
+	dynasty = ps_dynasty_gournay
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950132 = { # William fitz Anschetil
+	name = "Guillaume"
+	dynasty = ps_dynasty_fitzanschetil
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950133 = { # Hugues Maltravers
+	name = "Hugues"
+	dynasty = ps_dynasty_maltravers
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+9995014 = { # Raoul de Limesy
+	name = "Raoul"
+	dynasty = ps_dynasty_limesy
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}
+
+99950135 = { # Guillaume Malet
+	name = "Guillaume"
+	dynasty = ps_dynasty_malet
+	
+	religion = "catholic"
+	culture = norman
+	
+	1036.1.1 = {
+		birth = "1036.1.1"
+	}		
+	1086.1.1 = {
+		death = "1086.1.1"
+	}
+}

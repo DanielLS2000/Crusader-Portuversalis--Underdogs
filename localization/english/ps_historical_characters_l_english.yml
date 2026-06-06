@@ -1,0 +1,6 @@
+﻿l_english:
+ rule_ps_easter_egg_characters: "Improved Easter Egg Characters Coat of Arms"
+ setting_ps_easteregg_characters_coa_on: "Default"
+ setting_ps_easteregg_characters_coa_on_desc: "Easter Egg characters will have reworked dynastic arms for better immersion."
+ setting_ps_easteregg_characters_coa_off: "#high Off#!"
+ setting_ps_easteregg_characters_coa_off_desc: "Easter Egg characters will keep their original vanilla scripted coat of arms."

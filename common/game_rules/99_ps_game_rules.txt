@@ -1,0 +1,18 @@
+﻿ps_easter_egg_characters = {
+	# Rule to allow tweaking of easter egg character coat of arms
+	# Enabled by default so they dont break immersion but allows disabling (doesnt do anything if easter egg chars have been disabled in the main rule)
+	
+	categories = {
+		historicity tweaks
+	}
+	
+	default = ps_easteregg_characters_coa_on
+
+	ps_easteregg_characters_coa_off = {
+	
+	}
+	
+	ps_easteregg_characters_coa_on = {
+	
+	}
+}

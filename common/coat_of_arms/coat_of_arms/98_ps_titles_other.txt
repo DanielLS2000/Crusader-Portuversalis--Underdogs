@@ -1,0 +1,203 @@
+e_andong = {
+	pattern="ps_pattern_per_pale.dds"
+	color1 = "red"
+	color2 = "green"
+	color3 = "yellow"
+	color4 = "black"
+	color5 = "white"
+	
+	colored_emblem = {
+		texture = "ps_div_per_fess.dds"
+		color1 = "red"
+		color2 = "white"
+		instance = { position = { 0.5 0.48 } scale = { 1.0 1.0 }  }
+	}	
+	colored_emblem = {
+		texture = "ps_div_per_fess.dds"
+		color1 = "green"
+		color2 = "black"
+		instance = { position = { 0.5 0.48 } scale = { 1.0 1.0 }  }
+		mask = { 2 }
+	}		
+	colored_emblem = {
+		texture="ps_special_frame_circle.dds"
+		color1= "yellow"	
+		instance = { position = { 0.5 0.48 } scale = { 0.6 0.6 }  }
+	}
+}
+
+e_zhongyuan = {
+	pattern="pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "orange"
+	
+	colored_emblem = {
+		texture = "ce_seal_frame_full.dds"
+		color1 = "orange"
+		color2 = "orange"
+		instance = { position = { 0.5 0.44 } scale = { 0.40 0.75 }  }
+	}			
+	colored_emblem = {
+		texture="ce_seal_name_zhong_4e2d.dds"
+		color1= "black"	
+		instance = { position = { 0.5 0.27 } scale = { 0.35 0.35 }  }
+	}
+	colored_emblem = {
+		texture="ce_seal_name_yuan_539f.dds"
+		color1= "black"	
+		instance = { position = { 0.5 0.62 } scale = { 0.35 0.35 }  }
+	}	
+}
+
+e_jingyang = {
+	pattern="pattern_solid.dds"
+	color1=red
+	color2=purple
+	color3=blue
+	
+	colored_emblem = {
+		texture = "ce_seal_pictorial_frame_oval_full.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.47 } scale = { 0.75 0.85 }  }
+	}			
+	colored_emblem = {
+		texture="ce_seal_name_wu_5433.dds"
+		color1= "white"	
+		instance = { position = { 0.5 0.30 } scale = { 0.35 0.35 }  }
+	}
+	colored_emblem = {
+		texture="ce_seal_name_chu_695a.dds"
+		color1= "white"	
+		instance = { position = { 0.5 0.64 } scale = { 0.35 0.35 }  }
+	}		
+}
+
+e_lingnan={
+	pattern="pattern_solid.dds"
+	color1=green_light
+	color2=blue
+	color3=black
+	
+	colored_emblem = {
+		texture = "ce_seal_frame_full.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.44 } scale = { 0.40 0.75 }  }
+	}			
+	colored_emblem = {
+		texture="ce_seal_name_ling_5cad.dds"
+		color1= "white"	
+		instance = { position = { 0.5 0.27 } scale = { 0.35 0.35 }  }
+	}
+	colored_emblem = {
+		texture="ce_seal_name_nan_5357.dds"
+		color1= "white"	
+		instance = { position = { 0.5 0.62 } scale = { 0.35 0.35 }  }
+	}		
+}
+
+k_guge = { # Purgyal
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "yellow"
+	
+	colored_emblem = {
+		texture = "ps_x_eastern_dharma_wheel_guge.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "red"
+		instance = { position = { 0.5 0.45 } scale = { 0.9 0.9 }  }
+	}
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "red_dark"
+		color2 = "red_dark"
+		instance = { position = { 0.5 0.45 } scale = { 0.18 0.18 }  }
+	}		
+	colored_emblem = {
+		texture = "ps_x_eastern_special_center_gankyil.dds"
+		color1 = "azure"
+		color2 = "green_light"
+		color3 = "red_light"
+		instance = { position = { 0.5 0.45 } scale = { 0.25 0.25 }  }
+	}	
+}
+
+
+### Dynasties corrections
+
+1045082 = { # Liao
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_x_eastern_moon_face_crescent.dds"
+		color1 = "white"
+		color2 = hsv {	0.6	0.25 	0.75 	} 
+		color3 = "azure"
+		instance = { position = { 0.5 0.5 } scale = { 0.95 0.95 }  }
+	}
+}
+
+1029302 = { # Weiming
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_x_eastern_moon_face.dds"
+		color1 = "white"
+		color2 = rgb { 175 175 175 }
+		color3 = "red_light"
+		instance = { position = { 0.5 0.515 } scale = { 0.9 0.9 }  }
+	}
+}
+
+105800 = { # Purgyal
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	
+	colored_emblem = {
+		texture = "ps_x_eastern_dharma_wheel_guge.dds"
+		color1 = "red"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 0.9 0.9 }  }
+	}
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 0.18 0.18 }  }
+	}		
+	colored_emblem = {
+		texture = "ps_x_eastern_special_center_gankyil.dds"
+		color1 = "azure"
+		color2 = "green_light"
+		color3 = "red_light"
+		instance = { position = { 0.5 0.5 } scale = { 0.25 0.25 }  }
+	}	
+}
+
+1043000 = { # Pala
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "red"
+
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 0.85 0.85 }  }
+	}
+	colored_emblem = {
+		texture = "ps_x_eastern_dharma_wheel_india.dds"
+		color1 = "white"
+		color2 = rgb { 230 230 230 }
+		color3 = "red_light"
+		instance = { position = { 0.5 0.50 } scale = { 0.775 0.775 }  }
+	}
+}

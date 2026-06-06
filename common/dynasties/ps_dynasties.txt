@@ -1,0 +1,724 @@
+﻿# Corrections
+103 = { # Bailleul
+	prefix = "dynnp_de" #
+	name = "dynn_Balliol"
+	culture = "french"
+}
+
+161 = { # Montjoye
+	prefix = "dynnp_de"
+	name = "dynn_Montjoy"
+	culture = "french"
+}
+
+316 = { # Guingamp
+	prefix = "dynnp_de"
+	name = "dynn_Guingamp"
+	culture = "breton"
+}
+
+342 = { # Aubigny
+	prefix = "dynnp_d_"
+	name = "dynn_Aubigny"
+	culture = "norman"
+}
+
+344 = { # Mandeville
+	prefix = "dynnp_de"
+	name = "dynn_Mandeville"
+	culture = "norman"
+}
+
+346 = { # Bigod
+	prefix = "dynnp_le"
+	name = "dynn_Bigod"
+	culture = "norman"
+}
+
+360 = { # Estouteville
+	prefix = "dynnp_d_"
+	name = "dynn_Estouteville"
+	culture = "norman"
+}
+
+561 = { # Le Puiset
+	prefix = "dynnp_du" #
+	name = "dynn_Puiset"
+	culture = "french" # Beauce
+}
+
+629 = { # Viscounts of Barcelona
+	prefix = "dynnp_de_la"
+	name = "dynn_Barcelona_Guardia"
+	culture = "catalan"
+}
+
+723 = { # Anjou
+	prefix = "dynnp_d_"
+	name = "dynn_Anjou"
+	culture = "french"
+}
+
+737 = { # Mâcon
+	prefix = "dynnp_de"
+	name = "dynn_Macon"
+	culture = "french"
+}
+
+4001 = { # Mortemer
+	prefix = "dynnp_de" #
+	name = "dynn_Mortimer"
+	culture = "norman"
+}
+
+4034 = { # Burgh
+	prefix = "dynnp_de"
+	name = "dynn_Burgh"
+	culture = "norman"
+}
+
+5000 = { # Harcourt
+	prefix = "dynnp_de" #
+	name = "dynn_Harcourt"
+	culture = "norman"
+}
+
+5065 = { # Senlis
+	prefix = "dynnp_de"
+	name = "dynn_Senlis"
+	culture = "french"
+}
+
+5067 = { # Corbeil
+	prefix = "dynnp_de"
+	name = "dynn_Corbeil"
+	culture = "french"
+}
+
+7303 = {
+	prefix = "dynnp_d_"
+	name = "dynn_Alife"
+	culture = "norman"
+}
+
+20015 = { # Longchamps
+	prefix = "dynnp_de"
+	name = "dynn_Longchamp"
+	culture = "norman"
+}
+
+25048 = { # Chesney
+	prefix = "dynnp_de"
+	name = "dynn_Cheyne"
+	culture = "norman"
+}
+
+100056 = {
+	prefix = "dynnp_of"
+	name = "dynn_Durham"
+	culture = "english"
+}
+
+100097 = { # Arques (= nr Dieppe)
+	prefix = "dynnp_d_"
+	name = "dynn_Arques"
+	culture = "norman" # 
+}
+
+100108 = { # Maine
+	prefix = "dynnp_du" #
+	name = "dynn_Maine"
+	culture = "french"
+}
+
+101600 = { # Comyn
+	prefix = "dynnp_de"
+	name = "dynn_Comyn"
+	culture = "norman"
+}
+
+532 = { # Ivry-Louvel
+	prefix = "dynnp_d_"
+	name = "dynn_Ivry"
+	culture = "french"
+}
+
+539 = { # Beaugency
+	prefix = "dynnp_de"
+	name = "dynn_Bougency"
+	culture = "french"
+}
+
+559 = { # Gael-Montfort
+	prefix = "dynnp_de"
+	name = "dynn_Gael"
+	culture = "breton"
+}
+
+663 = { # Dagsburg
+	prefix = "dynnp_von"
+	name = "dynn_Dagsburg"
+	culture = "german"
+}
+
+4001 = { # Mortemer
+	prefix = "dynnp_de"
+	name = "dynn_Mortimer"
+	culture = "norman"
+}
+
+9112 = {
+	prefix = "dynnp_of"
+	name = "dynn_Bolingbroke"
+	culture = "english"
+}
+
+9115 = { # Aubigny (english Daubeneys)
+	prefix = "dynnp_d_"
+	name = "dynn_Mowbray-Aubigny"
+	culture = "norman"
+}
+
+ps_dynasty_worcester = { # Fix to include Wulfstan's dynasty
+	name = "dynn_ps_Worcester"
+	culture = "saxon"
+}
+
+ps_dynasty_robinson = { # Baldrick Robinson
+	name = "dynn_ps_Robinson"
+	culture = "saxon"
+	motto = dynn_baldrick_motto	
+}
+
+# Additions (new historical dynasties for some courtier flavour)
+
+ps_dynasty_melun = { # Vicomtes de Melun
+	prefix = "dynnp_de"
+	name = "dynn_ps_Melun"
+	culture = "french"
+}
+
+ps_dynasty_beaumont_gatinais = { # Vicomtes de Gatinais
+	prefix = "dynnp_de"
+	name = "dynn_ps_Beaumont_Gatinais"
+	culture = "french"
+}
+
+ps_dynasty_poissy = { # Seigneurs de Poissy
+	prefix = "dynnp_de"
+	name = "dynn_ps_Poissy"
+	culture = "french"
+}
+
+ps_dynasty_bouteiller_senlis = { # Bouteiller de Senlis
+	prefix = "dynnp_le"
+	name = "dynn_ps_Bouteiller"
+	culture = "french"
+}
+
+ps_dynasty_vierzon = { # Seigneurs de Vierzon
+	prefix = "dynnp_de"
+	name = "dynn_ps_Vierzon"
+	culture = "french"
+}
+
+ps_dynasty_chambly = { # Seigneurs de Chambly
+	prefix = "dynnp_de"
+	name = "dynn_ps_Chambly"
+	culture = "french"
+}
+
+ps_dynasty_mauvoisin = { # Vicomtes de Mantes et Pontoise
+	name = "dynn_ps_Mauvoisin"
+	culture = "french"
+}
+
+ps_dynasty_le_riche = { # Vicomtes de Paris
+	prefix = "dynnp_le"
+	name = "dynn_ps_Le_Riche"
+	culture = "french"
+}
+
+ps_dynasty_corbeil = { # Vicomtes de Corbeil
+	prefix = "dynnp_de"
+	name = "dynn_ps_Corbeil"
+	culture = "french"
+}
+
+ps_dynasty_trainel = { # Traînel
+	prefix = "dynnp_de"
+	name = "dynn_ps_Trainel"
+	culture = "french"
+}
+
+ps_dynasty_chappes = { # Chappes
+	prefix = "dynnp_de"
+	name = "dynn_ps_Chappes"
+	culture = "french"
+}
+
+ps_dynasty_mont_saint_jean = { # Mont-Saint-Jean
+	prefix = "dynnp_de"
+	name = "dynn_ps_Mont_Saint_Jean"
+	culture = "french"
+}
+
+ps_dynasty_grancey = { # Grancey
+	prefix = "dynnp_de"
+	name = "dynn_ps_Grancey"
+	culture = "french"
+}
+
+ps_dynasty_tilchatel = { # Tilchâtel (Tylecastrum, Tricastel)
+	prefix = "dynnp_de"
+	name = "dynn_ps_Tilchatel"
+	culture = "french"
+}
+
+ps_dynasty_brancion = { # Brancion
+	prefix = "dynnp_de"
+	name = "dynn_ps_Brancion"
+	culture = "french"
+}
+
+ps_dynasty_sennecey = { # Sennecey
+	prefix = "dynnp_de"
+	name = "dynn_ps_Sennecey"
+	culture = "french"
+}
+
+ps_dynasty_venasque = { # Venasque
+	prefix = "dynnp_de"
+	name = "dynn_ps_Venasque"
+	culture = "occitan"
+}
+
+ps_dynasty_apt = { # Apt (Agoult)
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Apt"
+	culture = "occitan"
+}
+
+ps_dynasty_agoult = { # Agoult
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Agoult"
+	culture = "occitan"
+}
+
+ps_dynasty_adhemar = { # Adhémar/Monteil
+	prefix = "dynnp_de"
+	name = "dynn_ps_Adhemar"
+	culture = "occitan"
+}
+
+ps_dynasty_mondragon = { # Mondragon/Montauban
+	prefix = "dynnp_de"
+	name = "dynn_ps_Mondragon"
+	culture = "occitan"
+}
+
+ps_dynasty_aups = { # Blacas/Aups
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Aups"
+	culture = "occitan"
+}
+
+ps_dynasty_briancon = { # Briançon
+	prefix = "dynnp_de"
+	name = "dynn_ps_Briancon"
+	culture = "french"
+}
+
+ps_dynasty_clermont = { # Clermont
+	prefix = "dynnp_de"
+	name = "dynn_ps_Clermont"
+	culture = "french"
+}
+
+ps_dynasty_bressieux = { # Bressieux
+	prefix = "dynnp_de"
+	name = "dynn_ps_Bressieux"
+	culture = "french"
+}
+
+ps_dynasty_royans = { # Royans
+	prefix = "dynnp_de"
+	name = "dynn_ps_Royans"
+	culture = "french"
+}
+
+ps_dynasty_roussillon = { # Roussillon
+	prefix = "dynnp_de"
+	name = "dynn_ps_Roussillon"
+	culture = "french"
+}
+
+# WIP
+
+ps_dynasty_beynes = { # Beynes
+	prefix = "dynnp_de"
+	name = "dynn_ps_Beynes"
+	culture = "french"
+}
+
+ps_dynasty_tullins = { # Tullins
+	prefix = "dynnp_de"
+	name = "dynn_ps_Tullins"
+	culture = "french"
+}
+
+ps_dynasty_clerieux = { # Clérieux
+	prefix = "dynnp_de"
+	name = "dynn_ps_Clerieux"
+	culture = "french"
+}
+
+ps_dynasty_die = { # Die
+	prefix = "dynnp_de"
+	name = "dynn_ps_Die"
+	culture = "occitan"
+}
+
+ps_dynasty_ponteves = { # Pontevès
+	prefix = "dynnp_de"
+	name = "dynn_ps_Ponteves"
+	culture = "occitan"
+}
+
+ps_dynasty_vence = { # Vence
+	prefix = "dynnp_de"
+	name = "dynn_ps_Vence"
+	culture = "occitan"
+}
+
+ps_dynasty_mornas = { # Mornas
+	prefix = "dynnp_de"
+	name = "dynn_ps_Mornas"
+	culture = "occitan"
+}
+
+ps_dynasty_mevouillon = { # Mévouillon
+	prefix = "dynnp_de"
+	name = "dynn_ps_Mevouillon"
+	culture = "occitan"
+}
+
+ps_dynasty_uzes = { # Uzès
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Uzes"
+	culture = "occitan"
+}
+
+ps_dynasty_beaufort = { # Beaufort
+	prefix = "dynnp_de"
+	name = "dynn_ps_Beaufort"
+	culture = "french"
+}
+
+ps_dynasty_blonay = { # Blonay
+	prefix = "dynnp_de"
+	name = "dynn_ps_Blonay"
+	culture = "french"
+}
+
+ps_dynasty_miolans = { # Miolans
+	prefix = "dynnp_de"
+	name = "dynn_ps_Miolans"
+	culture = "french"
+}
+
+ps_dynasty_arvillard = { # Arvillard
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Arvillard"
+	culture = "french"
+}
+
+ps_dynasty_allinges = { # Allinges
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Allinges"
+	culture = "french"
+}
+
+ps_dynasty_ternier = { # Ternier
+	prefix = "dynnp_de"
+	name = "dynn_ps_Ternier"
+	culture = "french"
+}
+
+ps_dynasty_compey = { # Compey
+	prefix = "dynnp_de"
+	name = "dynn_ps_Compey"
+	culture = "french"
+}
+
+ps_dynasty_duyn = { # Duyn
+	prefix = "dynnp_de"
+	name = "dynn_ps_Duyn"
+	culture = "french"
+}
+
+###
+
+ps_dynasty_coligny = { # Coligny
+	prefix = "dynnp_de"
+	name = "dynn_ps_Coligny"
+	culture = "french"
+}
+
+ps_dynasty_bauge = { # Baugé/Bâgé
+	prefix = "dynnp_de"
+	name = "dynn_ps_Bauge"
+	culture = "french"
+}
+
+ps_dynasty_thoire = { # Thoire
+	prefix = "dynnp_de"
+	name = "dynn_ps_Thoire"
+	culture = "french"
+}
+
+ps_dynasty_grailly = { # Grailly
+	prefix = "dynnp_de"
+	name = "dynn_ps_Grailly"
+	culture = "french"
+}
+
+ps_dynasty_mont = { # Mont
+	prefix = "dynnp_de"
+	name = "dynn_ps_Mont"
+	culture = "french"
+}
+
+ps_dynasty_cossonay = { # Cossonay
+	prefix = "dynnp_de"
+	name = "dynn_ps_Cossonay"
+	culture = "french"
+}
+
+ps_dynasty_castellane = { # Castellane
+	prefix = "dynnp_de"
+	name = "dynn_ps_Castellane"
+	culture = "occitan"
+}
+
+ps_dynasty_feraud = { # Féraud (Glandevès)
+	name = "dynn_ps_Feraud"
+	culture = "occitan"
+}
+
+ps_dynasty_artaud = { # Artaud (Aix)
+	name = "dynn_ps_Artaud"
+	culture = "occitan"
+}
+
+ps_dynasty_polignac = { # Polignac
+	prefix = "dynnp_de"
+	name = "dynn_ps_Polignac"
+	culture = "occitan"
+}
+
+ps_dynasty_arnes= { # Arnes
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Arnes"
+	culture = "norman"
+}
+
+ps_dynasty_filangeri = { # fitz Anger (Filangeri)
+	name = "dynn_ps_Filangeri"
+	culture = "norman"
+}
+
+ps_dynasty_moulins= { # Moulins (Molise)
+	prefix = "dynnp_de"
+	name = "dynn_ps_Moulins"
+	culture = "norman"
+}
+
+ps_dynasty_giroie = { # Giroie (Montreuil)
+	name = "dynn_ps_Giroie"
+	culture = "norman"
+}
+
+ps_dynasty_bricquebec = { # Bertrand (Bricquebec)
+	name = "dynn_ps_Bricquebec"
+	culture = "norman"
+}
+
+ps_dynasty_montfort_risle = { # Montfort sur Risle
+	prefix = "dynnp_de"
+	name = "dynn_ps_Monfort_Risle"
+	culture = "norman"
+}
+
+ps_dynasty_merle = { # Merle
+	prefix = "dynnp_du"
+	name = "dynn_ps_Merle"
+	culture = "norman"
+}
+
+ps_dynasty_ridel = { # Ridel
+	name = "dynn_ps_Ridel"
+	culture = "norman"
+}
+
+ps_dynasty_fos = { # Fos
+	prefix = "dynnp_de"
+	name = "dynn_ps_Fos"
+	culture = "occitan"
+}
+
+ps_dynasty_centranico = { # Centranico
+	name = "dynn_ps_Centranico"
+	culture = "cisalpine"
+}
+
+ps_dynasty_dol = { # Dol
+	prefix = "dynnp_de"
+	name = "dynn_ps_Dol"
+	culture = "breton"
+}
+
+ps_dynasty_clisson = { # Clisson
+	prefix = "dynnp_de"
+	name = "dynn_ps_Clisson"
+	culture = "french"
+}
+
+ps_dynasty_fougeres = { # Fougères
+	prefix = "dynnp_de"
+	name = "dynn_ps_Fougeres"
+	culture = "breton"
+}
+
+ps_dynasty_pontchateau = { # Pontchâteau
+	prefix = "dynnp_de"
+	name = "dynn_ps_Pontchateau"
+	culture = "breton"
+}
+
+ps_dynasty_donges = { # Donges
+	prefix = "dynnp_de"
+	name = "dynn_ps_Donges"
+	culture = "breton"
+}
+
+ps_dynasty_chateaubriant = { # Châteaubriant
+	prefix = "dynnp_de"
+	name = "dynn_ps_Chateaubriant"
+	culture = "breton"
+}
+
+ps_dynasty_porcellets = { # Porcellets
+	prefix = "dynnp_de"
+	name = "dynn_ps_Porcellets"
+	culture = "occitan"
+}
+
+ps_dynasty_taisson = { # Taisson
+	name = "dynn_ps_Taisson"
+	culture = "norman"
+}
+
+ps_dynasty_fitzerneis = { # Fitz Erneis
+	name = "dynn_ps_FitzErneis"
+	culture = "norman"
+}
+
+ps_dynasty_corbet = { # Corbet
+	name = "dynn_ps_Corbet"
+	culture = "norman"
+}
+
+ps_dynasty_chaources = { # Chaources
+	prefix = "dynnp_de"
+	name = "dynn_ps_Chaources"
+	culture = "french"
+}
+
+ps_dynasty_aubigny = { # Aubigné
+	prefix = "dynnp_d_"
+	name = "dynn_ps_Aubigny"
+	culture = "breton"
+}
+
+ps_dynasty_bolbec = { # Bolbec
+	prefix = "dynnp_de"
+	name = "dynn_ps_Bolbec"
+	culture = "norman"
+}
+
+ps_dynasty_bisset = { # Bisset
+	name = "dynn_ps_Bisset"
+	culture = "norman"
+}
+
+ps_dynasty_beauchamp = { # Beauchamp
+	prefix = "dynnp_de"
+	name = "dynn_ps_Beauchamp"
+	culture = "norman"
+}
+
+ps_dynasty_fitzwilliam = { # fitz William
+	name = "dynn_ps_FitzWilliam"
+	culture = "norman"
+}
+
+ps_dynasty_foliot = { # Foliot
+	name = "dynn_ps_Foliot"
+	culture = "norman"
+}
+
+ps_dynasty_glanville = { # Glanville
+	prefix = "dynnp_de"
+	name = "dynn_ps_Glanville"
+	culture = "norman"
+}
+
+ps_dynasty_gournay = { # Gournay
+	prefix = "dynnp_de"
+	name = "dynn_ps_Gournay"
+	culture = "norman"
+}
+
+ps_dynasty_fitzanschetil = { # Anschetil
+	name = "dynn_ps_FitzAnschetil"
+	culture = "norman"
+}
+
+ps_dynasty_maltravers = { # Maltravers
+	name = "dynn_ps_Maltravers"
+	culture = "norman"
+}
+
+ps_dynasty_limesy = { # Limesy
+	prefix = "dynnp_de"
+	name = "dynn_ps_Limesy"
+	culture = "norman"
+}
+
+ps_dynasty_malet = { # Malet
+	name = "dynn_ps_Malet"
+	culture = "norman"
+}
+
+####
+
+ps_dynasty_karatayak = { # Karatayak
+	name = "dynn_ps_Karatayak"
+	culture = "mordvin"
+}
+
+ps_dynasty_martyuba = { # Martyuba
+	name = "dynn_ps_Martyuba"
+	culture = "mordvin"
+}
+
+ps_dynasty_mordvinia = { # Mordvinia
+	name = "dynn_ps_Mordvinia"
+	culture = "mordvin"
+}
+
+ps_dynasty_khursa = { # Khursa
+	name = "dynn_ps_Khursa"
+	culture = "mordvin"
+}

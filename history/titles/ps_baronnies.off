@@ -1,0 +1,15 @@
+# todo 1178 bookmark
+
+b_vierzon = {
+	1056.1.1 = {
+		holder = 99950006 # Arnoul de Vierzon fl 1056 +ca 1082-95
+	}
+	# Hervé (Ier) de Vierzon +1184
+}
+
+b_faucigny = {
+	1030.1.1 = {
+		holder = 99950030 # Louis de Faucigny
+	}
+	# Henri de Faucigny +1197
+}

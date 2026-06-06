@@ -1,0 +1,523 @@
+### house_bourgogne = d_burgundy
+house_bourgogne_ps = { # d_burgundy
+	pattern = "ps_pattern_bendy_border.dds"
+	color1 = "blue"
+	color2 = "yellow"
+	color3 = "red"
+}
+### house_babenberger = c_klingenberg # Popponids
+house_babenberger_ps = { # Popponids Elder Babenbergs (Schweinfurt, Henneberg)
+	pattern = "ps_pattern_checky_of_4.dds"
+	color1 = "white"
+	color2 = "blue"
+}
+### 240 = c_savoie
+house_savoie_ps = { # Savoie
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_ord_cross.dds"
+		color1 = "white"
+		color2 = "white"
+	}
+}
+### not needed anymore check
+house_vermandois_ps = {
+	pattern = "ps_pattern_checky_of_6.dds"
+	color1 = "yellow"
+	color2 = "blue"					
+}
+### not needed anymore check
+house_freysey_ps = { # Freysey
+	pattern = "pattern_solid.dds"
+	color1 = "white"	
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_small_charge_cinquefoil.dds"
+		color1 = "red"
+		color2 = "white"
+		instance = { position = { 0.688 0.624 } scale = { 0.40 0.40 }  }
+		instance = { position = { 0.485 0.415 } scale = { 0.40 0.40 }  }
+		instance = { position = { 0.282 0.206 } scale = { 0.40 0.40 }  }
+	}
+}
+### 2001071 = k_bjarmaland # Dvinok
+house_dvinok_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_charge_ship_longship.dds"
+		color1 = "white"
+		color2 = "white"	
+		color3 = "yellow"
+		instance = { position = { 0.505 0.57 } scale = { 1.05 1.05 }  }			
+	}	
+}
+
+# 101684 = c_acre # Jamalid
+ps_jamalid = { # Jamalid
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"	
+	colored_emblem = {
+		texture = "ps_x_mena_polylobe_16.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { position = { 0.5 0.58 } scale = { 1.0 1.0 }  }
+	}
+	colored_emblem = {
+		texture = "ce_rosetta_08.dds"
+		color1 = "red"
+		color2 = "white"
+		instance = { position = { 0.5 0.54 } scale = { 0.8 0.8 }  }
+	}		
+}
+
+# 12236 = c_palermo # Mankudid
+ps_mankudid = { # Mankudid
+	pattern = "pattern_solid.dds"
+	color1 = hsv {	0.02 	0.75 	0.56 	}
+	color2 = "black"
+	colored_emblem = {
+		texture = "ps_ord_bars_three_dancetty.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.54 } scale = { 1.05 0.9 }  }		
+	}
+}
+
+# 12237 = c_siracusa # Abbadid
+ps_abbadid = { # Abbadid
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.4 } scale = { 0.6 0.6 }  }			
+	}	
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.4 } scale = { 0.45 0.45 }  }			
+	}		
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.470 } scale = { 0.29 0.29 }  }			
+	}		
+	colored_emblem = {
+		texture = "ps_special_block.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.85 } scale = { 1.0 0.30 }  }					
+	}		
+}
+
+# 12239 = c_agrigento # al-Hawasid
+ps_al_hawasid = { # al-Hawasid
+	pattern = "pattern_solid.dds"
+	
+	color1 = "green"
+	color2 = "blue"
+	
+	colored_emblem = {
+		texture = "ps_x_mena_polygon_star_frame_8.dds"
+		color1 = "red"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.6 } scale = { 1.05 1.05 }  }			
+	}
+	colored_emblem = {
+		texture = "ce_rosetta_06.dds"
+		color1 = "white"
+		color2 = "red"
+		instance = { position = { 0.5 0.555 } scale = { 0.55 0.55 }  }		
+	}	
+}
+
+ps_miknasid = { # Miknasid
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "green"
+	
+	colored_emblem = {
+		texture = "ps_x_mena_polygon_8_variant.dds"
+		color1 = "green"
+		color2 = "red_mid"
+		instance = { position = { 0.5 0.535 } scale = { 1.0 1.0 }  }		
+	}
+	colored_emblem = {
+		texture = "ce_rosetta_08.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.50 0.505 } scale = { 0.75 0.75 }  }
+	}	
+}
+
+### 1042000 = c_orbetello # Aldobrandeschi
+house_aldobrandeschi_ps = { # Aldobrandeschi
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_lion_ramp.dds"
+		color1 = "red"
+		color2 = "red"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }		
+	}
+}
+
+### 13068 = c_urbino # Montefeltro
+house_montefeltro_ps = {
+	pattern = "ps_pattern_bendy_of_6.dds"
+	color1 = "blue"
+	color2 = "yellow"
+}
+
+### 1042027 = c_casentino # Guidi
+house_guidi_ps = { # Guidi
+	pattern = "ps_pattern_per_saltire_inverse.dds"
+	color1 = "white"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_lion_ramp.dds"
+		color1 = "red"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+	colored_emblem = {
+		texture = "ps_lion_ramp.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+		mask = { 2 }
+	}
+}
+
+### 12480 = d_spoleto # Urslingen
+house_urslingen_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_small_charge_escutcheon.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.32 0.28 } scale = { 0.48 0.48 }  }
+		instance = { position = { 0.68 0.28 } scale = { 0.48 0.48 }  }
+		instance = { position = { 0.5 0.72 } scale = { 0.48 0.48 }  }
+	}
+}
+
+### house_plantagenet = d_normandy # Plantagenet
+house_plantagenet_ps = { # Plantagenêt
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "yellow"
+	colored_emblem = {
+		texture = "ps_lions_three_pg.dds"
+		color1 = "yellow"
+		color2 = "blue"
+		color3 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+### 371 = d_galloway # Galloway
+house_galloway_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_lion_ramp_cr.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "blue"
+	}
+}
+
+### 100150 = c_albret # Albret
+house_albret_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+}
+
+### 7125 = c_waldeck # Waldeck
+house_waldeck_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	colored_emblem = {
+		texture = "ps_charge_star_8pt.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+### 12446 = c_wurttemberg # Wurttemberg
+house_wurttemberg_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	colored_emblem = {
+		texture = "ps_charge_antlers_in_pale.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+### 7123 = c_tecklenburg # Tecklenburg
+house_tecklenburg_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_small_charge_waterlily.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.31 0.30 } scale = { 0.50 0.50 }  }
+		instance = { position = { 0.69 0.30 } scale = { 0.50 0.50 }  }
+		instance = { position = { 0.5 0.71 } scale = { 0.50 0.50 }  }
+	}
+}
+
+### 101820 = c_mantua # Bonacolsi
+house_bonacolsi_ps = { # Bonacolsi
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "yellow"
+	colored_emblem = {
+		texture = "ps_ord_bars_three.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+house_lippe_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_charge_rose.dds"
+		color1 = "red"
+		color2 = "yellow"
+		color3 = "yellow"
+	}
+}
+# 12462 = house_lippe_ps
+
+house_wolpe_ps = {
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_charge_bull_attire.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+# 7111 = house_wolpe_ps
+
+house_mansfeld_ps = {
+	pattern = "ps_pattern_lozengy.dds"
+	color1 = "white"
+	color2 = "red"
+}
+
+
+house_ortenburg_ps = { # Kraiburg-Ortenberg (Ortenburg ingame)
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_ord_bend_embattled_counter.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+house_poitiers_ps = { # Poitiers - Counts of Poitiers
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	
+	colored_emblem = {
+		texture = "ps_lion_ramp.dds"
+		color1 = "red"
+		color2 = "red"
+		color3 = "white"
+	}
+}
+
+house_rubenid_ps = { # Rubenid
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"				
+	colored_emblem = {
+		texture = "ps_lion_ramp.dds"
+		color1 = "red"
+		color2 = "blue"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }			
+	}						
+}
+
+house_nantes_ps = { #
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "blue"
+	colored_emblem = {
+		texture = "ps_ord_vair.dds"
+		color1 = "blue"
+		color2 = "blue"
+	}
+	colored_emblem = {
+		texture = "ps_charge_crescent.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+house_rennes_ps = { # c_rennes id=22006 GA annulets
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_small_charge_annulet.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.15 } scale = { 0.3 0.3 }  }
+		instance = { position = { 0.26 0.15 } scale = { 0.3 0.3 }  }
+		instance = { position = { 0.74 0.15 } scale = { 0.3 0.3 } }	
+		instance = { position = { 0.5 0.37 } scale = { 0.3 0.3 }  }
+		instance = { position = { 0.26 0.37 } scale = { 0.3 0.3 }  }
+		instance = { position = { 0.74 0.37 } scale = { 0.3 0.3 } }
+		instance = { position = { 0.5 0.59 } scale = { 0.3 0.3 }  }
+		instance = { position = { 0.26 0.59 } scale = { 0.3 0.3 }  }
+		instance = { position = { 0.74 0.59 } scale = { 0.3 0.3 } }		
+		instance = { position = { 0.5 0.81 } scale = { 0.3 0.3 }  }		
+	}	
+}
+
+house_vannes_ps = { #  v= c_vannes (Rohan)
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_small_charge_crescent.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.31 0.27 } scale = { 0.5 0.5 }  }
+		instance = { position = { 0.69 0.27 } scale = { 0.5 0.5 }  }
+		instance = { position = { 0.5 0.70 } scale = { 0.5 0.5 }  }
+	}
+}
+
+house_chalon_ps = { # Chalon
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "yellow"	
+	
+	colored_emblem = {
+		texture = "ps_ord_bend.dds"
+		color1 = "yellow"
+		color2 = "yellow"		
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }			
+	}					
+}
+
+# Moved to effect on startup because it's the only stable way to do this
+
+# house_vannes = house_vannes_ps
+# house_rennes = house_rennes_ps
+# house_nantes = house_nantes_ps
+
+# 12403 = house_mansfeld_ps
+# 12421 = house_ortenburg_ps
+# 413 = house_poitiers_ps
+# 190 = house_rubenid_ps
+
+# house_babenberger = house_babenberger_ps
+# house_bourgogne = house_bourgogne_ps
+# house_vermandois = house_vermandois_ps
+# 240 = house_savoie_ps
+# 444 = house_freysey_ps
+# 2001071 = house_dvinok_ps
+
+# 101684 = ps_jamalid
+# 12236 = ps_mankudid
+# 12237 = ps_abbadid
+# 12239 = ps_al_hawasid
+# 1027003 = ps_miknasid
+
+### Vanilla entries for ref
+# house_british_isles_dinefwr = 101919
+# 101919 = d_deheubarth # Dinefwr
+# 370 = c_dunbar # "Dunbar"
+# house_british_isles_dunbar = 370
+# 98 = c_perigord
+# 240 = c_savoie
+# 436 = k_leon # de Leon
+# 461 = c_orkney # Orkneyjar
+# 547 = c_glamorgan # Morgannwg
+# house_british_isles_morgannwg = 547
+# house_british_isles_ailpin = 688
+# 695 = c_thomond # Briain
+# 724 = d_flanders # Vlaanderen
+# house_capet = k_france
+# 746 = c_northumberland
+# 3123 = c_annandale # de Brus/Bruce
+# house_rennes = c_rennes #Rennes
+# 100031 = d_cornwall #"of Cornwall"
+# house_british_isles_cornwall = 100031
+# 100056 = c_durham # "of Durham"
+# 100064 = d_gwynedd #Gwynedd
+# house_british_isles_gwynedd = 100064
+# 100204 = d_barcelona # de Barcelona
+# 101920 = c_anglesey #Aberffraw
+# house_british_isles_aberffraw = 101920
+# 101922 = c_isle_of_man # Manaw
+# house_british_isles_manaw = 101922
+# 101925 = d_hereford # "of Mercia"
+# 1029032 = c_brecknockshire #"Brycheiniog"
+# 1029039 = c_lothian # Manaw Goddoddin
+# house_british_isles_dyfnaint = c_devon # "Devnent"
+# 1029042 = k_cornwall #"Cerneu"
+# house_british_isles_cerneu = 1029042
+# 1029129 = c_monmouthshire # Gwent
+# 1029133 = d_powys # Powys
+# 1040018 = d_albany # "Circinn"
+# 1042817 = c_brecknockshire #"Brycheiniog"
+# 1047001 = d_canterbury # "Wihtgilsing"
+# 1060028 = c_daura
+# 7315 = house_uriankhai # Uriankhai
+# house_olkhunut = c_khangai # Olkhunut (unused)
+# 101946 = house_olkhunut # Olkhunut (unused)
+# house_tumert = k_almohad
+# house_almohad = k_almohad
+# 101875 = k_almohad
+# 2001071 = k_bjarmaland # Dvinok
+# house_gerulfing = c_holland # Gerulfing
+# 723 = c_anjou # Anjou
+# 741 = d_burgundy # Bourgogne
+# 678 = c_apulia # Hauteville
+# 752 = d_normandy # Normandie
+# 413 = d_poitou # Poitiers
+# 22006 = c_rennes
+# house_british_isles_briain = 695
+# 2001001 = c_lomza # Ossowski
+# 7220 = c_passau # Rapotonen
+# 541 = c_angouleme # Taillefer

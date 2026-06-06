@@ -1,0 +1,772 @@
+﻿ps_vanity_boseh_easter_egg = { # easteregg_marcus_bose  (vanilla is random)
+	pattern = "pattern_solid.dds"
+	color1 = "blue"	
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_x_pagan_smc_permian_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.505 } scale = { 1.0 1.0 }  }				
+	}
+}
+
+ps_vanity_astrup_hallkvist_easter_egg = { # easteregg_jon_astrup_hallkvist  (vanilla is random)
+	pattern = "pattern_solid.dds"
+	color1 = "red"	
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_x_pagan_smc_permian_05.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.505 } scale = { 1.0 1.0 }  }				
+	}
+}
+
+ps_vanity_brock_easter_egg = { # easteregg_joel_hansson
+	pattern = "pattern_solid.dds"
+	color1 = "white"	
+	color2 = "blue"
+	
+	colored_emblem = {
+		texture = "ps_special_canvas_fess.dds"
+		color1 = "blue"
+		color2 = "white"
+		instance = { position = { 0.5 0.505 } scale = { 1.0 1.0 }  }				
+	}
+}
+
+ps_vanity_verdugo_easter_egg = { # easteregg_emelie_verdugo
+	pattern = "pattern_solid.dds"	
+	color1 = "blue"		
+	color2 = "yellow"	
+	colored_emblem = {
+		texture = "ps_small_charge_lion_ramp_round_frame.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.505 0.51 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_olsson_easter_egg = { # easteregg_andreas_olsson  (vanilla is random)
+	pattern = "pattern_solid.dds"	
+	color1 = "white"		
+	color2 = "black"	
+	colored_emblem = {
+		texture = "ps_special_canvas_quarterly_indented.dds"
+		color1 = "white"
+		color2 = "black"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_lohman_easter_egg = { # easteregg_hanna_lohman  (vanilla is random)
+	pattern = "pattern_solid.dds"	
+	color1 = "yellow"		
+	color2 = "blue"	
+	colored_emblem = {
+		texture = "ps_special_canvas_gironny_08_undy.dds"
+		color1 = "yellow"
+		color2 = "blue"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_lane_easter_egg = { # easteregg_debbie_lane
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"		
+	color2 = "blue"	
+	colored_emblem = {
+		texture = "ps_special_canvas_pile_issant_from_dexter.dds"
+		color1 = "blue"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.51 } rotation = -90 scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_albarn_easter_egg = { # easteregg_melanie_albarn
+	pattern = "pattern_solid.dds"	
+	color1 = "blue"		
+	color2 = "red"	
+	
+	colored_emblem = {
+		texture = "ps_charge_heart_flaming.dds"
+		color1 = "yellow"
+		color2 = "red"
+		instance = { position = { 0.5 0.525 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_tolman_easter_egg = { # easteregg_daniel_tolman
+	pattern = "pattern_solid.dds"	
+	color1 = "black"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_small_charge_bell.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "black"
+		instance = { position = { 0.5 0.425 } scale = { 0.85 0.85 }  }
+	}		
+}
+
+ps_vanity_riedinger_easter_egg = { # easteregg_lenaic_riedinger (vanilla is random)
+	pattern = "pattern_solid.dds"	
+	color1 = "yellow"
+	color2 = "black"
+	
+	colored_emblem = {
+		texture = "ps_ord_fess_btw_2_chevrons.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_beaumont_easter_egg = { # easteregg_james_beaumont
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_special_lion_semis_lis.dds"
+		color1 = "yellow"
+		color2 = "white"
+	}
+	colored_emblem = {
+		texture = "ps_lion_ramp.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }		
+	}
+}
+
+ps_vanity_anward_easter_egg = { # easteregg_martin_anward
+	pattern="pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	colored_emblem={
+		texture="ps_bestiary_griffin.dds"	
+		color1 = "black"
+		color2 = "red"
+		color3 = "red"
+	}
+}
+
+ps_vanity_welch_easter_egg = { # easteregg_isabella_welch (vanilla is random)
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "yellow"
+	colored_emblem = {
+		texture = "ps_ord_cross_voided.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+ps_vanity_parkin_easter_egg = { # easteregg_joe_parkin
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ps_bestiary_owl.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "grey"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+	colored_emblem = {
+		texture = "ps_charge_moon_crescent.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "blue"
+		instance = { position = { 0.70 0.27 } scale = { 0.425 0.425 }  }
+	}	
+}
+
+ps_vanity_riggott_easter_egg = { # easteregg_william_riggott (vanilla is random)
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_lion_ramp_guard.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+ps_vanity_horler_easter_egg = { # easteregg_david_horler
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+	color2 = "red_light"
+	
+	colored_emblem = {
+		texture = "ps_bestiary_dragon_passant.dds"
+		color1 = "red_light"
+		color2 = "yellow_dark"
+		color3 = "black"
+	}
+}
+
+ps_vanity_carrick_easter_egg = { # easteregg_stella_carrick
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	
+	colored_emblem = {
+		texture = "ps_ord_fess_dancetty_crusilly.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}	
+}
+
+ps_vanity_mcilwham_easter_egg = { # easteregg_steacy_mcilwham
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	
+	colored_emblem = {
+		texture = "ps_charge_hand.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+ps_vanity_meredith_easter_egg = { # easteregg_nicholas_meredith
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	colored_emblem = {
+		texture = "ps_bestiary_wyvern_rising.dds"
+		color1 = "black"
+		color2 = "red"	
+		color3 = "white"		
+	}
+}
+
+ps_vanity_clohessy_easter_egg = { # easteregg_matthew_clohessy
+	pattern = "pattern_solid.dds"
+	color1 = "blue"	
+	color2 = "white"	
+	
+	colored_emblem = {
+		texture = "ps_ord_chevron_dim.dds"
+		color1 = "white"
+		color2 = "white"
+	}
+	colored_emblem = {
+		texture = "ps_small_charge_star_5pt.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.25 0.2 } scale = { 0.35 0.35 }  }	
+		instance = { position = { 0.75 0.2 } scale = { 0.35 0.35 }  }			
+		instance = { position = { 0.5 0.75 } scale = { 0.35 0.35 }  }		
+	}	
+}
+
+ps_vanity_du_welz_easter_egg = { # easteregg_max_weltz
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	
+	colored_emblem = {
+		texture = "ps_eagle.dds"
+		color1 = "black"
+		color2 = "red"
+		color3 = "white"	
+	}
+}
+
+ps_vanity_oltner = { # easteregg_alexander_oltner
+	pattern = "pattern_solid.dds"	
+	color1 = "blue"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_charge_mount_in_base.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.51 } scale = { 1.1 1.0 }  }
+	}		
+	colored_emblem = {
+		texture = "ps_bestiary_swan.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_dzediti = { # easteregg_lucia_dzediti
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "yellow"
+	colored_emblem = {
+		texture = "ps_small_charge_bee.dds"
+		color1 = "yellow"
+		color2 = "yellow"		
+		color3 = "yellow"
+		instance = { position = { 0.31 0.265 } scale = { 0.50 0.50 }  }
+		instance = { position = { 0.69 0.265 } scale = { 0.50 0.50 }  }
+		instance = { position = { 0.5 0.675 } scale = { 0.50 0.50 }  }	
+	}			
+}
+
+ps_vanity_carlberg = { # easteregg_joacim_carlberg
+	pattern = "pattern_solid.dds"	
+	color1 = "yellow"
+	color2 = "blue"
+	
+	colored_emblem = {
+		texture = "ps_charge_mount_in_base.dds"
+		color1 = "green_light"
+		color2 = "green_light"
+		instance = { position = { 0.5 0.55 } scale = { 1.0 1.0 }  }
+	}		
+	colored_emblem = {
+		texture = "ps_bestiary_serpent.dds"
+		color1 = "blue"
+		color2 = "red"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_berg_hulthen = { # easteregg_fei_berg_hulthen
+	pattern = "pattern_solid.dds"	
+	color1 = "red"
+	color2 = "yellow"
+	
+	colored_emblem = {
+		texture = "ps_special_frame_circle.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.45 } scale = { 0.85 0.85 }  }
+	}		
+	colored_emblem = {
+		texture = "ps_small_charge_wolf_head_round_frame.dds"
+		color1 = "black"
+		color2 = "red"
+		color3 = "white"
+		instance = { position = { 0.505 0.455 } scale = { -0.65 0.65 }  }
+	}		
+}
+
+ps_vanity_tiger = { # easteregg_linda_tiger
+	pattern = "pattern_solid.dds"	
+	color1 = "black"
+	color2 = "yellow"
+			
+	colored_emblem = {
+		texture = "ps_bestiary_tiger.dds"
+		color1 = "yellow"
+		color2 = "red_light"
+		color3 = "black"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_bjork = { # easteregg_olof_bjork
+	pattern = "pattern_solid.dds"	
+	color1 = "yellow"
+	color2 = "green"
+			
+	colored_emblem = {
+		texture = "ps_charge_tree_akershus.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_frostwhisper = { # easteregg_charna_frostwhisper
+	pattern = "pattern_solid.dds"	
+	color1 = "white"
+	color2 = "black"
+			
+	colored_emblem = {
+		texture = "ps_bestiary_spider.dds"
+		color1 = "black"
+		color2 = "black"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_schlegel = { # easteregg_lysann_schlegel
+	pattern = "pattern_solid.dds"	
+	color1 = "red"
+	color2 = "white"
+			
+	colored_emblem = {
+		texture = "ps_bestiary_unicorn.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_sorokin = { # easteregg_anton_sorokin
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+			
+	colored_emblem = {
+		texture = "ps_bestiary_raven_perched_on_branch.dds"
+		color1 = "black"
+		color2 = "brunatre"
+		color3 = "white"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_tisander = { # easteregg_emil_tisander
+	pattern = "pattern_solid.dds"	
+	color1 = "red"
+	color2 = "white"
+			
+	colored_emblem = {
+		texture = "ps_bestiary_elephant.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "red"
+		instance = { position = { 0.5 0.51 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_bialecki = { # easteregg_arthur_bialecki
+	pattern = "pattern_solid.dds"	
+	color1 = "blue"
+	color2 = "white"
+			
+	colored_emblem = {
+		texture = "ps_eagle.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}
+	colored_emblem = {
+		texture = "ps_small_charge_lis.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.41 } scale = { 0.3 0.3 }  }		
+	}	
+	colored_emblem = {
+		texture = "ps_small_charge_lis.dds"
+		color1 = "yellow_mid"
+		color2 = "yellow_mid"
+		instance = { position = { 0.5 0.41 } scale = { 0.3 0.3 }  }		
+	}			
+}
+
+ps_vanity_cywinski = { # easteregg_wojciech_cywinski
+	pattern = "pattern_solid.dds"	
+	color1 = "black"
+	color2 = "white"
+			
+	colored_emblem = {
+		texture = "ps_bestiary_swan_displayed.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_kacprzak = { # easteregg_artur_kacprzak
+	pattern = "ps_pattern_per_pale.dds"
+	color1 = "blue"
+	color2 = "red"
+	
+	colored_emblem = {
+		texture = "ps_per_pale_cross.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+	}
+	colored_emblem = {
+		texture = "ce_block_02.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.75 0.5 } scale = { 0.5 1.0 }  }
+	}
+	colored_emblem = {
+		texture = "ps_eagle_double.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "red"
+		mask = { 2 }
+	}
+	colored_emblem = {
+		texture = "ps_special_divider_vertical_thin.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}		
+}
+
+ps_vanity_mccallum = { # easteregg_struan_mccallum
+	pattern = "pattern_solid.dds"	
+	color1 = "green"
+	color2 = "white"
+			
+	colored_emblem = {
+		texture = "ps_charge_tower_variant.dds"
+		color1 = "white"
+		color2 = "white"
+		color3 = "green"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}		
+}
+
+ps_vanity_vilberg = { # easteregg_petter_vilberg
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+	color2 = "yellow"
+	
+	colored_emblem = {
+		texture = "ps_ord_cross_cant_lions.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "green"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+ps_vanity_majewski = { # easteregg_arkadiusz_majewski
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "yellow"
+		
+	colored_emblem = {
+		texture = "ps_small_charge_cross_on_pole.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.26 0.39 } scale = { 0.75 0.75 }  }
+	}	
+	colored_emblem = {
+		texture = "ps_lion_ramp_holding_right.dds"
+		color1 = "white"
+		color2 = "red_light"
+		color3 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}			
+}
+
+ps_vanity_holmgren = { # easteregg_zack_holmgren
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "blue"
+		
+	colored_emblem = {
+		texture = "ps_bestiary_horse_psst.dds"
+		color1 = "blue"
+		color2 = "blue"
+		color3 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}			
+}
+
+ps_vanity_potapczyk = { # easteregg_jakub_potapczyk
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "green"
+		
+	colored_emblem = {
+		texture = "ps_small_charge_lozenge.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.49 } scale = { 0.85 0.85 }  }
+	}			
+}
+
+ps_vanity_lundh = { # easteregg_petter_lundh
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_charge_mount_in_base_large.dds"
+		color1 = "green_light"
+		color2 = "green_light"
+		instance = { position = { 0.5 0.525 } scale = { 1.0 1.0 }  }
+	}	
+	colored_emblem = {
+		texture = "ps_bestiary_ibex_statant.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }		
+	}
+}
+
+ps_vanity_depre = { # easteregg_paul_depre
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_ord_fess.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}	
+	colored_emblem = {
+		texture = "ps_small_charge_star_6pt.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.24 0.475 } scale = { 0.3 0.3 }  }		
+		instance = { position = { 0.5 0.475 } scale = { 0.3 0.3 }  }		
+		instance = { position = { 0.76 0.475 } scale = { 0.3 0.3 }  }				
+	}
+}
+
+ps_vanity_uhl = { # easteregg_chad_uhl
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "blue"
+	
+	colored_emblem = {
+		texture = "ps_charge_garb.dds"
+		color1 = "blue"
+		color2 = "green_light"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}	
+}
+
+ps_vanity_deneche = { # easteregg_riad_deneche
+	pattern = "pattern_solid.dds"
+	color1 = "yellow_dark"
+	color2 = "black"
+	
+	colored_emblem = {
+		texture = "ps_x_mena_ord_bend_fimb.dds"
+		color1 = "black"
+		color2 = "white"
+		instance = { position = { 0.5 0.54 } scale = { 1.0 1.0 }  }
+	}	
+	colored_emblem = {
+		texture = "ps_small_charge_sword_sabre.dds"
+		color1 = "white"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } rotation = -145 scale = { 0.9 0.9 }  }
+	}		
+}
+
+ps_vanity_melosso = { # easteregg_fabian_franzen
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "yellow"
+	
+	colored_emblem = {
+		texture = "ps_eagle.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		color3 = "blue"	
+	}
+}
+
+ps_vanity_arvidsson_radestig = { # easteregg_stina_arvidsson_radestig
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+
+	colored_emblem = {
+		texture = "ps_bestiary_wolf_head.dds"
+		color1 = "black"
+		color2 = "red"
+		color3 = "white"	
+	}
+}
+
+ps_vanity_drake = { # easteregg_david_drake
+	pattern = "pattern_solid.dds"
+	color1 = "green"
+	color2 = "yellow"
+
+	colored_emblem = {
+		texture = "ps_bestiary_dragon_ramp_variant.dds"
+		color1 = "yellow"
+		color2 = "red_light"
+		color3 = "green"	
+		instance = { position = { 0.5 0.51 } scale = { 0.975 0.975 }  }		
+	}
+}
+
+ps_vanity_runge_moller = { # easteregg_sandra_runge_moller
+	pattern = "pattern_solid.dds"
+	color1 = "blue"
+	color2 = "white"
+
+	colored_emblem = {
+		texture = "ps_charge_tree_akershus.dds"
+		color1 = "white"
+		color2 = "white"
+	}
+}
+
+ps_vanity_cantalini = { # easteregg_jason_cantalini
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	
+	colored_emblem = {
+		texture = "ps_charge_mount_in_base_large.dds"
+		color1 = "green"
+		color2 = "green"
+		instance = { position = { 0.5 0.525 } scale = { 1.0 1.0 }  }
+	}	
+	colored_emblem = {
+		texture = "ps_bestiary_ibex_statant.dds"
+		color1 = "white"
+		color2 = "yellow"
+		color3 = "red"
+		instance = { position = { 0.51 0.5 } scale = { 1.0 1.0 }  }		
+	}
+}
+
+ps_vanity_verna = { # easteregg_flavio_verna (vanilla random)
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "red"
+	
+	colored_emblem = {
+		texture = "ps_div_barry_of_6.dds"
+		color1 = "yellow"
+		color2 = "red"
+	}	
+}
+
+ps_vanity_savazzi = { # easteregg_bianca_savazzi (vanilla random)
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "green"
+	
+	colored_emblem = {
+		texture = "ps_ord_cross.dds"
+		color1 = "green"
+		color2 = "green"
+	}	
+}
+
+ps_vanity_voleau = { # easteregg_maxence_voleau (vanilla random)
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "red"
+	
+	colored_emblem = {
+		texture = "ps_ord_bars_gemel_two_and_chief.dds"
+		color1 = "red"
+		color2 = "red"
+	}	
+}
