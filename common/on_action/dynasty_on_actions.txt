@@ -1,14 +1,277 @@
-﻿on_dynasty_created = {
-	effect = {
-		if = {
-			limit = { dynast = { has_trait = bastard } }
+# Latest and best version everything (Seemingly) works with rules. God I hope at least
+# I am sure there are better ways to do this.... but oh well. If it works, it works.
+
+on_dynasty_created = {
+    effect = {
+        if = {
+            limit = {
+                dynast = {
+                    has_trait = bastard
+                    NOT = { is_lowborn = yes }    # <-- prevents lowborn bastards from becoming founders
+                }
+            }
+
+            dynast = {
+
+                # =====================================================
+                # BASTARD → BASTARD FOUNDER
+                # =====================================================
+                remove_trait = bastard
+                add_trait = bastard_founder
+
+                # Save original dynasty for assigning children
+                save_scope_as = original_dynasty
+
+                # =====================================================
+                # DISABLE MODDED BASTARD FOUNDER CHECK
+                # =====================================================
+                if = {
+                    limit = { has_game_rule = nss_bastard_founder_disabled }
+
+                    # Disabled mode: only perform vanilla trait change
+                    # No cadet branch, no inheritance, no CoA logic, no child reassignment
+                }
+                else_if = {
+                    limit = {
+                        OR = {
+                            has_game_rule = nss_bastard_founder_enabled
+
+                            AND = {
+                                has_game_rule = nss_bastard_founder_landed
+                                highest_held_title_tier >= tier_barony
+                            }
+                        }
+                    }
+
+                    # =====================================================
+                    # DETERMINE PROPER DYNASTY INHERITANCE FOR BASTARD
+                    # =====================================================
+
+                    # MATERNAL INHERITANCE
+                    if = {
+                        limit = {
+                            mother = { exists = yes }
+                            is_bastard_of_real_mother = yes
+
+                            OR = {
+                                father = { NOT = { exists = yes } }      # Father unknown
+                                father = { is_lowborn = yes }           # Father lowborn
+
+                                mother = { faith = { has_doctrine = doctrine_gender_female_dominated } }
+                                mother = { faith = { has_doctrine = doctrine_gender_equal } }
+                            }
+                        }
+
+                        set_house = mother.house
+                        set_dynasty = mother.dynasty
+                    }
+
+                    # PATERNAL INHERITANCE (fallback)
+                    else_if = {
+                        limit = {
+                            father = { exists = yes }
+                            is_bastard_of_real_father = yes
+                        }
+
+                        set_house = father.house
+                        set_dynasty = father.dynasty
+                    }
+
+
+                    # ======================================================
+                    # CUSTOM CADET HOUSE LOGIC
+                    # ======================================================
+                    hidden_effect = {
+
+                        # =====================================================
+                        # REQUIRED vanilla naming scaffolding. Applies globally
+                        # =====================================================
+                        save_scope_as = new_head
+                        save_scope_as = new_house_head
+
+                        hidden_effect = {
+                            house.house_head = { save_scope_as = former_house_head }
+                            house = { save_scope_as = former_house }
+                        }
+
+                        # ===============================================================================
+                        # CACHE THE TRUE HOUSE FOUNDER (STABLE SCOPE) — MUST RUN BEFORE ANY CADET LOGIC
+                        # ================================================================================
+                        house = {
+                            house_head = { save_scope_as = founder }
+                        }
+			# Also save the dynasty head / dynasty founder as fallback (helps cover unlanded founders? Might not be needed now)
 			dynast = {
-				remove_trait = bastard
-				add_trait = bastard_founder
+    			    dynasty_head = { save_scope_as = founder }
 			}
-		}
-	}
-}
+
+                        # =====================================================================================
+                        # FRANKISH naming (prefix "de" + primary title). Thanks Franks, Normies and Occitoes. 
+                        # =====================================================================================
+                        if = {
+                            limit = {
+                                is_landed = yes
+                                highest_held_title_tier <= tier_duchy
+                                OR = {
+                                    culture = { has_cultural_pillar = heritage_frankish }
+                                    top_liege = {
+                                        has_title = title:k_france
+                                        culture = { has_cultural_pillar = heritage_frankish }
+                                    }
+                                }
+                            }
+
+                            create_cadet_branch = {
+                                prefix = dynnp_de
+                                name = cadet_name_style_primary_title
+                                save_scope_as = new_house
+                            }
+
+                            scope:new_house = {
+                                save_scope_as = new_house_head
+                                nss_coa_modify_cadet_coa = yes
+                            }
+                        }
+
+                        # =====================================================
+                        # Indian / East / Chinese / Korean (barony dynasty)
+                        # =====================================================
+                        else_if = {
+                            limit = {
+                                is_landed = yes
+                                culture = {
+                                    OR = {
+                                        has_cultural_pillar = heritage_indo_aryan
+                                        has_cultural_pillar = heritage_dravidian
+                                        has_cultural_pillar = heritage_viet
+                                        has_name_list = name_list_vietnamese
+                                        has_name_list = name_list_khmer
+                                        has_name_list = name_list_mon
+                                        has_name_list = name_list_cham
+                                        has_name_list = name_list_tai
+                                        has_cultural_pillar = heritage_chinese
+                                        has_name_list = name_list_han
+                                        has_cultural_pillar = heritage_korean
+                                        has_name_list = name_list_korean
+                                        has_cultural_pillar = heritage_buyeo
+                                        has_name_list = name_list_balhae
+                                    }
+                                }
+                                NOT = { faith.religion = religion:islam_religion }
+                            }
+
+                            create_cadet_branch = {
+                                name = cadet_name_style_barony_dynasty
+                                save_scope_as = new_house
+                            }
+
+                            scope:new_house = { generate_coa = yes }
+                        }
+
+                        # =====================================================
+                        # Malay County-Dynasty
+                        # =====================================================
+                        else_if = {
+                            limit = {
+                                is_landed = yes
+                                culture = { has_name_list = name_list_malay }
+                            }
+
+                            create_cadet_branch = {
+                                name = cadet_name_style_county_dynasty
+                                save_scope_as = new_house
+                            }
+
+                            scope:new_house = { generate_coa = yes }
+                        }
+
+                        # =====================================================
+                        # Japanese naming
+                        # =====================================================
+                        else_if = {
+                            limit = {
+                                culture = {
+                                    OR = {
+                                        has_cultural_pillar = heritage_japonic
+                                        has_name_list = name_list_yamato
+                                    }
+                                }
+                            }
+
+                            create_cadet_branch = {
+                                name = japanese_house_name_fallback
+                                save_scope_as = new_house
+                            }
+
+                            scope:new_house = { generate_coa = yes }
+                        }
+
+                        # =====================================================
+                        # DEFAULT cadet branching 
+                        # =====================================================
+                        else = {
+
+                            # ==========================================================================
+                            # UNLANDED BASTARD FOUNDER COA OVERRIDE — RUN FIRST TO AVOID BANNER MESSUP
+                            # ==========================================================================
+                            if = {
+                                limit = {
+                                    dynast = { has_trait = bastard_founder }
+				    NOT = { highest_held_title_tier >= tier_barony }  # Crucial, struggled forever with wrong scope
+                                    has_game_rule = nss_coa_rule_capital
+                                }
+
+                                # Create cadet branch first (needs grabbed dynasty)
+                                create_cadet_branch = { save_scope_as = new_house }
+
+                                # Clear inherited quartered CoA and generate a fully fitting random one
+                                scope:new_house = {
+                                    set_coa = none
+                                    generate_coa = yes
+                                }
+                            }
+                            else = {
+
+                                # =====================================================
+                                # Normal default cadet branch naming
+                                # =====================================================
+                                create_cadet_branch = { save_scope_as = new_house }
+
+                                scope:new_house = {
+                                    save_scope_as = new_house_head
+                                    nss_coa_modify_cadet_coa = yes
+                                }
+                            }
+                        }
+
+                        # ==================================================================
+                        # Assign all children of the new bastard founder to new cadet house
+                        # ==================================================================
+                        every_child = {
+                            limit = {
+                                parent = scope:dynast
+                                NOT = { house = scope:new_house }
+                            }
+                            set_house = scope:new_house
+                        }
+
+                    } # end hidden_effect
+
+                } # end else (full system enabled)
+
+            } # end dynast
+        } # end if
+    } # end effect
+} # end on_dynasty_created
+
+# ==================== GREAT WALL OF BASTARDS ========================
+
+
+
+
+
+
+
 
 # root = <character>
 # scope:dynasty = <dynasty>
@@ -53,7 +316,7 @@ on_became_house_head = {
 			#Set up the Serenity modifier
 			house = {
 				if = {
-					limit = { has_house_aspiration_parameter = aspect_of_serenity }
+					limit = { has_house_power_parameter = aspect_of_serenity }
 					if = {
 						limit = { has_house_head_parameter = peaceful_rule_yearly_modifier }
 						house_head = {
@@ -120,7 +383,7 @@ on_became_house_head = {
 			#Set up the Creation modifier
 			house = {
 				if = {
-					limit = { has_house_aspiration_parameter = aspect_of_creation }
+					limit = { has_house_power_parameter = aspect_of_creation }
 					if = {
 						limit = { has_house_head_parameter = creator_30_year_modifier }
 						house_head = {
@@ -284,87 +547,41 @@ on_house_relation_destroyed = {
 # scope:house = <house>
 on_house_aspiration_upgraded = {
 	effect = {
-		#####################
-    	# Mandala Government
-    	#####################
 		if = {
-			limit = { government_has_flag = government_is_mandala }
-			#Completion memory
-			if = {
-				limit = {
-					house ?= {
-						OR = {
-							has_house_aspiration_parameter = aspect_of_creation_05
-							has_house_aspiration_parameter = aspect_of_serenity_05
-							has_house_aspiration_parameter = aspect_of_destruction_05
-							has_house_aspiration_parameter = aspect_of_trickery_05
-						}
-					}
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_creation_05 }
-					}
-					create_character_memory = { type = completed_creation_aspect_memory }
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_serenity_05 }
-					}
-					create_character_memory = { type = completed_serenity_aspect_memory }
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_destruction_05 }
-					}		
-					create_character_memory = { type = completed_destruction_aspect_memory }
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_trickery_05 }
-					}	
-					create_character_memory = { type = completed_trickery_aspect_memory }
+			limit = {
+				house = { 
+					has_house_power_parameter = aspect_of_creation
+					NOT = { has_house_power_parameter = aspect_of_creation_01 }
 				}
 			}
-			#Upgrade memory
-			else_if = {
-				limit = {
-					house ?= {
-						NOR = {
-							has_house_aspiration_parameter = aspect_of_creation_01
-							has_house_aspiration_parameter = aspect_of_serenity_01
-							has_house_aspiration_parameter = aspect_of_destruction_01
-							has_house_aspiration_parameter = aspect_of_trickery_01
-						}
-					}
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_creation }
-					}
-					create_character_memory = { type = upgraded_creation_aspect_memory }
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_serenity }
-					}
-					create_character_memory = { type = upgraded_serenity_aspect_memory }
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_destruction }
-					}		
-					create_character_memory = { type = upgraded_destruction_aspect_memory }
-				}
-				if = {
-					limit = {
-						house = { has_house_aspiration_parameter = aspect_of_trickery }
-					}	
-					create_character_memory = { type = upgraded_trickery_aspect_memory }
+			create_character_memory = { type = upgraded_creation_aspect_memory }
+		}
+		if = {
+			limit = {
+				house = { 
+					has_house_power_parameter = aspect_of_serenity
+					NOT = { has_house_power_parameter = aspect_of_serenity_01 }
 				}
 			}
-			#Go you!
-			trigger_event = tgp_east_asia_mandala_events.1000
+			create_character_memory = { type = upgraded_serenity_aspect_memory }
+		}
+		if = {
+			limit = {
+				house = { 
+					has_house_power_parameter = aspect_of_destruction
+					NOT = { has_house_power_parameter = aspect_of_destruction_01 }
+				}
+			}		
+			create_character_memory = { type = upgraded_destruction_aspect_memory }
+		}
+		if = {
+			limit = {
+				house = { 
+					has_house_power_parameter = aspect_of_trickery
+					NOT = { has_house_power_parameter = aspect_of_trickery_01 }
+				}
+			}	
+			create_character_memory = { type = upgraded_trickery_aspect_memory }
 		}
 	}
 }
@@ -374,6 +591,7 @@ on_house_aspiration_upgraded = {
 # scope:house = <house>
 on_house_aspiration_changed = {
     effect = {
+
     	#####################
     	# Mandala Government
     	#####################
@@ -419,7 +637,7 @@ on_house_aspiration_changed = {
 	    	#Give or update the Creator modifier
 	    	if = {
 	    		limit = {
-	    			house = { has_house_aspiration_parameter = aspect_of_creation } #Unop aspect_of_creation is a house aspiration parameter 
+	    			house = { has_house_head_parameter = aspect_of_creation }
 	    			is_house_head = yes
 	    		}
 	    		#Save what we gained so far so we can add it to the refreshed variable
@@ -487,28 +705,61 @@ on_house_aspiration_changed = {
 	    	#Just started on this track
 	    	if = {
 	    		limit = {
-	    			house = { has_house_aspiration_parameter = aspect_of_creation_01 }
+	    			house = {
+	    				has_house_power_parameter = aspect_of_creation
+	    				NOR = {
+	    					has_house_power_parameter = aspect_of_creation_02
+	    					has_house_power_parameter = aspect_of_creation_03
+	    					has_house_power_parameter = aspect_of_creation_04
+	    					has_house_power_parameter = aspect_of_creation_05
+	    				}
+	    			}
 	    		}
 	    		create_character_memory = { type = picked_creation_aspect_memory }
 	    	}
 	    	if = {
 	    		limit = {
-	    			house = { has_house_aspiration_parameter = aspect_of_serenity_01 }
+	    			house = {
+	    				has_house_power_parameter = aspect_of_serenity
+	    				NOR = {
+	    					has_house_power_parameter = aspect_of_serenity_02
+	    					has_house_power_parameter = aspect_of_serenity_03
+	    					has_house_power_parameter = aspect_of_serenity_04
+	    					has_house_power_parameter = aspect_of_serenity_05
+	    				}
+	    			}
 	    		}	
 	    		create_character_memory = { type = picked_serenity_aspect_memory }
 	    	}
 	    	if = {
 	    		limit = {
-	    			house = { has_house_aspiration_parameter = aspect_of_destruction_01 }
+	    			house = {
+	    				has_house_power_parameter = aspect_of_destruction
+	    				NOR = {
+	    					has_house_power_parameter = aspect_of_destruction_02
+	    					has_house_power_parameter = aspect_of_destruction_03
+	    					has_house_power_parameter = aspect_of_destruction_04
+	    					has_house_power_parameter = aspect_of_destruction_05
+	    				}
+	    			}
 	    		}
 	    		create_character_memory = { type = picked_destruction_aspect_memory }
 	    	}
 	    	if = {
 	    		limit = {
-	    			house = { has_house_aspiration_parameter = aspect_of_trickery_01 }
+	    			house = {
+	    				has_house_power_parameter = aspect_of_trickery
+	    				NOR = {
+	    					has_house_power_parameter = aspect_of_trickery_02
+	    					has_house_power_parameter = aspect_of_trickery_03
+	    					has_house_power_parameter = aspect_of_trickery_04
+	    					has_house_power_parameter = aspect_of_trickery_05
+	    				}
+	    			}
 	    		}
 	    		create_character_memory = { type = picked_trickery_aspect_memory }
 	    	}
     	}
 	}
 }
+
