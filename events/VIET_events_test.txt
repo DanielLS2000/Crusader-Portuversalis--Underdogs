@@ -1,0 +1,461 @@
+﻿############################################################################################################################
+# 
+# Testing/Debugging/Misc Notes
+# 
+# Animations: idle, chancellor, steward, marshal, spymaster, chaplain, anger, rage, disapproval, disbelief, disgust, fear, sadness, shame, shock, worry, boredom, grief, paranoia, dismissal, flirtation, flirtation_left, love, schadenfreude, stress, happiness, ecstasy, admiration, lunatic (?), scheme, beg, pain, newborn, sick, severelywounded, prisonhouse, prisondungeon, war_attacker, war_defender, war_over_tie, war_over_win, war_over_loss, pregnant, personality_honorable, personality_dishonorable, personality_bold, personality_coward, personality_greedy, personality_content, personality_vengeful, personality_forgiving, personality_rational, personality_irrational, personality_compassionate, personality_callous, personality_zealous, personality_cynical
+# 
+# mx_cue_sacredrite = solemn flutes that becomes more orchestral and bigger as it continues
+# mx_cue_epic_sacral_moment = epic stuff, not as epic as 
+# mx_cue_touching_moment = sweeping orchestra
+# mx_cue_positive_effect = triumphant orchestra
+# mx_cue_peace_ensues = deep and calmer horn and brass version of mx_cue_crusade_starts
+# mx_cue_faith_conversion = nice orchestra, a little fantasy like
+# mx_cue_birth = harp and light orchestra theme version
+# mx_cue_seduction = ??? harp and strings??? A little Celtic, and a little bittersweet
+# mx_cue_marriage = low tune of woodwinds and plucked strings that ends somewhat quicklier than the others it seems
+# mx_cue_negative = there is a sad singing wailing woman along with the tragic music - VERY QUICK THOUGH
+# mx_cue_low_key_positive = dance-y kind of tavern theme
+# 
+############################################################################################################################
+
+
+###########################################################################################################################
+# 
+# OLD EVENTS NOT INCLUDED -- will come back to some of these later
+# 
+# Dream - Temptation VIETnam.221-223 - to do later
+# African fufu feast - VIETmisc.2005 - Fufu did not exist in Africa at the time, since it relies on a New World plant, cassava
+# Book is 3Deep5Me - VIETmisc.8329 - too similar to new event
+# Courtier picks up games hobby - VIETmisc.8437 - no CK3 equivalent
+# Courtier chokes and dies - VIETmisc.8078-8079 - to do later, need to look more into how to code death and death reasons
+# Child wonders what to do when growing up - VIETMisc.8081 - to do later, will do several childhood events at once
+# Miscellaneous artifact events - VIETmisc.8297 - VIETmisc.8310 - to do later, when PI adds in a proper official artifact system
+# Kobold mine infestation - VIETmisc.2276 - province event, to do later
+# Misc artifact events - VIETmisc.8297 - VIETmisc.8310 - to do later, when PI adds in a proper official artifact system
+# Meeting the Lithuanian goddess of death - VIETmisc.8373-8374 - need to revamp, to do later
+# Banshee Event - VIETmisc.8375 - need to revamp for culture province, to do later - NOT COUNTY EVENT TAKE NOTE
+# Ghost - VIETmisc.8391 - province event, combined with another event
+# Black cat events - VIETmisc.8397-8398 - revise, to do later
+# Those are just fantasies for people who don't have brothers/sisters - VIETmisc.2240 - similar event in new VIET
+# Content - Fine with illness or disability - VIETnam.76 - rework later
+# Craven - foolish while sparring - VIETnam.84 - rework later
+# Proud - Muslim fasting outside Ramadan (problem) - VIETnam.86 - rework later with Ramadan
+# Gluttonous - tasty food to eat! - VIETnam.90 - too many tasty foods
+# Trusting - character got pranked by a courtier - VIETnam.93 - rework later
+# Deceitful - Never show true self - VIETnam.94 - rework later
+# Cruel - subjects fear character - VIETnam.96 - rework later
+# Hebrew Mouthwash - VIETmisc.2106 - wait until PI develops Jewish flavor/cultures more
+# Suspicious courtiers talking - VIETmisc.8013 - too similar to vanilla CK3 event
+# Chamber Pot Docs - VIETmisc.8016 - redo later?
+# Young Musician lady and husband - VIETmisc.8020-8021 - rework later
+# Chinese lady visits - VIETmisc.8037-8038 - to do later
+# Trying to remember what thinking about - VIETScarborough.6-7 - needs to be lengthier
+# Choke to death - VIETScarboroughFair.15 -figure out death stuff later
+# Teenage son is fornicating with a maid - VIETScarborough.20 - rework when add in childhood events
+# Noticing pretty maids - VIETScarboroughFair.21 - rework later
+# Supposedly corrupt officials - VIETScarboroughFair.24 - rework later
+# Meta joke about chicken puns (safe) - VIETScarboroughFair.25 - rework later
+# Eating baklava - VIETScarboroughFair.26 - similar to existing events
+# Merchant abacus - VIETScarboroughFair.28 - to do later, when PI adds in a proper official artifact system
+# Misc province events - VIETScarboroughFair.29-31 - province events, to do later
+# Battle/war events - VIETScarboroughFair.33-39 - rework later
+# Strange amber jewelry - VIETScarboroughFair.42 - rework later
+# Misc events - VIETScarboroughFair.44, 46 - rework later
+# Incest - VIETScarborough.47 - province event
+# Spice Merchant - VIETmisc.8157 - superceded by decision event
+# Pasta spice - VIETmisc.8158 - needs to be lengthier
+# Type of onion - VIETmisc.8161 - needs to be lengthier
+# Bathing in saffron to reduce melancholia - VIETmisc.8165 - good but need to look at how depression workss
+# Asafoetida spice = VIETmisc.8167 - need to rethink this event
+# Cardamom in Scandinavia - VIETmisc.8170 - not sure why I have this, too weirdly specific?
+# Chopped Cilantro - VIETmisc.8175 - ?????
+# Leyden Cheese - VIETmisc.8178 - might be anachronistic
+# Juniper Berry male version - VIETmisc.8183 - no need for extra now
+# Holy Tulsi/Basil - VIETmisc.8189 - ????
+# Rosewater handwashing - VIETmisc.8193 - ????
+# Rosewater funeral - VIETmisc.8195 - ????
+# Mazoga the Orc - VIETmisc.8343-8345 - wait for a better system for determining champions
+# Misplaced ring - VIETmisc.2050, VIETmisc.2056 - nah
+# Kid throws up on you - VIETmisc.2055 - rework later when add in childhood events
+# Sunset/sunrise color wondering - VIETmisc.2061 - ????
+# Noise event - VIETmisc.2062 - already done in a way
+# Sunset Watcher - VIETmisc.2064-2068 - turn into decision
+# Itching Event - VIETmisc.2069 - already have one
+# Arrival of Baklava - VIETmisc.2074 - kinda overlap
+# Village disappearance - VIETmisc.2078 - redundant with other similar events
+# Too much salt - VIETmisc.2079 - redundant
+# Courtier nose-picking - VIETmisc.2080 - redundant
+# Missing baklava - VIETmisc.2081 - ?????
+# Sex event - VIETmisc.2082 - ?????
+# More sex stuff - VIETmisc.2087-VIETmisc.2091 - too lazy to reword
+# Can't remember a dream - VIETmisc.2092 - already put back in
+# Loud fart - VIETold.2094-VIETmisc.2095 - I think vanilla has something like this
+# Melon joke - VIETmisc.2199 - not sure why it's in the bread section
+# Rose Garden - VIETmisc.8196 - too complex, try later
+# Marry off girl to an ugly courtier - VIETmisc.8201 - too lazy
+# Stumble around at night - VIETmisc.8105 - too similar to previous event
+# Mysterious Visions in County - VIETmisc.4038 - too similar to other events
+# Succubus event - VIETmisc.8107 - ?????
+# Choking on food at night event - VIETmisc.8109 - Eh
+# Grave robbing - VIETmisc.8112, VIETmisc.8113 - maybe try later
+# Come across another monument - VIETmisc.8449 - redundant with travel events
+# Province becomes well-known for its baklava - VIETmisc.8450 - maybe later
+# Earwax as lip balm - VIETmisc.2311 - this is a later modern invention
+# Sailor earring Christian burial - VIETmisc.2312 - can't find source for this
+# 
+# 
+# USED ALREADY PROVINCIAL
+# 8093
+# 8094
+# 8101
+# 
+###########################################################################################################################
+
+
+###########################################################################################################################
+# 
+# ARTIFACTS LEFT OUT FOR NOW
+# 
+# Ancient Pottery
+# Ancient Ostracon
+# African (Nok) Terracotta Figure
+# Cuneiform Tablet
+# Wolf Pelt
+# Decorative Lute
+# Female Marble Statue (Hellenic)
+# Male Marble Statue (Hellenic)
+# Mythical Creature's Bone
+# Statue of Guan Yu
+# Flower Vase
+# Ancient Statue Desert
+# Ancient Stone Head (Celtic)
+# Landscape Painting (Lake)
+# Landscape Painting (Ruin)
+# Landscape Painting (Forest)
+# Recipe for "Shadow Banish" Wine
+# 
+###########################################################################################################################
+
+
+
+#################################################################################################################################
+# 
+# PRESTIGE & PIETY GAINS/LOSSES - These are only rough and flexible guidelines
+# 
+# 01-50 		= Range
+# 10-30 		= Average
+# 01-09 		= Extremely minor events - e.g. stubbed a toe
+# 05/10/15/20	= Minor events involving self or lesser ones involving others like servants - cannot find documents, mention something to a servant, expressing simple opinions
+# 20/25/30/35	= Minor events involving others - chatting with courtiers about various things, expressing opinions to a lot of people
+# 40/50			= Major events (that aren't super major) - crazy stuff happens with envoy
+# 
+# 
+#################################################################################################################################
+
+
+
+namespace = VIETtest
+
+
+# Prestige and piety test
+VIETtest.0001 = {
+	type = character_event
+	title = VIETmisc.0001.t
+	desc = VIETmisc.0001.desc
+	theme = VIET_theme_tuscan_country
+	orphan = yes 
+	
+	left_portrait = root
+	#right_portrait = root
+	
+	on_trigger_fail = {
+		add_gold = 1000
+	}
+	
+	trigger = {
+		is_adult = yes
+		has_global_variable = VIET_is_active
+	}
+	
+	option = {
+		name = VIETmisc.0001.a
+		add_stress = 1
+	}
+}
+
+# Artifact test
+VIETtest.0008 = {
+	type = character_event
+	title = VIETtest.0008.t
+	desc = VIETtest.0008.desc
+	theme = VIET_theme_tuscan_country
+	orphan = yes 
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	artifact = { # To display the artifact in the event-window
+        target = scope:VIET_baklava_test
+        position = lower_center_portrait
+    }
+
+	immediate = {
+		hidden_effect_new_object = {
+			create_artifact = {	
+				name = VIET_recipe_baklava_name
+				description = VIET_recipe_baklava_desc
+				rarity = common
+				type = VIET_recipe
+				visuals = VIET_cool_baklava
+				quality = 2
+				wealth = 2
+				modifier = artifact_monthly_prestige_5_modifier
+				save_scope_as = VIET_baklava_test
+				decaying = no
+			}
+			scope:VIET_baklava_test = {
+				add_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier
+			}
+		}
+		# hidden_effect_new_object = {
+		# 	create_artifact = {	
+		# 		name = VIET_recipe_sweetroll_name
+		# 		description = VIET_recipe_sweetroll_desc
+		# 		#rarity = masterwork
+		# 		type = VIET_recipe
+		# 		visuals = VIET_legendary_sweetroll
+		# 		quality = 2
+		# 		wealth = 2
+		# 		modifier = artifact_monthly_piety_8_modifier
+		# 		save_scope_as = VIET_baklava_test
+		# 	}
+		# 	scope:VIET_baklava_test = {
+		# 		flag_as_trash_artifact = yes
+		# 		add_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier
+		# 	}
+		# }
+	}
+	
+	option = {
+		name = VIETtest.0008.a
+		show_as_tooltip = {
+			scope:VIET_baklava_test = {
+				set_owner = {
+					target = root
+				}
+			}
+		}
+	}
+	option = {
+		name = VIETmisc.5005.b		
+		hidden_effect = {
+			destroy_artifact = scope:VIET_baklava_test
+		}
+	}
+}
+
+# Artifact test
+VIETtest.0009 = {
+	type = character_event
+	title = VIETtest.0009.t
+	desc = VIETtest.0009.desc
+	theme = VIET_theme_skyrim_forest
+	orphan = yes 
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	artifact = { # To display the artifact in the event-window
+        target = scope:VIET_hummus_test
+        position = lower_center_portrait
+    }
+
+	immediate = {
+		hidden_effect_new_object = {
+			create_artifact = {	
+				name = VIET_recipe_hummus_name
+				description = VIET_recipe_hummus_desc
+				rarity = famed
+				type = VIET_recipe
+				visuals = VIET_hummus
+				quality = 15
+				wealth = 15
+				modifier = artifact_diplomacy_per_prestige_level_modifier
+				modifier = artifact_killer_4_artifact_modifier
+				save_scope_as = VIET_hummus_test
+				decaying = no
+				history = {
+					type = created_before_history
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = VIETtest.0009.a
+		show_as_tooltip = {
+			scope:VIET_hummus_test = {
+				set_owner = {
+					target = root
+				}
+			}
+		}
+	}
+	option = {
+		name = VIETtest.0008.a
+		destroy_artifact = scope:VIET_hummus_test
+	}
+}
+
+# Artifact book test
+VIETtest.0010 = {
+	type = character_event
+	title = VIETtest.0010.t
+	desc = VIETtest.0010.desc
+	theme = seduction
+	orphan = yes 
+	
+	left_portrait = {
+		character = root
+		animation = schadenfreude
+	}
+	artifact = { # To display the artifact in the event-window
+        target = scope:VIET_lusty_argonian_maid
+        position = lower_center_portrait
+    }
+
+	immediate = {
+		hidden_effect_new_object = {
+			create_artifact = {	
+				name = VIET_lusty_argonian_maid_name
+				description = VIET_lusty_argonian_maid_desc
+				#rarity = illustrious
+				type = journal
+				visuals = book
+				quality = 65
+				wealth = 65
+				modifier = artifact_fertility_gain_1_modifier
+				save_scope_as = VIET_lusty_argonian_maid
+				decaying = no
+				history = {
+					type = created_before_history
+				}
+			}
+		}
+	}
+	
+	option = {
+		name = VIETtest.0010.a
+		show_as_tooltip = {
+			scope:VIET_lusty_argonian_maid = {
+				set_owner = {
+					target = root
+				}
+			}
+		}
+	}
+	option = {
+		name = VIETtest.0010.b
+		destroy_artifact = scope:VIET_lusty_argonian_maid
+	}
+}
+
+
+# Artifact test - cost
+VIETtest.0011 = {
+	type = character_event
+	title = VIETtest.0008.t
+	desc = VIETtest.0008.desc
+	theme = VIET_theme_tuscan_country
+	orphan = yes 
+	
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	artifact = { # To display the artifact in the event-window
+        target = scope:VIET_baklava_test
+        position = lower_center_portrait
+    }
+
+	immediate = {
+		hidden_effect_new_object = {
+			create_artifact = {	
+				name = VIET_recipe_baklava_name
+				description = VIET_recipe_baklava_desc
+				rarity = common
+				type = VIET_recipe
+				visuals = VIET_cool_baklava
+				quality = 2
+				wealth = 1000
+				modifier = artifact_monthly_prestige_5_modifier
+				save_scope_as = VIET_baklava_test
+				decaying = no
+			}
+			scope:VIET_baklava_test = {
+				add_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier
+			}
+		}
+		# hidden_effect_new_object = {
+		# 	create_artifact = {	
+		# 		name = VIET_recipe_sweetroll_name
+		# 		description = VIET_recipe_sweetroll_desc
+		# 		#rarity = masterwork
+		# 		type = VIET_recipe
+		# 		visuals = VIET_legendary_sweetroll
+		# 		quality = 2
+		# 		wealth = 2
+		# 		modifier = artifact_monthly_piety_8_modifier
+		# 		save_scope_as = VIET_baklava_test
+		# 	}
+		# 	scope:VIET_baklava_test = {
+		# 		flag_as_trash_artifact = yes
+		# 		add_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier
+		# 	}
+		# }
+	}
+	
+	option = {
+		name = VIETtest.0008.a
+		show_as_tooltip = {
+			scope:VIET_baklava_test = {
+				set_owner = {
+					target = root
+				}
+			}
+		}
+	}
+	option = {
+		name = VIETmisc.5005.b		
+		hidden_effect = {
+			destroy_artifact = scope:VIET_baklava_test
+		}
+	}
+}
+
+# Oblivion Test
+VIETtest.0012 = {
+	type = character_event
+	title = VIETtest.0008.t
+	desc = VIETmisc.0001.a
+	theme = VIET_theme_tuscan_country
+	orphan = yes 
+	
+	left_portrait = scope:uriel
+	right_portrait = scope:martin
+	lower_left_portrait = scope:baurus
+	lower_right_portrait = scope:jauffre
+
+	immediate = {
+		character:VIET_oblivion_character_001 = { save_scope_as = uriel }
+		character:VIET_oblivion_character_002 = { save_scope_as = martin }
+		character:VIET_oblivion_character_003 = { save_scope_as = baurus }
+		character:VIET_oblivion_character_004 = { save_scope_as = jauffre }
+	}
+	
+	option = {
+		name = VIETmisc.0001.a
+	}
+}

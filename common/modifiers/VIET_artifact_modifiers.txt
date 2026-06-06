@@ -1,0 +1,563 @@
+﻿
+
+
+artifact_VIET_lusty_argonian_maid_modifier = {
+	fertility = 0.02
+	courting_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
+	seduce_scheme_phase_duration_add = miniscule_scheme_phase_duration_bonus_value
+}
+
+
+####################################################################################
+#
+# Recipie Artifacts
+#
+####################################################################################
+
+artifact_VIET_baklava_recipe_modifier_1 = {
+	monthly_prestige = 0.04
+	stress_gain_mult = -0.05
+	stress_loss_mult = 0.05
+}
+artifact_VIET_baklava_recipe_modifier_2 = {
+	monthly_prestige = 0.08
+	monthly_court_grandeur_change_add = 0.1
+	stress_gain_mult = -0.1
+	stress_loss_mult = 0.1
+}
+artifact_VIET_baklava_recipe_modifier_3 = {
+	monthly_prestige = 0.12
+	monthly_court_grandeur_change_add = 0.2
+	stress_gain_mult = -0.15
+	stress_loss_mult = 0.15
+}
+artifact_VIET_baklava_recipe_modifier_4 = {
+	monthly_prestige = 0.16
+	monthly_court_grandeur_change_add = 0.3
+	stress_gain_mult = -0.2
+	stress_loss_mult = 0.2
+}
+
+artifact_VIET_sweetroll_recipe_modifier_1 = {
+	courtier_and_guest_opinion = 2
+	stress_gain_mult = -0.05
+	stress_loss_mult = 0.05
+}
+artifact_VIET_sweetroll_recipe_modifier_2 = {
+	courtier_and_guest_opinion = 4
+	stress_gain_mult = -0.1
+	stress_loss_mult = 0.1
+}
+artifact_VIET_sweetroll_recipe_modifier_3 = {
+	courtier_and_guest_opinion = 6
+	stress_gain_mult = -0.15
+	stress_loss_mult = 0.15
+}
+artifact_VIET_sweetroll_recipe_modifier_4 = {
+	courtier_and_guest_opinion = 8
+	stress_gain_mult = -0.2
+	stress_loss_mult = 0.2
+}
+
+artifact_VIET_hummus_recipe_modifier_1 = {
+	health = 0.1
+	stress_gain_mult = -0.03
+	stress_loss_mult = 0.03
+}
+artifact_VIET_hummus_recipe_modifier_2 = {
+	health = 0.2
+	stress_gain_mult = -0.06
+	stress_loss_mult = 0.06
+}
+artifact_VIET_hummus_recipe_modifier_3 = {
+	health = 0.3
+	stress_gain_mult = -0.09
+	stress_loss_mult = 0.09
+}
+artifact_VIET_hummus_recipe_modifier_4 = {
+	health = 0.4
+	stress_gain_mult = -0.12
+	stress_loss_mult = 0.12
+}
+
+artifact_VIET_yogurt_recipe_modifier_1 = {
+	health = 0.2
+	negate_health_penalty_add = 0.05
+}
+artifact_VIET_yogurt_recipe_modifier_2 = {
+	health = 0.3
+	negate_health_penalty_add = 0.1
+}
+artifact_VIET_yogurt_recipe_modifier_3 = {
+	health = 0.4
+	negate_health_penalty_add = 0.15
+}
+artifact_VIET_yogurt_recipe_modifier_4 = {
+	health = 0.5
+	negate_health_penalty_add = 0.2
+}
+
+artifact_VIET_savory_pie_recipe_modifier_1 = {
+	monthly_prestige = 0.04
+}
+artifact_VIET_savory_pie_recipe_modifier_2 = {
+	monthly_prestige = 0.08
+}
+artifact_VIET_savory_pie_recipe_modifier_3 = {
+	monthly_prestige = 0.12
+	monthly_court_grandeur_change_add = 0.1
+}
+artifact_VIET_savory_pie_recipe_modifier_4 = {
+	monthly_prestige = 0.16
+	monthly_court_grandeur_change_add = 0.2
+}
+
+artifact_VIET_fruit_pie_recipe_modifier_1 = {
+	courtier_and_guest_opinion = 2
+	owned_hostile_scheme_success_chance_add = 1
+	owned_personal_scheme_success_chance_add = 1
+}
+artifact_VIET_fruit_pie_recipe_modifier_2 = {
+	courtier_and_guest_opinion = 4
+	owned_hostile_scheme_success_chance_add = 2
+	owned_personal_scheme_success_chance_add = 2
+}
+artifact_VIET_fruit_pie_recipe_modifier_3 = {
+	courtier_and_guest_opinion = 6
+	owned_hostile_scheme_success_chance_add = 3
+	owned_personal_scheme_success_chance_add = 3
+}
+artifact_VIET_fruit_pie_recipe_modifier_4 = {
+	courtier_and_guest_opinion = 8
+	owned_hostile_scheme_success_chance_add = 4
+	owned_personal_scheme_success_chance_add = 4
+}
+
+artifact_VIET_bean_soup_recipe_modifier_1 = {
+	negate_health_penalty_add = 0.05
+	county_opinion_add = 1
+	monthly_piety = 0.1
+	monthly_prestige = -0.5
+}
+artifact_VIET_bean_soup_recipe_modifier_2 = {
+	negate_health_penalty_add = 0.1
+	county_opinion_add = 2
+	monthly_piety = 0.2
+	monthly_prestige = -0.4
+}
+artifact_VIET_bean_soup_recipe_modifier_3 = {
+	negate_health_penalty_add = 0.15
+	county_opinion_add = 3
+	monthly_piety = 0.3
+	monthly_prestige = -0.3
+}
+artifact_VIET_bean_soup_recipe_modifier_4 = {
+	negate_health_penalty_add = 0.2
+	county_opinion_add = 4
+	monthly_piety = 0.4
+	monthly_prestige = -0.2
+}
+
+artifact_VIET_dumpling_recipe_modifier_1 = {
+	provisions_use_mult = -0.05
+	provisions_capacity_mult = 0.05
+	stress_gain_mult = -0.05
+	stress_loss_mult = 0.05
+}
+artifact_VIET_dumpling_recipe_modifier_2 = {
+	provisions_use_mult = -0.1
+	provisions_capacity_mult = 0.1
+	stress_gain_mult = -0.1
+	stress_loss_mult = 0.1
+}
+artifact_VIET_dumpling_recipe_modifier_3 = {
+	provisions_use_mult = -0.15
+	provisions_capacity_mult = 0.15
+	stress_gain_mult = -0.15
+	stress_loss_mult = 0.15
+}
+artifact_VIET_dumpling_recipe_modifier_4 = {
+	provisions_use_mult = -0.2
+	provisions_capacity_mult = 0.2
+	stress_gain_mult = -0.2
+	stress_loss_mult = 0.2
+}
+
+artifact_VIET_fruit_preserve_recipe_modifier_1 = {
+	provisions_use_mult = -0.05
+	provisions_capacity_mult = 0.05
+	health = 0.1
+	negate_diplomacy_penalty_add = 1
+}
+artifact_VIET_fruit_preserve_recipe_modifier_2 = {
+	provisions_use_mult = -0.1
+	provisions_capacity_mult = 0.1
+	health = 0.2
+	negate_diplomacy_penalty_add = 2
+}
+artifact_VIET_fruit_preserve_recipe_modifier_3 = {
+	provisions_use_mult = -0.15
+	provisions_capacity_mult = 0.15
+	health = 0.3
+	negate_diplomacy_penalty_add = 3
+}
+artifact_VIET_fruit_preserve_recipe_modifier_4 = {
+	provisions_use_mult = -0.2
+	provisions_capacity_mult = 0.2
+	health = 0.4
+	negate_diplomacy_penalty_add = 4
+}
+
+artifact_VIET_tofu_recipe_modifier_1 = {
+	monthly_piety = 0.1
+	health = 0.1
+	stress_gain_mult = -0.05
+	stress_loss_mult = 0.05
+}
+artifact_VIET_tofu_recipe_modifier_2 = {
+	monthly_piety = 0.2
+	health = 0.2
+	stress_gain_mult = -0.1
+	stress_loss_mult = 0.1
+}
+artifact_VIET_tofu_recipe_modifier_3 = {
+	monthly_piety = 0.3
+	health = 0.3
+	stress_gain_mult = -0.15
+	stress_loss_mult = 0.15
+}
+artifact_VIET_tofu_recipe_modifier_4 = {
+	monthly_piety = 0.4
+	health = 0.4
+	stress_gain_mult = -0.2
+	stress_loss_mult = 0.2
+}
+
+####################################################################################
+#
+# Clutter Artifacts
+#
+####################################################################################
+
+artifact_VIET_abacus_modifier = {
+	stewardship = 1
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.04
+	monthly_learning_lifestyle_xp_gain_mult = 0.02
+}
+
+artifact_VIET_calipers_modifier = {
+	stewardship = 1
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.01
+	monthly_prestige = -0.1
+}
+
+artifact_VIET_magnifying_glass_modifier = {
+	intrigue = 1
+	learning = 1
+}
+
+artifact_VIET_hourglass_modifier = {
+	stewardship = 1
+}
+
+artifact_VIET_nutcracker_modifier = {
+	monthly_prestige = 0.1
+}
+
+artifact_VIET_star_chart_modifier = {
+	learning = 1
+	monthly_learning_lifestyle_xp_gain_mult = 0.03
+	monthly_prestige = 0.08
+}
+
+artifact_VIET_silverware_set_modifier = {
+	monthly_prestige = 0.15
+	monthly_court_grandeur_change_add = 0.1
+}
+
+artifact_VIET_exotic_quill_pen_modifier = {
+	monthly_prestige = 0.12
+}
+
+artifact_VIET_beautiful_pitcher_modifier = {
+	monthly_prestige = 0.12
+}
+
+artifact_VIET_basic_pitcher_modifier = {
+	monthly_prestige = 0.05
+	character_travel_safety = 1
+}
+
+artifact_VIET_secure_chest_modifier = {
+	intrigue = 1
+	enemy_hostile_scheme_success_chance_add = -10
+	owned_hostile_scheme_success_chance_add = 3
+}
+
+artifact_VIET_hand_mirror_modifier = {
+	general_opinion = 4
+	attraction_opinion = 4
+}
+
+artifact_VIET_ivory_chess_set_modifier = {
+	martial = 1
+	monthly_prestige = 0.06
+	monthly_martial_lifestyle_xp_gain_mult = 0.04
+}
+
+artifact_VIET_wooden_chess_set_modifier = {
+	martial = 1
+	monthly_prestige = 0.03
+	monthly_martial_lifestyle_xp_gain_mult = 0.02
+}
+
+artifact_VIET_porcelain_chopsticks_modifier = {
+	monthly_prestige = 0.15
+}
+
+artifact_VIET_bone_dice_modifier = {
+	diplomacy = 1
+	intrigue = 1
+	monthly_piety = -0.1
+}
+
+artifact_VIET_wood_dice_modifier = {
+	diplomacy = 1
+	intrigue = 1
+	monthly_piety = -0.1
+}
+
+artifact_VIET_silk_slippers_modifier = {
+	monthly_prestige = 0.1
+	stress_gain_mult = -0.05
+	stress_loss_mult = 0.05
+}
+
+artifact_VIET_pewter_spoon_modifier = {
+	enemy_hostile_scheme_success_chance_add = -5
+}
+
+artifact_VIET_measuring_rod_modifier = {
+	stewardship = 1
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.02	
+}
+
+artifact_VIET_prehistoric_bone_flute_modifier = {
+	learning = 1
+	monthly_piety = 0.1
+}
+
+artifact_VIET_weighing_scales_modifier = {
+	stewardship = 1
+	enemy_hostile_scheme_success_chance_add = -5
+}
+
+artifact_VIET_common_hammer_modifier = {
+	monthly_lifestyle_xp_gain_mult = 0.01
+}
+
+artifact_VIET_trusty_shovel_modifier = {
+	intrigue = 1
+	owned_hostile_scheme_success_chance_add = 3
+}
+
+artifact_VIET_leather_knapsack_modifier = {
+	intrigue = 1
+	character_travel_safety = 2
+}
+
+artifact_VIET_wooden_bowl_modifier = {
+	monthly_piety = 0.1
+}
+
+artifact_VIET_reliable_lockpick_modifier = {
+	intrigue = 1
+	owned_hostile_scheme_success_chance_add = 3
+	enemy_hostile_scheme_phase_duration_add = miniscule_scheme_phase_duration_malus_value
+}
+
+artifact_VIET_ceramic_tankard_modifier = {
+	monthly_prestige = 0.1
+	enemy_hostile_scheme_success_chance_add = -2
+}
+
+artifact_VIET_wooden_tankard_modifier = {
+	monthly_piety = 0.1
+	enemy_hostile_scheme_success_chance_add = -2
+}
+
+artifact_VIET_convenient_backscratcher_modifier = {
+	stress_gain_mult = -0.15
+}
+
+artifact_VIET_rugged_walking_stick_modifier = {
+	#negate_health_penalty_add = 0.05
+	stress_gain_mult = -0.1
+	character_travel_safety = 2
+	character_travel_speed = 2
+}
+
+artifact_VIET_simple_gloves_modifier = {
+	monthly_prestige = 0.06	
+}
+
+artifact_VIET_elegant_candlestick_modifier = {
+	monthly_prestige = 0.1
+	monthly_lifestyle_xp_gain_mult = 0.02
+	monthly_learning_lifestyle_xp_gain_mult = 0.02
+}
+
+artifact_VIET_basic_lantern_modifier = {	
+	enemy_hostile_scheme_success_chance_add = -2
+	character_travel_safety = 1
+}
+
+artifact_VIET_favored_handkerchief_modifier = {
+	negate_health_penalty_add = 0.05
+	stress_gain_mult = -0.04
+}
+
+artifact_VIET_candy_jar_modifier = {
+	stress_gain_mult = -0.07
+	stress_loss_mult = 0.07
+	health = -0.2	
+}
+
+artifact_VIET_wooden_whistle_modifier = {
+	martial = 1
+	intrigue = 1
+	general_opinion = -5
+}
+
+artifact_VIET_simple_waterskin_modifier = {
+	stress_loss_mult = 0.12
+	character_travel_speed_mult = 0.05
+}
+
+artifact_VIET_hollow_doll_modifier = {
+	intrigue = 2
+	hostile_scheme_phase_duration_add = miniscule_scheme_phase_duration_malus_value
+}
+
+artifact_VIET_decorated_broom_modifier = {
+	negate_health_penalty_add = 0.05
+	#monthly_prestige = 0.05
+	enemy_hostile_scheme_success_chance_add = -2
+}
+
+artifact_VIET_traveling_inkwell_modifier = {
+	negate_diplomacy_penalty_add = 1
+	monthly_lifestyle_xp_gain_mult = 0.03	
+}
+
+artifact_VIET_ancient_coin_modifier = {
+	monthly_prestige = 0.1
+	monthly_stewardship_lifestyle_xp_gain_mult = 0.01
+	monthly_learning_lifestyle_xp_gain_mult = 0.01	
+}
+
+artifact_VIET_special_rock_modifier = {
+	monthly_piety = 0.1	
+	stress_gain_mult = -0.03
+}
+
+artifact_VIET_dinosaur_bone_modifier = {
+	monthly_prestige = 0.08
+	monthly_learning_lifestyle_xp_gain_mult = 0.01
+}
+
+artifact_VIET_magical_napkin_modifier = {
+	monthly_prestige = 0.1
+	courtier_and_guest_opinion = 3	
+}
+
+artifact_VIET_thunderstone_talisman_modifier = {
+	monthly_piety = 0.1
+	county_opinion_add = 1
+}
+
+artifact_VIET_patchwork_quilt_modifier = {
+	monthly_prestige = 0.01
+	stress_loss_mult = 0.03
+	stress_gain_mult = -0.03
+	enemy_hostile_scheme_success_chance_add = -1
+}
+
+artifact_VIET_leather_ball_modifier = {
+	health = 0.1
+	stress_loss_mult = 0.05
+	courtier_and_guest_opinion = 2
+}
+
+artifact_VIET_small_seashell_modifier = {
+	monthly_piety = 0.1
+	monthly_prestige = 0.01
+}
+
+artifact_VIET_useless_map_modifier = {
+	monthly_lifestyle_xp_gain_mult = 0.03
+	monthly_prestige = 0.04
+}
+
+artifact_VIET_house_vase_modifier = {
+	monthly_prestige = 0.05
+	monthly_court_grandeur_change_add = 0.1
+}
+
+artifact_VIET_golden_rose_modifier = {
+	monthly_prestige = 0.1
+	seduce_scheme_phase_duration_add = major_scheme_phase_duration_bonus_value
+}
+
+artifact_VIET_oblivion_dream_modifier = {
+	diplomacy = 1
+	martial = 1
+	learning = 1
+	monthly_prestige_gain_mult = 0.01
+	monthly_lifestyle_xp_gain_mult = 0.01
+}
+
+artifact_VIET_astrolabe_modifier = {
+	stewardship = 1
+	learning = 1
+	monthly_lifestyle_xp_gain_mult = 0.01
+	character_travel_speed_mult = 0.05
+}
+
+artifact_VIET_supernova_1066_record = {
+	learning = 1
+	monthly_learning_lifestyle_xp_gain_mult = 0.03
+	monthly_prestige = 0.15
+}
+
+artifact_VIET_tongue_stone_modifier = {
+	negate_health_penalty_add = 0.1
+	enemy_hostile_scheme_success_chance_add = -1
+}
+
+artifact_VIET_fire_striker_modifier = {
+	character_travel_safety = 5
+	negate_intrigue_penalty_add = 1
+}
+
+artifact_VIET_coconut_cup_modifier = {
+	diplomacy = 1
+	monthly_prestige = 0.15
+	monthly_court_grandeur_change_add = 0.1
+	enemy_hostile_scheme_success_chance_add = -3
+}
+
+artifact_VIET_horse_armor_modifier = {
+	monthly_prestige = 0.25
+	character_travel_safety = 3
+	archer_cavalry_toughness_mult = 0.02
+	light_cavalry_toughness_mult = 0.02
+	heavy_cavalry_toughness_mult = 0.02
+}
+
+artifact_VIET_lucky_horseshoe_modifier = {
+	#monthly_piety = 0.1
+	negate_health_penalty_add = 0.1
+	negate_intrigue_penalty_add = 1
+	advantage = 2
+}

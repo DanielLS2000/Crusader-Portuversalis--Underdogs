@@ -1,0 +1,663 @@
+﻿
+
+#############################################################################################
+# 
+# VIET MISC SCRIPTED EFFECTS
+# 
+#############################################################################################
+
+# This is literally needed for the error log to not show this message, even though it literally does nothing and wastes space
+# VIET_setup_no_modifier_silliness_effect = {
+# 	if = {
+# 		limit = {
+# 			OR = {
+# 				has_character_modifier = VIET_special_rock
+# 				has_character_modifier = VIET_has_dinosaur_bone
+# 				has_character_modifier = VIET_magical_napkins
+# 				has_character_modifier = VIET_thunderstone_talisman
+# 			}
+# 		}
+# 	}
+# }
+
+VIET_immediate_songbird_sound_effect = {
+	stress_impact = {
+		base = minor_stress_impact_loss
+		shy = minor_stress_impact_loss
+		humble = miniscule_stress_impact_loss
+		content = miniscule_stress_impact_loss
+	}
+	random_list = {
+		20 = {
+			modifier = {
+				add = 5
+				has_education_diplomacy_trigger = yes
+			}
+			modifier = {
+				add = 5
+				diplomacy >= medium_skill_rating
+			}
+			modifier = {
+				add = 5
+				diplomacy >= high_skill_rating
+			}
+			modifier = {
+				add = 5
+				has_trait = gregarious
+			}
+			modifier = {
+				add = 5
+				has_trait = ambitious
+			}
+			add_character_modifier = {
+				modifier = VIET_inspired_by_songbird_diplomacy
+				years = 4
+			}
+		}
+		20 = {
+			modifier = {
+				add = 5
+				has_education_martial_trigger = yes
+			}
+			modifier = {
+				add = 5
+				martial >= medium_skill_rating
+			}
+			modifier = {
+				add = 5
+				martial >= high_skill_rating
+			}
+			modifier = {
+				add = 5
+				has_trait = brave
+			}
+			modifier = {
+				add = 5
+				has_trait = vengeful
+			}
+			add_character_modifier = {
+				modifier = VIET_inspired_by_songbird_martial
+				years = 4
+			}
+		}
+		20 = {
+			modifier = {
+				add = 5
+				has_education_stewardship_trigger = yes
+			}
+			modifier = {
+				add = 5
+				stewardship >= medium_skill_rating
+			}
+			modifier = {
+				add = 5
+				stewardship >= high_skill_rating
+			}
+			modifier = {
+				add = 5
+				has_trait = diligent
+			}
+			modifier = {
+				add = 5
+				has_trait = just
+			}
+			add_character_modifier = {
+				modifier = VIET_inspired_by_songbird_stewardship
+				years = 4
+			}
+		}
+		20 = {
+			modifier = {
+				add = 5
+				has_education_intrigue_trigger = yes
+			}
+			modifier = {
+				add = 5
+				intrigue >= medium_skill_rating
+			}
+			modifier = {
+				add = 5
+				intrigue >= high_skill_rating
+			}
+			modifier = {
+				add = 5
+				has_trait = calm
+			}
+			modifier = {
+				add = 5
+				has_trait = patient
+			}
+			add_character_modifier = {
+				modifier = VIET_inspired_by_songbird_intrigue
+				years = 4
+			}
+		}
+		20 = {
+			modifier = {
+				add = 5
+				has_education_learning_trigger = yes
+			}
+			modifier = {
+				add = 5
+				learning >= medium_skill_rating
+			}
+			modifier = {
+				add = 5
+				learning >= high_skill_rating
+			}
+			modifier = {
+				add = 5
+				has_trait = zealous
+			}
+			modifier = {
+				add = 5
+				has_trait = compassionate
+			}
+			add_character_modifier = {
+				modifier = VIET_inspired_by_songbird_learning
+				years = 4
+			}
+		}
+	}
+	random_list = {
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_1
+			play_music_cue = mx_VIET_bird_01			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_2
+			play_music_cue = mx_VIET_bird_02			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_3
+			play_music_cue = mx_VIET_bird_03			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_4
+			play_music_cue = mx_VIET_bird_04			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_5
+			play_music_cue = mx_VIET_bird_05			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_6
+			play_music_cue = mx_VIET_bird_06			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_7
+			play_music_cue = mx_VIET_bird_07			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_8
+			play_music_cue = mx_VIET_bird_08			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_9
+			play_music_cue = mx_VIET_bird_09			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_10
+			play_music_cue = mx_VIET_bird_10			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_11
+			play_music_cue = mx_VIET_bird_11			
+		}
+		10 = {
+			add_character_flag = VIET_playing_songbird_song_12
+			play_music_cue = mx_VIET_bird_12			
+		}
+	}	
+}
+
+VIET_option_songbird_sound_effect = {
+	if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_1
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_01
+		remove_character_flag = VIET_playing_songbird_song_1
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_2
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_02
+		remove_character_flag = VIET_playing_songbird_song_2
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_3
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_03
+		remove_character_flag = VIET_playing_songbird_song_3
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_4
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_04
+		remove_character_flag = VIET_playing_songbird_song_4
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_5
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_05
+		remove_character_flag = VIET_playing_songbird_song_5
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_6
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_06
+		remove_character_flag = VIET_playing_songbird_song_6
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_7
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_07
+		remove_character_flag = VIET_playing_songbird_song_7
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_8
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_08
+		remove_character_flag = VIET_playing_songbird_song_8
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_9
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_09
+		remove_character_flag = VIET_playing_songbird_song_9
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_10
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_10
+		remove_character_flag = VIET_playing_songbird_song_10
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_11
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_11
+		remove_character_flag = VIET_playing_songbird_song_11
+	}
+	else_if = {
+		limit = {
+			has_character_flag = VIET_playing_songbird_song_12
+		}
+		custom_tooltip = VIETmisc.2077.info.bird_12
+		remove_character_flag = VIET_playing_songbird_song_12
+	}
+}
+
+
+VIET_ek_character_setup_effect = {
+	if = {
+		limit = {
+			exists = culture:heartlander
+		}
+		ek_character_setup_effect = yes
+	}
+}
+
+
+
+VIET_major_lifestyle_experience_gain_effect = {
+	if = {
+		limit = { has_lifestyle = diplomacy_lifestyle }
+		add_diplomacy_lifestyle_xp = major_lifestyle_xp
+	}
+	else_if = {
+		limit = { has_lifestyle = martial_lifestyle }
+		add_martial_lifestyle_xp = major_lifestyle_xp
+	}
+	else_if = {
+		limit = { has_lifestyle = stewardship_lifestyle }
+		add_stewardship_lifestyle_xp = major_lifestyle_xp
+	}
+	else_if = {
+		limit = { has_lifestyle = intrigue_lifestyle }
+		add_intrigue_lifestyle_xp = major_lifestyle_xp
+	}
+	else_if = {
+		limit = { has_lifestyle = learning_lifestyle }
+		add_learning_lifestyle_xp = major_lifestyle_xp
+	}
+	else_if = {
+		limit = { has_lifestyle = wanderer_lifestyle }
+		add_wanderer_lifestyle_xp = major_lifestyle_xp
+	}
+}
+
+
+
+VIET_remove_personality_traits_effect = {
+	remove_trait = brave
+	remove_trait = craven
+	remove_trait = calm
+	remove_trait = wrathful
+	remove_trait = chaste
+	remove_trait = lustful
+	remove_trait = content
+	remove_trait = ambitious
+	remove_trait = diligent
+	remove_trait = lazy
+	remove_trait = fickle
+	remove_trait = stubborn
+	remove_trait = forgiving
+	remove_trait = vengeful
+	remove_trait = generous
+	remove_trait = greedy
+	remove_trait = gregarious
+	remove_trait = shy
+	remove_trait = honest
+	remove_trait = deceitful
+	remove_trait = humble
+	remove_trait = arrogant
+	remove_trait = just
+	remove_trait = arbitrary
+	remove_trait = patient
+	remove_trait = impatient
+	remove_trait = temperate
+	remove_trait = gluttonous
+	remove_trait = trusting
+	remove_trait = paranoid
+	remove_trait = zealous
+	remove_trait = cynical
+	remove_trait = sadistic
+	remove_trait = callous
+	remove_trait = compassionate
+	remove_trait = eccentric
+}
+
+VIET_assign_oblivion_septim_dynasty_effect = {
+	random_list = {
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_001 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_001 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_002 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_002 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_003 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_003 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_004 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_004 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_005 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_005 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_006 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_006 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_007 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_007 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_008 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_008 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_009 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_009 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_010 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_010 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_011 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_011 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_012 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_012 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_013 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_013 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_014 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_014 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_015 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_015 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_016 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_016 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_017 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_017 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_018 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_018 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_019 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_019 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_020 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_020 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_021 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_021 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_022 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_022 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_023 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_023 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_024 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_024 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_025 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_025 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_026 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_026 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_027 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_027 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_028 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_028 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_029 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_029 }
+		}
+
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_030 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_030 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_031 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_031 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_032 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_032 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_033 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_033 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_034 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_034 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_035 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_035 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_036 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_036 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_037 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_037 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_038 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_038 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_039 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_039 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_040 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_040 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_041 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_041 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_042 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_042 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_043 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_043 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_044 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_044 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_045 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_045 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_046 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_046 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_047 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_047 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_048 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_048 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_049 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_049 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_050 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_050 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_051 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_051 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_052 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_052 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_053 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_053 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_054 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_054 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_055 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_055 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_056 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_056 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_057 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_057 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_058 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_058 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_059 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_059 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_060 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_060 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_061 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_061 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_062 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_062 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_063 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_063 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_064 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_064 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_065 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_065 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_066 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_066 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_067 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_067 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_068 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_068 }
+		}
+		10 = {
+			dynasty ?= { set_dynasty_name = VIET_random_oblivion_dynasty_names_069 }
+			house ?= { set_house_name = VIET_random_oblivion_dynasty_names_069 }
+		}
+	}
+}
+
+
