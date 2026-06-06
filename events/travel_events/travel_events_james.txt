@@ -52,24 +52,7 @@ travel_events.4000 = {
 	title = travel_events.4000.t
 	desc = {
 		desc = travel_events.4000.desc.intro
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					root.current_travel_plan = {
-						#travel_plan_progress < 0.5 TODO_CD_EP2, this doesn't work yet
-					}
-				}
-				desc = travel_events.4000.desc.mid.long_to_go
-			}
-			triggered_desc = {
-				trigger = {
-					root.current_travel_plan = {
-						#travel_plan_progress >= 0.5 TODO_CD_EP2, this doesn't work yet
-					}
-				}
-				desc = travel_events.4000.desc.mid.travelled_far
-			}
-		}
+		desc = travel_events.4000.desc.mid.long_to_go
 		desc = travel_events.4000.desc.outro
 	}
 	theme = travel
@@ -688,11 +671,11 @@ travel_events.4002 = {
 			}
 		}
 	}
-	#after = { #Unop Let's not kill root's lover, concubine, or spouse, even if they are AI
-	#	scope:local_beauty_scope = {
-	#		silent_disappearance_ai_if_created_effect = yes
-	#	}
-	#}
+	after = {
+		scope:local_beauty_scope = {
+			silent_disappearance_ai_if_created_effect = yes
+		}
+	}
 }
 
 # You encounter vikings at sea
@@ -1478,16 +1461,6 @@ travel_events.4005 = {
 					}
 				}
 			}
-			scope:merchant_artifact_scope = { #Unop: We need to register both wealth & quality ont the artifact itself !
-				set_variable = {
-					name = quality
-					value = scope:quality
-				}
-				set_variable = {
-					name = wealth
-					value = scope:wealth
-				}
-			}
 		}
 	}
 	# Buy the artifact!
@@ -1659,7 +1632,6 @@ travel_events.4006 = {
 		root.current_travel_plan = {
 			random_entourage_character = {
 				limit = {
-					is_adult = yes
 					opinion = {
 						value <= low_negative_opinion
 						target = root
@@ -1792,251 +1764,252 @@ travel_events.4006 = {
 }
 
 # A storm at sea
-travel_events.4007 = { 
-	type = character_event
-	title = travel_events.4007.t
-	desc = travel_events.4007.desc
-	theme = travel
-	left_portrait = {
-		character = root 
-	   	animation = fear
-	}
-	right_portrait = {
-		character = root.current_travel_plan.travel_leader
-	   	animation = stress
-	}
-	override_background = { reference = fp1_ocean }
-	cooldown = { months = 1 }
-	trigger = {
-		exists = current_travel_plan.travel_leader
-		NOT = { current_travel_plan.travel_leader = root }
-		is_available_travelling = yes
-        is_playable_character = yes
-		location = {
-			has_sea_danger_type = { TRAVEL = root.current_travel_plan }
-		}
-	}
-	immediate = {
-		wayfarer_storyteller_fame_effect = { VALUE = roaming_reward_fame_high }
-		hidden_effect = {
-			while = {
-				count = 5
-				current_travel_plan = {
-					random_entourage_character = {
-						limit = {
-							this != root
-						}
-						weight = {
-							base = 1
-							# Try to find someone relevant
-							modifier = {
-								is_close_family_of = root
-								add = 1
-							}
-						}
-						add_to_list = drowning_courtiers_list
-					}
-				}
-			}
-		}
-		traveler_danger_xp_effect = {
-			MIN = 3
-			MAX = 7
-		}
-	}
-	# Trust your guide leader's judgement
-	option = {
-		name = travel_events.4007.a
-		current_travel_plan.travel_leader = {
-			duel = {
-				skill = martial
-				value = high_skill_rating
-				50 = { # You manage to navigate the storm
-					compare_modifier = {
-						value = scope:duel_value
-						multiplier = 0.5
-					}
-					custom_tooltip = succesfully_navigate_the_storm_tt
-					hidden_effect = {
-						root = {
-							send_interface_toast = {
-								title = succesfully_navigate_the_storm_tt
-								left_icon = root
-								add_prestige = 10
-							}
-						}
-					}
-				}
-				40 = { # You mess up and get someone killed
-					compare_modifier = {
-						value = scope:duel_value
-						multiplier = -0.5
-					}
-					add_prestige = medium_prestige_loss
-					increase_wounds_effect = { REASON = drowned }
-					custom_tooltip = someone_drowns_tt
-					hidden_effect = {
-						root = {
-							send_interface_toast = {
-								title = someone_drowns_tt
-								left_icon = root
-								random_in_list = {
-									list = drowning_courtiers_list
-									death = {
-										death_reason = death_drowned
-									}
-								}
-							}
-						}
-					}
-				}
-				10 = { # They mess up a lot and drown a lot of people
-					compare_modifier = {
-						value = scope:duel_value
-						multiplier = -0.5
-					}
-					increase_wounds_effect = { REASON = drowned }
-					custom_tooltip = some_people_drown_tt
-					hidden_effect = {
-						root = {
-							send_interface_toast = {
-								title = some_people_drown_tt
-								left_icon = root
-								every_in_list = {
-									list = drowning_courtiers_list
-									death = {
-										death_reason = death_drowned
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		stress_impact = {
-			arrogant = medium_stress_impact_gain
-			brave = medium_stress_impact_gain
-		}
-		ai_chance = {
-			base = 100
-			modifier = {
-				factor = 0
-				OR = {
-					has_trait = arrogant
-					has_trait = brave
-				}
-			}
-		}
-	}
-	# Take the helm yourself!
-	option = {
-		name = travel_events.4007.b
-		stress_impact = {
-			arrogant = minor_stress_impact_loss
-			craven = medium_stress_impact_gain
-		}
-		progress_towards_rival_effect = {
-			REASON = rival_upstaged_at_sea
-			CHARACTER = root.current_travel_plan.travel_leader
-			OPINION = default_rival_opinion
-		}
-		duel = {
-			skill = martial
-			value = high_skill_rating
-			50 = { # You manage to navigate the storm
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = 0.5
-				}
-				send_interface_toast = {
-					title = succesfully_navigate_the_storm_tt
-					left_icon = root
-					add_prestige = medium_prestige_gain
-				}
-			}
-			40 = { # You mess up and get someone killed
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = -0.5
-				}
-				custom_tooltip = some_people_drown_tt
-				hidden_effect = {
-					send_interface_toast = {
-						title = some_people_drown_tt
-						left_icon = root
-						every_in_list = {
-							list = drowning_courtiers_list
-							death = {
-								death_reason = death_drowned
-							}
-						}
-						add_prestige = medium_prestige_loss
-						increase_wounds_effect = { REASON = drowned }
-					}
-				}
-			}
-			10 = { # You really mess up and get yourself drowned
-				compare_modifier = {
-					value = scope:duel_value
-					multiplier = -0.5
-				}
-				send_interface_toast = {
-					title = you_drown_tt
-					left_icon = root
-					add_prestige = medium_prestige_loss
-					death = {
-						death_reason = death_drowned
-					}
-				}
-			}
-		}
-		ai_chance = {
-			base = 50
-			modifier = {
-				add = 50
-				has_trait = arrogant
-			}
-			modifier = {
-				factor = 0
-				has_trait = craven
-			}
-		}
-	}
-	# Follow the experienced sailors to shore
-	option = {
-		name = travel_events.4007.c
-		trigger = {
-			location = {
-				any_neighboring_province = {
-					exists = county #Not at sea, not an impassable
-					county.culture = {
-						OR = {
-							has_cultural_tradition = tradition_seafaring
-							has_cultural_tradition = tradition_fishermen
-						}
-					}
-				}
-			}
-		}
-		add_prestige = minor_prestige_gain
-		stress_impact = {
-			arrogant = medium_stress_impact_gain
-			brave = medium_stress_impact_gain
-		}
-		ai_chance = {
-			base = 100
-			modifier = {
-				factor = 0
-				OR = {
-					has_trait = arrogant
-					has_trait = brave
-				}
-			}
-		}
-	}
-}
-
+#Arthur Disabled
+#travel_events.4007 = {
+#   type = character_event
+#   title = travel_events.4007.t
+#   desc = travel_events.4007.desc
+#   theme = travel
+#   left_portrait = {
+#       character = root
+#       animation = fear
+#   }
+#   right_portrait = {
+#       character = root.current_travel_plan.travel_leader
+#       animation = stress
+#   }
+#   override_background = { reference = fp1_ocean }
+#   cooldown = { months = 1 }
+#   trigger = {
+#       exists = current_travel_plan.travel_leader
+#       NOT = { current_travel_plan.travel_leader = root }
+#       is_available_travelling = yes
+#        is_playable_character = yes
+#       location = {
+#           has_sea_danger_type = { TRAVEL = root.current_travel_plan }
+#       }
+#   }
+#   immediate = {
+#       wayfarer_storyteller_fame_effect = { VALUE = roaming_reward_fame_high }
+#       hidden_effect = {
+#           while = {
+#               count = 5
+#               current_travel_plan = {
+#                   random_entourage_character = {
+#                       limit = {
+#                           this != root
+#                       }
+#                       weight = {
+#                           base = 1
+#                           # Try to find someone relevant
+#                           modifier = {
+#                               is_close_family_of = root
+#                               add = 1
+#                           }
+#                       }
+#                       add_to_list = drowning_courtiers_list
+#                   }
+#               }
+#           }
+#       }
+#       traveler_danger_xp_effect = {
+#           MIN = 3
+#           MAX = 7
+#       }
+#   }
+#   # Trust your guide leader's judgement
+#   option = {
+#       name = travel_events.4007.a
+#       current_travel_plan.travel_leader = {
+#           duel = {
+#               skill = martial
+#               value = high_skill_rating
+#               50 = { # You manage to navigate the storm
+#                   compare_modifier = {
+#                       value = scope:duel_value
+#                       multiplier = 0.5
+#                   }
+#                   custom_tooltip = succesfully_navigate_the_storm_tt
+#                   hidden_effect = {
+#                       root = {
+#                           send_interface_toast = {
+#                               title = succesfully_navigate_the_storm_tt
+#                               left_icon = root
+#                               add_prestige = 10
+#                           }
+#                       }
+#                   }
+#               }
+#               40 = { # You mess up and get someone killed
+#                   compare_modifier = {
+#                       value = scope:duel_value
+#                       multiplier = -0.5
+#                   }
+#                   add_prestige = medium_prestige_loss
+#                   increase_wounds_effect = { REASON = drowned }
+#                   custom_tooltip = someone_drowns_tt
+#                   hidden_effect = {
+#                       root = {
+#                           send_interface_toast = {
+#                               title = someone_drowns_tt
+#                               left_icon = root
+#                               random_in_list = {
+#                                   list = drowning_courtiers_list
+#                                   death = {
+#                                       death_reason = death_drowned
+#                                   }
+#                               }
+#                           }
+#                       }
+#                   }
+#               }
+#               10 = { # They mess up a lot and drown a lot of people
+#                   compare_modifier = {
+#                       value = scope:duel_value
+#                       multiplier = -0.5
+#                   }
+#                   increase_wounds_effect = { REASON = drowned }
+#                   custom_tooltip = some_people_drown_tt
+#                   hidden_effect = {
+#                       root = {
+#                           send_interface_toast = {
+#                               title = some_people_drown_tt
+#                               left_icon = root
+#                               every_in_list = {
+#                                   list = drowning_courtiers_list
+#                                   death = {
+#                                       death_reason = death_drowned
+#                                   }
+#                               }
+#                           }
+#                       }
+#                   }
+#               }
+#           }
+#       }
+#       stress_impact = {
+#           arrogant = medium_stress_impact_gain
+#           brave = medium_stress_impact_gain
+#       }
+#       ai_chance = {
+#           base = 100
+#           modifier = {
+#               factor = 0
+#               OR = {
+#                   has_trait = arrogant
+#                   has_trait = brave
+#               }
+#           }
+#       }
+#   }
+#   # Take the helm yourself!
+#   option = {
+#       name = travel_events.4007.b
+#       stress_impact = {
+#           arrogant = minor_stress_impact_loss
+#           craven = medium_stress_impact_gain
+#       }
+#       progress_towards_rival_effect = {
+#           REASON = rival_upstaged_at_sea
+#           CHARACTER = root.current_travel_plan.travel_leader
+#           OPINION = default_rival_opinion
+#       }
+#       duel = {
+#           skill = martial
+#           value = high_skill_rating
+#           50 = { # You manage to navigate the storm
+#               compare_modifier = {
+#                   value = scope:duel_value
+#                   multiplier = 0.5
+#               }
+#               send_interface_toast = {
+#                   title = succesfully_navigate_the_storm_tt
+#                   left_icon = root
+#                   add_prestige = medium_prestige_gain
+#               }
+#           }
+#           40 = { # You mess up and get someone killed
+#               compare_modifier = {
+#                   value = scope:duel_value
+#                   multiplier = -0.5
+#               }
+#               custom_tooltip = some_people_drown_tt
+#               hidden_effect = {
+#                   send_interface_toast = {
+#                       title = some_people_drown_tt
+#                       left_icon = root
+#                       every_in_list = {
+#                           list = drowning_courtiers_list
+#                           death = {
+#                               death_reason = death_drowned
+#                           }
+#                       }
+#                       add_prestige = medium_prestige_loss
+#                       increase_wounds_effect = { REASON = drowned }
+#                   }
+#               }
+#           }
+#           10 = { # You really mess up and get yourself drowned
+#               compare_modifier = {
+#                   value = scope:duel_value
+#                   multiplier = -0.5
+#               }
+#               send_interface_toast = {
+#                   title = you_drown_tt
+#                   left_icon = root
+#                   add_prestige = medium_prestige_loss
+#                   death = {
+#                       death_reason = death_drowned
+#                   }
+#               }
+#           }
+#       }
+#       ai_chance = {
+#           base = 50
+#           modifier = {
+#               add = 50
+#               has_trait = arrogant
+#           }
+#           modifier = {
+#               factor = 0
+#               has_trait = craven
+#           }
+#       }
+#   }
+#   # Follow the experienced sailors to shore
+#   option = {
+#       name = travel_events.4007.c
+#       trigger = {
+#           location = {
+#               any_neighboring_province = {
+#                   exists = county #Not at sea, not an impassable
+#                   county.culture = {
+#                       OR = {
+#                           has_cultural_tradition = tradition_seafaring
+#                           has_cultural_tradition = tradition_fishermen
+#                       }
+#                   }
+#               }
+#           }
+#       }
+#       add_prestige = minor_prestige_gain
+#       stress_impact = {
+#           arrogant = medium_stress_impact_gain
+#           brave = medium_stress_impact_gain
+#       }
+#       ai_chance = {
+#           base = 100
+#           modifier = {
+#               factor = 0
+#               OR = {
+#                   has_trait = arrogant
+#                   has_trait = brave
+#               }
+#           }
+#       }
+#   }
+# }
+#
 # Shipwreck!
 travel_events.4008 = { 
 	type = character_event
@@ -2587,12 +2560,9 @@ travel_events.4013 = {
 			limit = { exists = house }
 			scope:feral_child_scope = { set_house = root.house }
 		}
-		if = {
-			limit = { NOT = { has_relation_friend = scope:feral_child_scope } } #Unop: Add this check just to be clean
-			set_relation_friend = {
-				reason = friend_adopted
-				target = scope:feral_child_scope
-			}
+		set_relation_friend = {
+			reason = friend_adopted
+			target = scope:feral_child_scope
 		}
 		stress_impact = {
 			compassionate = medium_stress_impact_loss
@@ -4046,16 +4016,9 @@ travel_events.4021 = {
 		}
 	}
 	after = {
-		if = {
-			limit = {
-				scope:sacrificed_person_scope ?= { #Unop: prevent scope is dead during effect execution
-					is_alive = yes
-				}
-			}
-			scope:sacrificed_person_scope ?= {
-				remove_character_flag = is_naked
-				silent_disappearance_ai_if_created_effect = yes
-			}
+		scope:sacrificed_person_scope ?= {
+			remove_character_flag = is_naked
+			silent_disappearance_ai_if_created_effect = yes
 		}
 	}
 }
@@ -4099,7 +4062,6 @@ travel_events.4022 = {
 				faith = { has_doctrine_parameter = believes_in_harmony_with_nature_invisible }
 			}
 		}
-		NOT = { root = root.location.county.holder } #Unop: Prevent this event to trigger in our own holdings.
 	}
 	immediate = {
 		wayfarer_storyteller_fame_effect = { VALUE = roaming_reward_fame_medium }
@@ -5717,7 +5679,7 @@ travel_events.4032 = {
 					}
 					if = {
 						limit = {
-							is_acclaimed = yes
+							accolade ?= { is_accolade_active = yes }
 						}
 						accolade = { add_glory = minor_glory_gain }
 					}
@@ -5736,7 +5698,7 @@ travel_events.4032 = {
 					}
 					if = {
 						limit = {
-							is_acclaimed = yes
+							accolade ?= { is_accolade_active = yes }
 						}
 						accolade = { add_glory = minor_glory_gain }
 					}
@@ -6117,7 +6079,7 @@ travel_events.4033 = {
 					scope:witch_scope = {
 						death = {
 							killer = root
-							death_reason = death_burned_witch #Unop: Because we are not in the feast activity
+							death_reason = death_burned
 						}
 					}
 				}
@@ -6628,20 +6590,20 @@ travel_events.4036 = {
 		}
 	}
 	immediate = {
-		hidden_effect_new_object = { #Unop Prevent tooltip errors
-			create_character = {
-				template = generic_peasant_character
-				location = root.location
-				culture = root.location.culture
-				faith = root.location.faith
-				#Set up the scope
-				save_scope_as = merchant_character_scope
+		create_character = {
+			template = generic_peasant_character
+			location = root.location
+			culture = root.location.culture
+			faith = root.location.faith
+			#Set up the scope
+			save_scope_as = merchant_character_scope
 			after_creation = {
 				add_character_flag = created
 			}
-			}
-			root.location.kingdom = { save_scope_as = kingdom_scope }
-			scope:merchant_character_scope = {
+		}
+		root.location.kingdom = { save_scope_as = kingdom_scope }
+		scope:merchant_character_scope = {
+			hidden_effect = {
 				add_trait = avaricious
 				random_list = {
 					10 = {
@@ -6687,16 +6649,6 @@ travel_events.4036 = {
 							save_scope_as = merchant_artifact_scope
 						}
 					}
-				}
-			}
-			scope:merchant_artifact_scope = { #Unop Set quality and wealth variables
-				set_variable = {
-					name = quality
-					value = scope:quality
-				}
-				set_variable = {
-					name = wealth
-					value = scope:wealth
 				}
 			}
 		}
@@ -6930,10 +6882,6 @@ travel_events.4037 = {
 				religion = { is_in_family = rf_eastern }
 				location.faith = { has_doctrine_parameter = eastern_syncretic_actor_opinion_active }
 			}
-			AND = { #Unop Add rf_sinitic
-				religion = { is_in_family = rf_sinitic }
-				location.faith = { has_doctrine_parameter = sinitic_syncretic_actor_opinion_active }
-			}
 			AND = {
 				faith = { has_doctrine_parameter = unreformed }
 				location.faith = { has_doctrine_parameter = unreformed_syncretic_actor_opinion_active }
@@ -7135,10 +7083,6 @@ travel_events.4038 = {
 				faith = { has_doctrine_parameter = eastern_syncretic_actor_opinion_active }
 				location.religion = { is_in_family = rf_eastern }
 			}
-			AND = { #Unop Add rf_sinitic
-				faith = { has_doctrine_parameter = sinitic_syncretic_actor_opinion_active }
-				location.religion = { is_in_family = rf_sinitic }
-			}
 			AND = {
 				faith = { has_doctrine_parameter = unreformed_syncretic_actor_opinion_active }
 				location.faith = { has_doctrine_parameter = unreformed }
@@ -7240,15 +7184,6 @@ travel_events.4038 = {
 						}
 						add_character_modifier = {
 							modifier = offended_eastern_modifier
-							years = 5
-						}
-					}
-					else_if = { #Unop Add sinitic_syncretic_actor_opinion_active
-						limit = {
-							faith = { has_doctrine_parameter = sinitic_syncretic_actor_opinion_active }
-						}
-						add_character_modifier = {
-							modifier = offended_sinitic_modifier
 							years = 5
 						}
 					}

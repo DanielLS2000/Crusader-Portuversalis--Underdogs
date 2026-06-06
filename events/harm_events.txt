@@ -160,7 +160,7 @@ scripted_effect harm_0000_physic_rescue_chance_incapable_effect = {
 				type = event_toast_effect_bad
 				title = harm.0000.tt.incapable.failure
 				left_icon = root
-				upgrade_infirm_to_incapable_effect = yes
+				upgrade_incapable_effect = yes
 				create_character_memory = { type = became_incapable_generic }
 			}
 		}
@@ -322,7 +322,7 @@ harm.0001 = {
 					title = harm.0001.a.tt.failure
 					left_icon = root
 					# Upgrade our incapability.
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_due_to_age }
 				}
 			}
@@ -378,7 +378,7 @@ harm.0001 = {
 					title = harm.0001.b.tt.failure
 					left_icon = root
 					# Upgrade our incapability.
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_due_to_age }
 				}
 			}
@@ -438,7 +438,7 @@ harm.0001 = {
 					title = harm.0001.d.tt.failure
 					left_icon = root
 					# Upgrade our incapability.
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_due_to_age }
 				}
 			}
@@ -590,9 +590,8 @@ scripted_trigger harm_0011_valid_emergency_medic_trigger = {
 		# Any character with obscenely high learning will also do.
 		learning >= 26
 	}
-	NOR = {
+	NOT = {
 		has_any_bad_relationship_with_character_trigger = { CHARACTER = root.side_commander }
-		this = root.side_commander #Unop: The commander won't self-treat 
 	}
 }
 
@@ -669,7 +668,7 @@ harm.0011 = {
 					type = event_toast_effect_bad
 					title = harm.0011.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_due_to_battle_concussion }
 					# We have to do this weird double-scoping due to some kind of dark pact with Code, else things won't work.
 					scope:new_memory = { save_scope_as = battle_memory }
@@ -766,7 +765,7 @@ harm.0011 = {
 							title = harm.0011.b.tt.failure
 							left_icon = root
 							right_icon = scope:medic
-							upgrade_infirm_to_incapable_effect = yes
+							upgrade_incapable_effect = yes
 							create_character_memory = { type = became_incapable_due_to_battle_concussion }
 							# We have to do this weird double-scoping due to some kind of dark pact with Code, else things won't work.
 							scope:new_memory = { save_scope_as = battle_memory }
@@ -962,7 +961,7 @@ harm.0501 = {
 					type = event_toast_effect_bad
 					title = harm.0501.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1023,7 +1022,7 @@ harm.0501 = {
 					type = event_toast_effect_bad
 					title = harm.0501.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1229,7 +1228,7 @@ harm.0511 = {
 					type = event_toast_effect_bad
 					title = harm.0511.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1306,7 +1305,7 @@ harm.0511 = {
 					type = event_toast_effect_bad
 					title = harm.0511.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1498,7 +1497,7 @@ harm.0521 = {
 					type = event_toast_effect_bad
 					title = harm.0521.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1576,7 +1575,7 @@ harm.0521 = {
 					type = event_toast_effect_bad
 					title = harm.0521.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1753,7 +1752,7 @@ harm.0531 = {
 					type = event_toast_effect_bad
 					title = harm.0531.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -1832,7 +1831,7 @@ harm.0531 = {
 					type = event_toast_effect_bad
 					title = harm.0531.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2061,7 +2060,7 @@ harm.0541 = {
 					}
 					# Though everyone else isn't having a _great_ time.
 					else = {
-						upgrade_infirm_to_incapable_effect = yes
+						upgrade_incapable_effect = yes
 						create_character_memory = { type = became_incapable_generic }
 					}
 				}
@@ -2129,7 +2128,7 @@ harm.0541 = {
 					type = event_toast_effect_bad
 					title = harm.0541.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2326,7 +2325,7 @@ harm.0551 = {
 					type = event_toast_effect_bad
 					title = harm.0551.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2393,7 +2392,7 @@ harm.0551 = {
 					type = event_toast_effect_bad
 					title = harm.0551.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2559,7 +2558,7 @@ harm.0561 = {
 					type = event_toast_effect_bad
 					title = harm.0561.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2633,7 +2632,7 @@ harm.0561 = {
 					type = event_toast_effect_bad
 					title = harm.0561.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2853,7 +2852,7 @@ harm.0571 = {
 					type = event_toast_effect_bad
 					title = harm.0571.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -2914,7 +2913,7 @@ harm.0571 = {
 					type = event_toast_effect_bad
 					title = harm.0571.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -3100,7 +3099,7 @@ harm.0581 = {
 					type = event_toast_effect_bad
 					title = harm.0581.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -3313,7 +3312,7 @@ harm.0591 = {
 					type = event_toast_effect_bad
 					title = harm.0591.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -3383,7 +3382,7 @@ harm.0591 = {
 					type = event_toast_effect_bad
 					title = harm.0591.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -3608,7 +3607,7 @@ harm.0601 = {
 					type = event_toast_effect_bad
 					title = harm.0601.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -3797,7 +3796,7 @@ harm.0611 = {
 					type = event_toast_effect_bad
 					title = harm.0611.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -3876,7 +3875,7 @@ harm.0611 = {
 					type = event_toast_effect_bad
 					title = harm.0611.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -4052,7 +4051,7 @@ harm.0621 = {
 					type = event_toast_effect_bad
 					title = harm.0621.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -4119,7 +4118,7 @@ harm.0621 = {
 					type = event_toast_effect_bad
 					title = harm.0621.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -4486,7 +4485,7 @@ harm.0631 = {
 					type = event_toast_effect_bad
 					title = harm.0631.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 				# Plus your partner probably isn't happy.
@@ -4550,7 +4549,7 @@ harm.0631 = {
 					type = event_toast_effect_bad
 					title = harm.0631.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 				# Plus your partner probably isn't happy.
@@ -4754,7 +4753,7 @@ harm.0641 = {
 					type = event_toast_effect_bad
 					title = harm.0641.a.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -4833,7 +4832,7 @@ harm.0641 = {
 					type = event_toast_effect_bad
 					title = harm.0641.c.tt.failure
 					left_icon = root
-					upgrade_infirm_to_incapable_effect = yes
+					upgrade_incapable_effect = yes
 					create_character_memory = { type = became_incapable_generic }
 				}
 			}
@@ -6688,23 +6687,6 @@ harm.1071 = {
 			}
 			harm_1071_grab_rival_courtiers_effect = yes
 		}
-
-		if = { #Unop: Sanity & debug warning check
-			limit = {
-				#debug_only = yes
-				root = scope:killer
-			}
-			error_log = "Unop: harm.1071 scope:killer is also root"
-			debug_log_scopes = yes
-		}
-		if = { #Unop: Sanity & debug warning check
-			limit = {
-				#debug_only = yes
-				root = scope:other
-			}
-			error_log = "Unop: harm.1071 scope:other is also root"
-			debug_log_scopes = yes
-		}
 	}
 
 	# Dodge the knife.
@@ -8076,7 +8058,6 @@ harm.2001 = {
 	cooldown = { years = 30 }
 
 	trigger = {
-		is_commanding_army = yes
 		# Standard checks.
 		harm_game_rule_enablement_trigger = yes
 		# Medicine checks.
@@ -9486,8 +9467,8 @@ harm.2071 = {
 					is_combat_side_pursuing = yes
 					enemy_side = { is_combat_side_retreating = yes }
 				}
-				exists = enemy_side.side_primary_participant #Unop: Put this into the involved_combat_side as it need a combat scope
-			}			
+			}
+			exists = enemy_side.side_primary_participant
 		}
 	}
 
@@ -9679,12 +9660,6 @@ harm.9501 = {
 		harm_game_rule_enablement_trigger = yes
 		# Mustn't _already_ have a trait rendering you senseless.
 		is_incapable = no
-	}
-
-	#Unop Make the yearly chance to trigger a harm event respect the Random Harm game rule
-	weight_multiplier = {
-		base = 0
-		modifier = { add = harm_game_rule_likelihood_value }
 	}
 
 	immediate = {

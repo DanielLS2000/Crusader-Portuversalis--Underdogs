@@ -1,0 +1,18 @@
+﻿NGame = {
+	GAME_SPEED_TICKS = {	# how many seconds should a day take in every game speed
+		3 # Arthur modified, originally 2
+		1.5	 # Arthur modified, originally 1 
+		0.75 # Arthur modified, originally 0.5
+		0.2 
+		0.0
+	}
+	LAG_DECREASE_SPEED_DAYS = 10	# Arthur modified, originally 15; how many days of client lag will cause a speed decrease
+	MULTIPLAYER_EVENT_TIME_OUT = 180 # Arthur modified, originally 90; how many days an event in multiplayer will be around before auto-selecting an option
+}
+
+NActivity = {
+	# Arthur modified, originally 90; Number of days until a completed activity involving a player is destroyed, will be destroyed earlier if all players involved close the activity window, must be greater than or equal to MULTIPLAYER_EVENT_TIME_OUT
+	ACTIVITY_DESTROY_AFTER_COMPLETE_WAIT_DAYS = 180 
+	MAX_PHASE_YEARS_PASSIVE = 1 # Arthur modified, originally 10; Maximum amount of years allowed in passive phase state until the phase gets invalidated
+	PLAYER_ACTIVITY_INVITE_GRACE_TIME = 30 # Arthur modified, originally 14; Number of extra days a player invited to an activity is allowed arrive in (so players always have at least this nr of days to consider accepting an invite)
+}

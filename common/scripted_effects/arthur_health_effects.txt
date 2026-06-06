@@ -1,0 +1,23 @@
+﻿# Remove infirm when adding incapable so that the player doesn't just immediately die.
+upgrade_incapable_effect = {
+    # Arthur, Every instance of upgrade_infirm_to_incapable_effect replaced with upgrade_incapable_effect. Done this way to make compatible with mods like AGOT that edit 20_health_effects.txt
+    random_list = {
+                    33 = {
+                        add_trait = dull # not a commonly enough used trait imo
+						add_trait = wounded_1
+                    }
+                    33 = {
+                        add_trait = lunatic_1 # Half-blind in AGOT
+						add_trait = wounded_2
+                    }
+                    33 = {
+                        add_trait = blind # head wound
+						add_trait = wounded_3
+                    }
+                    1 = {
+                        add_trait = shrewd # Cartoon frying-pan-to-head logic. Would add Genius but it's congential RIP. 
+                    }
+                }
+    # Logging.
+    log_harm_event_incapability_as_variable_effect = yes
+}
