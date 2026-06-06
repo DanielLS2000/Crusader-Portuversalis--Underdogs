@@ -1,0 +1,445 @@
+﻿################################################################
+# Intelligent AI - Realm delegation and optional easter eggs
+################################################################
+
+ck3ia_apply_realm_delegation_profile_effect = {
+	if = {
+		limit = {
+			has_character_flag = ck3ia_realm_delegation_enabled
+			NOT = { has_game_rule = ck3ia_intensity_off }
+		}
+		if = {
+			limit = { ck3ia_is_full_brain_actor = yes }
+			ck3ia_brain_tick_effect = yes
+		}
+		else_if = {
+			limit = { ck3ia_has_active_delegation_modules = yes }
+			ck3ia_delegated_player_tick_effect = yes
+		}
+	}
+}
+
+ck3ia_enable_realm_delegation_effect = {
+	if = {
+		limit = { is_ai = no }
+		add_character_flag = ck3ia_realm_delegation_enabled
+		add_character_flag = ck3ia_delegation_full_brain
+		add_character_flag = ck3ia_delegation_module_war
+		add_character_flag = ck3ia_delegation_module_build
+		add_character_flag = ck3ia_delegation_module_activity
+		add_character_flag = ck3ia_delegation_module_family
+		add_character_flag = ck3ia_delegation_module_council
+		add_character_modifier = ck3ia_realm_delegation_feedback_modifier
+	}
+}
+
+ck3ia_disable_realm_delegation_effect = {
+	remove_character_flag = ck3ia_realm_delegation_enabled
+	remove_character_flag = ck3ia_delegation_full_brain
+	remove_character_flag = ck3ia_delegation_module_war
+	remove_character_flag = ck3ia_delegation_module_build
+	remove_character_flag = ck3ia_delegation_module_activity
+	remove_character_flag = ck3ia_delegation_module_family
+	remove_character_flag = ck3ia_delegation_module_council
+	remove_character_flag = ck3ia_delegation_module_diplomacy
+	remove_character_flag = ck3ia_delegation_module_culture_task
+	remove_character_flag = ck3ia_delegation_module_religion_task
+	remove_character_modifier = ck3ia_realm_delegation_feedback_modifier
+}
+
+ck3ia_toggle_realm_delegation_full_brain_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_full_brain }
+		remove_character_flag = ck3ia_delegation_full_brain
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_full_brain
+	}
+}
+
+ck3ia_toggle_realm_delegation_war_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_war }
+		remove_character_flag = ck3ia_delegation_module_war
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_war
+	}
+}
+
+ck3ia_toggle_realm_delegation_build_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_build }
+		remove_character_flag = ck3ia_delegation_module_build
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_build
+	}
+}
+
+ck3ia_toggle_realm_delegation_activity_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_activity }
+		remove_character_flag = ck3ia_delegation_module_activity
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_activity
+	}
+}
+
+ck3ia_toggle_realm_delegation_family_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_family }
+		remove_character_flag = ck3ia_delegation_module_family
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_family
+	}
+}
+
+ck3ia_toggle_realm_delegation_council_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_council }
+		remove_character_flag = ck3ia_delegation_module_council
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_council
+	}
+}
+
+ck3ia_toggle_realm_delegation_diplomacy_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_diplomacy }
+		remove_character_flag = ck3ia_delegation_module_diplomacy
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_diplomacy
+	}
+}
+
+ck3ia_toggle_realm_delegation_culture_task_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_culture_task }
+		remove_character_flag = ck3ia_delegation_module_culture_task
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_culture_task
+	}
+}
+
+ck3ia_toggle_realm_delegation_religion_task_module_effect = {
+	if = {
+		limit = { has_character_flag = ck3ia_delegation_module_religion_task }
+		remove_character_flag = ck3ia_delegation_module_religion_task
+	}
+	else = {
+		add_character_flag = ck3ia_delegation_module_religion_task
+	}
+}
+
+ck3ia_maybe_spawn_easter_egg_characters_effect = {
+	if = {
+		limit = {
+			has_game_rule = ck3ia_easter_eggs_on
+			has_game_rule = ck3ia_overhaul_vanilla
+			NOT = { has_global_variable = ck3ia_easter_eggs_spawned }
+		}
+
+		# Prefer a player character with a valid capital.
+		random_player = {
+			limit = {
+				is_landed = yes
+				is_alive = yes
+				exists = capital_province
+			}
+			save_scope_as = ck3ia_easter_egg_host
+		}
+
+		# No fallback selector: only spawn when a valid player host is found.
+
+		# Only spawn if we found a valid host with a capital province.
+		if = {
+			limit = { exists = scope:ck3ia_easter_egg_host }
+			scope:ck3ia_easter_egg_host = {
+				ck3ia_spawn_noa_ronma_effect = yes
+				ck3ia_spawn_kyrox_schwarz_effect = yes
+				ck3ia_spawn_dharcan_dark_effect = yes
+				ck3ia_spawn_nade_kai_effect = yes
+				ck3ia_spawn_jace_desmond_effect = yes
+			}
+			set_global_variable = {
+				name = ck3ia_easter_eggs_spawned
+				value = 1
+			}
+		}
+	}
+}
+
+ck3ia_spawn_noa_ronma_effect = {
+	create_character = {
+		template = ck3ia_noa_ronma_template
+		location = root.capital_province
+		save_temporary_scope_as = ck3ia_spawned_egg
+	}
+	if = {
+		limit = { exists = scope:ck3ia_spawned_egg }
+		scope:ck3ia_spawned_egg = {
+			set_culture = root.culture
+			set_character_faith = root.faith
+			if = {
+				limit = {
+					has_dlc_feature = roads_to_power
+					is_physically_able_adult = yes
+					exists = location.county
+				}
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = root
+				}
+			}
+		}
+	}
+}
+
+ck3ia_spawn_kyrox_schwarz_effect = {
+	create_character = {
+		template = ck3ia_kyrox_schwarz_template
+		location = root.capital_province
+		save_temporary_scope_as = ck3ia_spawned_egg
+	}
+	if = {
+		limit = { exists = scope:ck3ia_spawned_egg }
+		scope:ck3ia_spawned_egg = {
+			set_culture = root.culture
+			set_character_faith = root.faith
+			if = {
+				limit = {
+					has_dlc_feature = roads_to_power
+					is_physically_able_adult = yes
+					exists = location.county
+				}
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = root
+				}
+			}
+		}
+	}
+}
+
+ck3ia_spawn_dharcan_dark_effect = {
+	create_character = {
+		template = ck3ia_dharcan_dark_template
+		location = root.capital_province
+		save_temporary_scope_as = ck3ia_spawned_egg
+	}
+	if = {
+		limit = { exists = scope:ck3ia_spawned_egg }
+		scope:ck3ia_spawned_egg = {
+			set_culture = root.culture
+			set_character_faith = root.faith
+			if = {
+				limit = {
+					has_dlc_feature = roads_to_power
+					is_physically_able_adult = yes
+					exists = location.county
+				}
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = root
+				}
+			}
+		}
+	}
+}
+
+ck3ia_spawn_nade_kai_effect = {
+	create_character = {
+		template = ck3ia_nade_kai_template
+		location = root.capital_province
+		save_temporary_scope_as = ck3ia_spawned_egg
+	}
+	if = {
+		limit = { exists = scope:ck3ia_spawned_egg }
+		scope:ck3ia_spawned_egg = {
+			set_culture = root.culture
+			set_character_faith = root.faith
+			if = {
+				limit = {
+					has_dlc_feature = roads_to_power
+					is_physically_able_adult = yes
+					exists = location.county
+				}
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = root
+				}
+			}
+		}
+	}
+}
+
+ck3ia_spawn_jace_desmond_effect = {
+	# Create temporary parents for genealogy (age 95, health 1 = immediately killable)
+	if = {
+		limit = { has_game_rule = ck3ia_overhaul_vanilla }
+		create_character = {
+			template = ck3ia_jace_desmond_father_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_jace_desmond_father
+		}
+		if = {
+			limit = { exists = scope:ck3ia_jace_desmond_father }
+			scope:ck3ia_jace_desmond_father = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+		create_character = {
+			template = ck3ia_jace_desmond_mother_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_jace_desmond_mother
+		}
+		if = {
+			limit = { exists = scope:ck3ia_jace_desmond_mother }
+			scope:ck3ia_jace_desmond_mother = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+	}
+	else = {
+		create_character = {
+			template = ck3ia_jace_desmond_father_overhaul_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_jace_desmond_father
+		}
+		if = {
+			limit = { exists = scope:ck3ia_jace_desmond_father }
+			scope:ck3ia_jace_desmond_father = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+		create_character = {
+			template = ck3ia_jace_desmond_mother_overhaul_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_jace_desmond_mother
+		}
+		if = {
+			limit = { exists = scope:ck3ia_jace_desmond_mother }
+			scope:ck3ia_jace_desmond_mother = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+	}
+
+	# Create Jace (age 16, handsome, stewardship-focused)
+	if = {
+		limit = { has_game_rule = ck3ia_overhaul_vanilla }
+		create_character = {
+			template = ck3ia_jace_desmond_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_jace_desmond
+		}
+		if = {
+			limit = { exists = scope:ck3ia_jace_desmond }
+			scope:ck3ia_jace_desmond = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+	}
+	else = {
+		create_character = {
+			template = ck3ia_jace_desmond_overhaul_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_jace_desmond
+		}
+		if = {
+			limit = { exists = scope:ck3ia_jace_desmond }
+			scope:ck3ia_jace_desmond = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+	}
+
+	# Create Aileann (age 16, Jace's sister, beautiful diplomat)
+	if = {
+		limit = { has_game_rule = ck3ia_overhaul_vanilla }
+		create_character = {
+			template = ck3ia_aileann_desmond_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_aileann_desmond
+		}
+		if = {
+			limit = { exists = scope:ck3ia_aileann_desmond }
+			scope:ck3ia_aileann_desmond = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+	}
+	else = {
+		create_character = {
+			template = ck3ia_aileann_desmond_template
+			location = root.capital_province
+			save_temporary_scope_as = ck3ia_aileann_desmond
+		}
+		if = {
+			limit = { exists = scope:ck3ia_aileann_desmond }
+			scope:ck3ia_aileann_desmond = {
+				set_culture = root.culture
+				set_character_faith = root.faith
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:ck3ia_jace_desmond
+			exists = scope:ck3ia_aileann_desmond
+			exists = scope:ck3ia_jace_desmond_father
+			exists = scope:ck3ia_jace_desmond_mother
+		}
+		scope:ck3ia_jace_desmond = {
+			# CRITICAL: Marry BEFORE parent assignment to prevent faith incest rules from blocking sibling marriage
+			marry = scope:ck3ia_aileann_desmond
+
+			# Set parents (now marriage is protected by family relationship logic)
+			set_father = scope:ck3ia_jace_desmond_father
+			set_mother = scope:ck3ia_jace_desmond_mother
+
+			# Optionally create landless adventurer title if Roads to Power DLC is enabled
+			if = {
+				limit = {
+					has_dlc_feature = roads_to_power
+					is_physically_able_adult = yes
+					exists = location.county
+				}
+				create_landless_adventurer_title_effect = {
+					REASON = flag:voluntary
+					FLAVOR_CHAR = root
+				}
+			}
+		}
+
+		# Set Aileann's parents (she shares the same genealogy)
+		scope:ck3ia_aileann_desmond = {
+			set_father = scope:ck3ia_jace_desmond_father
+			set_mother = scope:ck3ia_jace_desmond_mother
+		}
+
+		# Kill parents (they were created at extreme age with low health for this purpose)
+		scope:ck3ia_jace_desmond_father = {
+			death = { death_reason = death_heart_attack }
+		}
+		scope:ck3ia_jace_desmond_mother = {
+			death = { death_reason = death_heart_attack }
+		}
+
+		debug_log = "ck3ia easter_eggs_spawned host=[ROOT.GetUIName] jace=[scope:ck3ia_jace_desmond.GetUIName] aileann=[scope:ck3ia_aileann_desmond.GetUIName]"
+	}
+}

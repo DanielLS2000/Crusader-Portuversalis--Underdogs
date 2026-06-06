@@ -1,0 +1,111 @@
+﻿################################################################
+# Intelligent AI — on_action hooks
+# Cheap, event-driven entry points into the brain.
+# Monthly pulses are now enabled with strict landed-AI gating.
+################################################################
+
+# Each AI ticks their own brain on their own birthday — naturally
+# distributes load across the whole population, ~free.
+on_birthday = {
+	on_actions = {
+		ck3ia_on_birthday_brain
+	}
+}
+
+# Faster reaction cadence: monthly replan for landed AI and opted-in delegated players.
+on_monthly_pulse = {
+	on_actions = {
+		ck3ia_on_monthly_brain
+	}
+}
+
+ck3ia_on_monthly_brain = {
+	trigger = {
+		OR = {
+			ck3ia_is_full_brain_actor = yes
+			ck3ia_has_active_delegation_modules = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = { ck3ia_is_full_brain_actor = yes }
+			ck3ia_brain_tick_effect = yes
+		}
+		else_if = {
+			limit = { ck3ia_has_active_delegation_modules = yes }
+			ck3ia_delegated_player_tick_effect = yes
+		}
+	}
+}
+
+ck3ia_on_birthday_brain = {
+	trigger = {
+		ck3ia_is_full_brain_actor = yes
+	}
+	effect = {
+		ck3ia_brain_tick_effect = yes
+	}
+}
+
+# NOTE: Some on_actions execute in non-character scopes (title/casus_belli).
+# Running character-only scripted effects there causes script errors, so v0.1
+# keeps tick hooks on known character-safe events only.
+
+# When this character WINS as attacker.
+on_war_won_attacker = {
+	on_actions = { ck3ia_on_war_won_attacker_replan }
+}
+ck3ia_on_war_won_attacker_replan = {
+	trigger = { always = no }
+	effect = {
+		ck3ia_clear_recent_loss_effect = yes
+		ck3ia_brain_tick_effect = yes
+	}
+}
+
+# When this character WINS as defender.
+on_war_won_defender = {
+	on_actions = { ck3ia_on_war_won_defender_replan }
+}
+ck3ia_on_war_won_defender_replan = {
+	trigger = { always = no }
+	effect = {
+		ck3ia_clear_recent_loss_effect = yes
+		ck3ia_brain_tick_effect = yes
+	}
+}
+
+# White peace / war invalidated — neutral re-plan, mild loss memory.
+on_war_white_peace = {
+	on_actions = { ck3ia_on_war_neutral_end }
+}
+on_war_invalidated = {
+	on_actions = { ck3ia_on_war_neutral_end }
+}
+ck3ia_on_war_neutral_end = {
+	trigger = { always = no }
+	effect = { ck3ia_brain_tick_effect = yes }
+}
+
+# Faction trouble — AI should rethink stabilisation.
+on_faction_demand_accepted = {
+	on_actions = { ck3ia_on_faction_demand_replan }
+}
+on_faction_demand_rejected = {
+	on_actions = { ck3ia_on_faction_demand_replan }
+}
+ck3ia_on_faction_demand_replan = {
+	trigger = { ck3ia_is_full_brain_actor = yes }
+	effect = { ck3ia_brain_tick_effect = yes }
+}
+
+# Game start — placeholder for global init (no per-character work here;
+# birthdays will fan out the brain across the population organically).
+on_game_start_after_lobby = {
+	on_actions = { ck3ia_on_game_start_init }
+}
+ck3ia_on_game_start_init = {
+	effect = {
+		ck3ia_maybe_spawn_easter_egg_characters_effect = yes
+	}
+}

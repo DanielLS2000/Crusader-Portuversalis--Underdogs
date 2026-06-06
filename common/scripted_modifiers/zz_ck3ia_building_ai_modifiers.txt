@@ -1,0 +1,294 @@
+﻿################################################################
+# Intelligent AI - building AI value modifiers
+# Overrides selected vanilla building ai_value helpers while leaving
+# building cost, time, requirements, and replacement legality to CK3.
+################################################################
+
+ai_tier_1_economical_building_preference_modifier = {
+	modifier = {
+		add = 5
+		scope:holder = {
+			OR = {
+				ai_has_economical_boom_personality = yes
+				has_character_flag = ai_desire_economy_buildings
+			}
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_balanced_holding_development_pressure divide = 20 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_balanced_holding_development_pressure >= 40
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_activity_estate_building_pressure divide = 25 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_activity_estate_building_pressure >= 35
+		}
+	}
+	modifier = {
+		add = -6
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_faction_pressure >= 40
+			ck3ia_realm_stability < 40
+		}
+	}
+}
+
+ai_tier_1_pious_building_preference_modifier = {
+	modifier = {
+		add = 5
+		scope:holder = {
+			ai_has_pious_builder_personality = yes
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_special_building_upgrade_pressure divide = 24 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_special_building_upgrade_pressure >= 35
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_building_requirement_strategy_pressure divide = 25 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_building_requirement_strategy_pressure >= 35
+		}
+	}
+}
+
+ai_economical_building_preference_modifier = {
+	modifier = {
+		add = 8
+		scope:holder = {
+			OR = {
+				ai_rationality >= 25
+				has_focus_or_focus_trait_trigger = { FOCUS = stewardship_wealth_focus }
+				has_focus_or_focus_trait_trigger = { FOCUS = stewardship_domain_focus }
+				monthly_character_income < monthly_character_expenses_times_three
+			}
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_building_priority divide = 24 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_building_priority >= 35
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_special_building_upgrade_pressure divide = 30 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_special_building_upgrade_pressure >= 45
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_university_scholarship_building_pressure divide = 30 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_university_scholarship_building_pressure >= 40
+		}
+	}
+	modifier = {
+		add = -8
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_debt_pressure >= 45
+			ck3ia_liquidity_months < 4
+		}
+	}
+}
+
+ai_pious_building_preference_modifier = {
+	modifier = {
+		add = 8
+		scope:holder = {
+			OR = {
+				ai_zeal >= 25
+				ai_has_pious_builder_personality = yes
+				monthly_character_income < monthly_character_expenses_times_three
+			}
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_religious_strategy_pressure divide = 25 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_religious_strategy_pressure >= 35
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_special_building_upgrade_pressure divide = 25 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_special_building_upgrade_pressure >= 35
+		}
+	}
+}
+
+directive_to_build_military_modifier = {
+	modifier = {
+		add = 10
+		scope:holder = {
+			has_character_flag = vassal_directive_building_focus_military
+			vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_military_staging_building_pressure divide = 12 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_military_staging_building_pressure >= 35
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_war_declaration_intent divide = 20 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_war_declaration_intent >= 30
+		}
+	}
+	modifier = {
+		add = -12
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			OR = {
+				ck3ia_debt_pressure >= 40
+				ck3ia_liquidity_months < 4
+				gold < 0
+			}
+		}
+	}
+}
+
+directive_to_build_economy_modifier = {
+	modifier = {
+		add = 10
+		scope:holder = {
+			has_character_flag = vassal_directive_building_focus_economy
+			vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_building_priority divide = 16 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_building_priority >= 35
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_balanced_holding_development_pressure divide = 18 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_balanced_holding_development_pressure >= 40
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_special_building_upgrade_pressure divide = 24 }
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			ck3ia_special_building_upgrade_pressure >= 45
+		}
+	}
+}
+
+ai_stacking_bonus_military_camps_modifier = {
+	modifier = {
+		add = stacking_bonus_value
+		has_building_or_higher = military_camps_01
+		scope:holder = {
+			OR = {
+				max_number_maa_soldiers_of_base_type = { type = skirmishers value >= 200 }
+				max_number_maa_soldiers_of_base_type = { type = archers value >= 200 }
+			}
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_military_staging_building_pressure divide = 18 }
+		has_building_or_higher = military_camps_01
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			NOT = {
+				OR = {
+					ck3ia_debt_pressure >= 40
+					ck3ia_liquidity_months < 4
+					gold < 0
+				}
+			}
+			ck3ia_military_staging_building_pressure >= 35
+			OR = {
+				max_number_maa_soldiers_of_base_type = { type = skirmishers value >= 200 }
+				max_number_maa_soldiers_of_base_type = { type = archers value >= 200 }
+			}
+		}
+	}
+}
+
+ai_stacking_bonus_smiths_modifier = {
+	modifier = {
+		add = stacking_bonus_value
+		has_building_or_higher = smiths_01
+		scope:holder = {
+			OR = {
+				max_number_maa_soldiers_of_base_type = { type = heavy_infantry value >= 200 }
+				max_number_maa_soldiers_of_base_type = { type = pikemen value >= 200 }
+			}
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_military_staging_building_pressure divide = 18 }
+		has_building_or_higher = smiths_01
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			NOT = {
+				OR = {
+					ck3ia_debt_pressure >= 40
+					ck3ia_liquidity_months < 4
+					gold < 0
+				}
+			}
+			ck3ia_military_staging_building_pressure >= 35
+			OR = {
+				max_number_maa_soldiers_of_base_type = { type = heavy_infantry value >= 200 }
+				max_number_maa_soldiers_of_base_type = { type = pikemen value >= 200 }
+			}
+		}
+	}
+}
+
+ai_stacking_bonus_stables_modifier = {
+	modifier = {
+		add = stacking_bonus_value
+		has_building_or_higher = stables_01
+		scope:holder = {
+			OR = {
+				max_number_maa_soldiers_of_base_type = { type = heavy_cavalry value >= 50 }
+				max_number_maa_soldiers_of_base_type = { type = light_cavalry value >= 200 }
+			}
+		}
+	}
+	modifier = {
+		add = { value = scope:holder.ck3ia_military_staging_building_pressure divide = 18 }
+		has_building_or_higher = stables_01
+		scope:holder = {
+			ck3ia_is_building_ai_actor = yes
+			NOT = {
+				OR = {
+					ck3ia_debt_pressure >= 40
+					ck3ia_liquidity_months < 4
+					gold < 0
+				}
+			}
+			ck3ia_military_staging_building_pressure >= 35
+			OR = {
+				max_number_maa_soldiers_of_base_type = { type = heavy_cavalry value >= 50 }
+				max_number_maa_soldiers_of_base_type = { type = light_cavalry value >= 200 }
+			}
+		}
+	}
+}

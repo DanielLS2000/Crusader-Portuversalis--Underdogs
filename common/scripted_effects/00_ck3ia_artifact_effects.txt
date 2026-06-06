@@ -1,0 +1,119 @@
+﻿################################################################
+# Intelligent AI â€” Artifact action effects
+# Each effect is guarded at the call-site by its matching trigger.
+################################################################
+
+# H13-only artifact ecosystem routing for optional profile support.
+# Keeps native artifact mechanics untouched until direct-key proof exists.
+ck3ia_artifact_ecosystem_strategy_effect = {
+	if = {
+		limit = { ck3ia_should_preserve_artifact_liquidity = yes }
+		set_focus = stewardship_wealth_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_artifact_trade_cooldown days = 180 }
+	}
+	else_if = {
+		limit = { ck3ia_should_prioritize_artifact_maintenance = yes }
+		if = {
+			limit = { ck3ia_artifact_upgrade_appetite >= ck3ia_artifact_maintenance_pressure }
+			set_focus = stewardship_domain_focus
+		}
+		else = {
+			set_focus = stewardship_wealth_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_artifact_maintenance_cooldown days = 240 }
+	}
+	else_if = {
+		limit = { ck3ia_should_prioritize_artifact_market = yes }
+		if = {
+			limit = { ck3ia_diplo_orient >= 20 }
+			set_focus = diplomacy_foreign_affairs_focus
+		}
+		else = {
+			set_focus = stewardship_wealth_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_artifact_market_cooldown days = 240 }
+	}
+	else_if = {
+		limit = { ck3ia_should_prioritize_rare_weapon_artifacts = yes }
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_artifact_rare_weapon_cooldown days = 240 }
+	}
+	else_if = {
+		limit = { ck3ia_should_prioritize_dragon_lore_artifacts = yes }
+		if = {
+			limit = { ck3ia_religious_strategy_pressure >= ck3ia_cultural_management_pressure }
+			set_focus = learning_theology_focus
+		}
+		else = {
+			set_focus = learning_scholarship_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_artifact_dragon_lore_cooldown days = 300 }
+	}
+	else_if = {
+		limit = { ck3ia_should_delay_artifact_risk_for_immortal_conflict = yes }
+		if = {
+			limit = {
+				OR = {
+					ck3ia_partition_risk_pressure >= 50
+					ck3ia_realm_stability < 45
+				}
+			}
+			set_focus = diplomacy_majesty_focus
+		}
+		else = {
+			set_focus = learning_scholarship_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_artifact_immortal_legacy_cooldown days = 300 }
+	}
+}
+
+# Artifact strategy effect: steer legal lifestyles based on risk and intent.
+# This preserves run-ready safety until direct artifact-slot effects are validated.
+ck3ia_artifact_strategy_effect = {
+	if = {
+		limit = {
+			ck3ia_should_convert_artifact_to_soft_power = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_artifact_theft_war = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_steal_artifact = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = intrigue_skulduggery_focus }
+		}
+		set_focus = intrigue_skulduggery_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				ck3ia_should_seek_artifact_power = yes
+				ck3ia_should_preserve_artifact_power = yes
+			}
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_wealth_focus }
+		}
+		set_focus = stewardship_wealth_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+}
+

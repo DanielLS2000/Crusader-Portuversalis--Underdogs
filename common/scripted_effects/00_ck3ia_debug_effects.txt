@@ -1,0 +1,18 @@
+﻿################################################################
+# Intelligent AI — Debug effects
+################################################################
+
+ck3ia_debug_log_intent_effect = {
+	if = {
+		limit = { has_game_rule = ck3ia_debug_on }
+		debug_log_scopes = yes
+		debug_log = "ck3ia intent_id=dispatcher branch=branch_scan confidence=ck3ia_decision_confidence focus_changes=ck3ia_focus_changes_total actions_attempted=ck3ia_actions_attempted_total actions_executed=ck3ia_actions_executed_total action_success=ck3ia_actions_success_total exec_ratio=ck3ia_focus_to_action_execution_ratio success_ratio=ck3ia_action_success_ratio"
+	}
+}
+
+ck3ia_debug_log_outcome_effect = {
+	if = {
+		limit = { has_game_rule = ck3ia_debug_on }
+		debug_log = "ck3ia outcome confidence=ck3ia_decision_confidence focus_changes=ck3ia_focus_changes_total actions_attempted=ck3ia_actions_attempted_total actions_executed=ck3ia_actions_executed_total action_success=ck3ia_actions_success_total exec_ratio=ck3ia_focus_to_action_execution_ratio success_ratio=ck3ia_action_success_ratio"
+	}
+}

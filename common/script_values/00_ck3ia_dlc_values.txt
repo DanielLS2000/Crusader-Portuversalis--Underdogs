@@ -1,0 +1,465 @@
+﻿################################################################
+# Intelligent AI — DLC-aware scoring (graceful fallback when DLC absent)
+################################################################
+
+# Royal Court relevance — only meaningful if grandeur scope works.
+ck3ia_court_grandeur_priority = {
+	value = 0
+	if = {
+		limit = {
+			has_royal_court = yes
+			highest_held_title_tier >= tier_kingdom
+			ck3ia_investment_readiness >= 10
+		}
+		add = 25
+	}
+}
+
+# Tours & Tournaments — travel opportunity scoring.
+ck3ia_travel_opportunity = {
+	value = 0
+	if = {
+		limit = {
+			ck3ia_realm_stability >= 50
+			is_at_war = no
+			ck3ia_liquidity_months >= 6
+		}
+		add = 15
+	}
+	if = { limit = { ck3ia_faction_pressure >= 25 } add = 10 }
+}
+
+# Northern Lords — raid opportunity (faith-doctrine gated).
+ck3ia_raid_opportunity = {
+	value = 0
+	if = {
+		limit = {
+			can_raid_trigger = yes
+			ck3ia_realm_stability >= 40
+			is_at_war = no
+		}
+		add = 25
+		add = { value = ck3ia_war_confidence divide = 4 }
+		if = { limit = { has_trait = brave } add = 10 }
+		if = { limit = { has_trait = wrathful } add = 8 }
+		if = { limit = { has_trait = craven } add = -15 }
+		if = { limit = { ck3ia_debt_pressure >= 30 } add = -30 }
+		if = { limit = { ck3ia_liquidity_months < 6 } add = -20 }
+		if = { limit = { ck3ia_faction_pressure >= 30 } add = -20 }
+		if = { limit = { has_character_flag = ck3ia_recent_loss } add = -15 }
+	}
+	min = 0
+	max = 100
+}
+
+# Roads to Power — administrative relevance.
+ck3ia_admin_relevance = {
+	value = 0
+	if = {
+		limit = { government_has_flag = government_is_administrative }
+		add = 20
+	}
+}
+
+# Holy-site travel drive (player-parity: preference signal only).
+ck3ia_holy_site_conversion_pressure = {
+	value = 0
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_zeal divide = 2 }
+	if = { limit = { piety_level >= 2 } add = 5 }
+	if = { limit = { piety_level >= 4 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = -10 }
+	min = 0
+	max = 100
+}
+
+# Holy-site travel drive (player-parity: preference signal only).
+ck3ia_holy_site_travel_drive = {
+	value = 0
+	add = ck3ia_travel_opportunity
+	add = { value = ck3ia_zeal divide = 2 }
+	add = { value = ck3ia_holy_site_conversion_pressure divide = 2 }
+	if = { limit = { piety_level >= 2 } add = 10 }
+	if = { limit = { piety_level >= 4 } add = 15 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -15 }
+}
+
+# Opportunism on travel routes (important places while moving).
+ck3ia_route_opportunism = {
+	value = 0
+	add = { value = ck3ia_travel_opportunity divide = 2 }
+	add = { value = ck3ia_investment_readiness divide = 2 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+}
+
+# Administrative/manor development urgency.
+ck3ia_manor_admin_build_pressure = {
+	value = 0
+	add = ck3ia_admin_relevance
+	add = { value = ck3ia_domain_expansion_signal divide = 2 }
+	add = { value = ck3ia_investment_readiness divide = 2 }
+	if = { limit = { ck3ia_child_development_pressure >= 20 } add = 10 }
+	if = { limit = { gold < 0 } add = -20 }
+}
+
+# Iberian proxy relevance: diplomacy-heavy settlement posture for struggle-like contexts.
+ck3ia_iberia_proxy_relevance = {
+	value = 0
+	add = { value = ck3ia_struggle_cooperation_pressure divide = 2 }
+	add = { value = ck3ia_cultural_management_pressure divide = 3 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 40 } add = 10 }
+	if = { limit = { ck3ia_should_escalate_faction_crisis_response = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Iranian proxy relevance: legitimacy/faith balancing posture for intermezzo-like contexts.
+ck3ia_iran_proxy_relevance = {
+	value = 0
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_house_unity_pressure divide = 2 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 3 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Asia proxy relevance: steppe/khan pressure routed through military windows.
+ck3ia_asia_proxy_relevance = {
+	value = 0
+	add = { value = ck3ia_war_confidence divide = 2 }
+	add = { value = ck3ia_raid_opportunity divide = 2 }
+	add = { value = ck3ia_boldness divide = 3 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_should_regroup_armies = yes } add = -20 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Optional overhaul profile signal.
+# Keeps CK3IA parser-safe when no overhaul is installed.
+ck3ia_overhaul_profile_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_overhaul_agot_light } add = 50 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_agot_full } add = 85 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_light } add = 45 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_full } add = 80 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 48 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 82 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_ek2_framework } add = 35 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_supernatural_framework } add = 30 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_pod_framework } add = 40 }
+	min = 0
+	max = 100
+}
+
+ck3ia_agot_extension_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_agot_extension_light } add = 20 }
+	if = { limit = { has_game_rule = ck3ia_agot_extension_full } add = 40 }
+	min = 0
+	max = 60
+}
+
+ck3ia_faith_expansion_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_faith_expansion_light } add = 20 }
+	if = { limit = { has_game_rule = ck3ia_faith_expansion_full } add = 40 }
+	min = 0
+	max = 60
+}
+
+ck3ia_domain_expansion_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_domain_expansion_light } add = 18 }
+	if = { limit = { has_game_rule = ck3ia_domain_expansion_full } add = 36 }
+	min = 0
+	max = 60
+}
+
+ck3ia_supernatural_framework_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_overhaul_supernatural_framework } add = 35 }
+	min = 0
+	max = 60
+}
+
+ck3ia_pod_framework_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_overhaul_pod_framework } add = 40 }
+	min = 0
+	max = 60
+}
+
+# AGOT government posture proxy.
+# Uses stable base-government flags to approximate campaign governance strain.
+ck3ia_agot_government_posture_pressure = {
+	value = 0
+	add = { value = ck3ia_agot_extension_signal divide = 3 }
+	if = { limit = { government_has_flag = government_is_feudal } add = 12 }
+	if = { limit = { government_has_flag = government_is_clan } add = 18 }
+	if = { limit = { government_has_flag = government_is_theocracy } add = 10 }
+	if = { limit = { government_has_flag = government_is_administrative } add = 15 }
+	if = { limit = { can_raid_trigger = yes } add = 15 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 15 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 15 }
+	min = 0
+	max = 100
+}
+
+# AGOT trait pressure proxy.
+# Balances escalation temperament vs restraint using base-game personality traits.
+ck3ia_agot_trait_posture_pressure = {
+	value = 0
+	if = { limit = { has_trait = brave } add = 10 }
+	if = { limit = { has_trait = wrathful } add = 12 }
+	if = { limit = { has_trait = ambitious } add = 10 }
+	if = { limit = { has_trait = callous } add = 10 }
+	if = { limit = { has_trait = calm } add = -10 }
+	if = { limit = { has_trait = content } add = -10 }
+	if = { limit = { has_trait = compassionate } add = -12 }
+	if = { limit = { has_trait = craven } add = -14 }
+	if = { limit = { has_trait = paranoid } add = 8 }
+	if = { limit = { has_trait = deceitful } add = 10 }
+	if = { limit = { has_trait = honest } add = -8 }
+	min = 0
+	max = 100
+}
+
+# Generic fantasy-overhaul domains.
+# These are the stable internal API; current AGOT names remain wrappers.
+ck3ia_overhaul_apex_threat_pressure = {
+	value = 0
+	add = { value = ck3ia_overhaul_profile_signal divide = 2 }
+	add = { value = ck3ia_supernatural_framework_signal divide = 2 }
+	add = { value = ck3ia_pod_framework_signal divide = 3 }
+	add = { value = ck3ia_war_objective_pressure divide = 3 }
+	add = { value = ck3ia_boldness divide = 4 }
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = ck3ia_overhaul_agot_light
+				has_game_rule = ck3ia_overhaul_agot_full
+			}
+		}
+		add = { value = ck3ia_agot_government_posture_pressure divide = 3 }
+		add = { value = ck3ia_agot_trait_posture_pressure divide = 3 }
+	}
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = 20 }
+	if = { limit = { ck3ia_mod_agot_extension_profile_full = yes } add = 10 }
+	if = { limit = { ck3ia_defensive_posture >= 45 } add = 20 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = 25 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_light } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_full } add = 20 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 12 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 22 }
+	min = 0
+	max = 100
+}
+
+ck3ia_overhaul_external_finance_stress = {
+	value = 0
+	add = { value = ck3ia_overhaul_profile_signal divide = 3 }
+	add = { value = ck3ia_agot_extension_signal divide = 4 }
+	add = { value = ck3ia_pod_framework_signal divide = 5 }
+	add = ck3ia_debt_pressure
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = ck3ia_overhaul_agot_light
+				has_game_rule = ck3ia_overhaul_agot_full
+			}
+		}
+		add = { value = ck3ia_agot_government_posture_pressure divide = 4 }
+	}
+	if = { limit = { gold < 0 } add = 30 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = 25 }
+	if = { limit = { ck3ia_spending_headroom < 0 } add = 20 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_full } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 8 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 18 }
+	min = 0
+	max = 100
+}
+
+ck3ia_overhaul_war_containment_pressure = {
+	value = 0
+	add = { value = ck3ia_overhaul_apex_threat_pressure divide = 2 }
+	add = { value = ck3ia_agot_extension_signal divide = 4 }
+	add = { value = ck3ia_supernatural_framework_signal divide = 3 }
+	add = { value = ck3ia_pod_framework_signal divide = 4 }
+	add = { value = ck3ia_defensive_posture divide = 2 }
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = ck3ia_overhaul_agot_light
+				has_game_rule = ck3ia_overhaul_agot_full
+			}
+		}
+		add = { value = ck3ia_agot_government_posture_pressure divide = 3 }
+		add = { value = ck3ia_agot_trait_posture_pressure divide = 4 }
+	}
+	if = { limit = { is_at_war = yes } add = 20 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = 20 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 15 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_full } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 18 }
+	min = 0
+	max = 100
+}
+
+ck3ia_overhaul_elite_feud_pressure = {
+	value = 0
+	add = { value = ck3ia_relationship_expansion_pressure divide = 4 }
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 5 }
+	add = { value = ck3ia_agot_extension_signal divide = 4 }
+	add = { value = ck3ia_pod_framework_signal divide = 3 }
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	add = { value = ck3ia_cruelty divide = 3 }
+	add = { value = ck3ia_house_unity_pressure divide = 2 }
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = ck3ia_overhaul_agot_light
+				has_game_rule = ck3ia_overhaul_agot_full
+			}
+		}
+		add = { value = ck3ia_agot_trait_posture_pressure divide = 3 }
+	}
+	if = { limit = { ck3ia_realm_stability < 40 } add = 15 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_light } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_full } add = 15 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 8 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 14 }
+	min = 0
+	max = 100
+}
+
+ck3ia_overhaul_succession_fragility = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 3 }
+	add = { value = ck3ia_agot_extension_signal divide = 5 }
+	add = { value = ck3ia_supernatural_framework_signal divide = 4 }
+	add = { value = ck3ia_pod_framework_signal divide = 3 }
+	add = { value = ck3ia_succession_risk divide = 2 }
+	add = { value = ck3ia_partition_risk_pressure divide = 2 }
+	add = { value = ck3ia_inheritance_anomaly_pressure divide = 2 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 20 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_full } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 20 }
+	min = 0
+	max = 100
+}
+
+ck3ia_overhaul_intrigue_backlash = {
+	value = 0
+	add = { value = ck3ia_overhaul_profile_signal divide = 3 }
+	add = { value = ck3ia_supernatural_framework_signal divide = 3 }
+	add = { value = ck3ia_pod_framework_signal divide = 2 }
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = ck3ia_overhaul_agot_light
+				has_game_rule = ck3ia_overhaul_agot_full
+			}
+		}
+		add = { value = ck3ia_agot_trait_posture_pressure divide = 2 }
+	}
+	if = { limit = { ck3ia_realm_stability < 40 } add = 20 }
+	if = { limit = { ck3ia_stress_pressure >= 30 } add = 15 }
+	if = { limit = { is_at_war = yes } add = 10 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_rie_light } add = 5 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_light } add = 8 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_godherja_full } add = 16 }
+	min = 0
+	max = 100
+}
+
+# AGOT dragon pressure proxy.
+# Uses legal visible military signals; does not depend on AGOT-only scopes.
+ck3ia_agot_dragon_threat_proxy = {
+	value = ck3ia_overhaul_apex_threat_pressure
+}
+
+# AGOT bank stress proxy.
+# Models repayment/liquidity caution through existing economy signals.
+ck3ia_agot_bank_liquidity_proxy = {
+	value = ck3ia_overhaul_external_finance_stress
+}
+
+# AGOT war-escalation risk proxy.
+# Higher means realm should prioritize containment over expansion.
+ck3ia_agot_war_escalation_risk = {
+	value = ck3ia_overhaul_war_containment_pressure
+}
+
+# AGOT bank-default risk proxy.
+# Estimates financial fragility for prolonged war + debt spirals.
+ck3ia_agot_bank_default_risk = {
+	value = 0
+	add = { value = ck3ia_overhaul_external_finance_stress divide = 2 }
+	add = { value = ck3ia_debt_pressure divide = 2 }
+	if = { limit = { gold < 0 } add = 25 }
+	if = { limit = { ck3ia_liquidity_months < 4 } add = 20 }
+	if = { limit = { is_at_war = yes } add = 15 }
+	min = 0
+	max = 100
+}
+
+# AGOT dynasty-feud pressure proxy.
+# Captures civil-friction escalation that should prefer family consolidation.
+ck3ia_agot_dynastic_feud_pressure = {
+	value = ck3ia_overhaul_elite_feud_pressure
+}
+
+# AGOT succession-fragility proxy.
+# High values route toward legitimacy/stability rather than risky expansion.
+ck3ia_agot_succession_fragility_pressure = {
+	value = ck3ia_overhaul_succession_fragility
+}
+
+# AGOT intrigue-backlash risk proxy.
+# Used to suppress high-risk schemes during volatile periods.
+ck3ia_agot_intrigue_backlash_risk = {
+	value = ck3ia_overhaul_intrigue_backlash
+}
+
+# AGOT governance/trait wrapper proxies for compat-submods.
+ck3ia_agot_government_type_pressure = {
+	value = ck3ia_agot_government_posture_pressure
+}
+
+ck3ia_agot_trait_behavior_pressure = {
+	value = ck3ia_agot_trait_posture_pressure
+}
+
+# Godherja wrapper proxies.
+# These wrappers map to CK3IA-owned overhaul pressures and avoid external key coupling.
+ck3ia_gh_arcane_instability_proxy = {
+	value = ck3ia_overhaul_apex_threat_pressure
+}
+
+ck3ia_gh_shard_liquidity_proxy = {
+	value = ck3ia_overhaul_external_finance_stress
+}
+
+ck3ia_gh_war_cataclysm_risk = {
+	value = ck3ia_overhaul_war_containment_pressure
+}
+
+ck3ia_gh_succession_fragility_proxy = {
+	value = ck3ia_overhaul_succession_fragility
+}
+
+ck3ia_gh_intrigue_backlash_risk = {
+	value = ck3ia_overhaul_intrigue_backlash
+}

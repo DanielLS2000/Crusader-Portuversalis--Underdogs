@@ -1,0 +1,7 @@
+﻿################################################################
+# Intelligent AI - Easter egg DNA entries
+#
+# NOTE: Jace DNA entry temporarily disabled because CK3 parser rejects
+# the imported payload format in this file. Re-enable with a verified
+# CK3-native dna_data structure in a follow-up.
+################################################################

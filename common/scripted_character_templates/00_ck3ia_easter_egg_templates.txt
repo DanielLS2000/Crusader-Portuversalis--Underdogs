@@ -1,0 +1,277 @@
+﻿################################################################
+# Intelligent AI - Optional easter-egg templates
+################################################################
+
+ck3ia_noa_ronma_template = {
+	age = { 36 36 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Noa_Ronma"
+	health = 8
+	trait = whole_of_body
+	diplomacy = {
+		min = 7
+		max = 12
+	}
+	martial = {
+		min = 6
+		max = 11
+	}
+	stewardship = {
+		min = 6
+		max = 10
+	}
+	intrigue = {
+		min = 6
+		max = 10
+	}
+	learning = {
+		min = 7
+		max = 12
+	}
+}
+
+ck3ia_kyrox_schwarz_template = {
+	age = { 40 40 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Kyrox_Schwarz"
+	health = 6
+	trait = albino
+	trait = dwarf
+	diplomacy = {
+		min = 5
+		max = 10
+	}
+	martial = {
+		min = 8
+		max = 13
+	}
+	stewardship = {
+		min = 5
+		max = 10
+	}
+	intrigue = {
+		min = 5
+		max = 10
+	}
+	learning = {
+		min = 5
+		max = 10
+	}
+}
+
+ck3ia_dharcan_dark_template = {
+	age = { 30 30 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Dharcan_Dark"
+	trait = education_intrigue_4
+	trait = deceitful
+	trait = patient
+	trait = ambitious
+	diplomacy = {
+		min = 1
+		max = 4
+	}
+	martial = {
+		min = 2
+		max = 6
+	}
+	stewardship = {
+		min = 1
+		max = 4
+	}
+	intrigue = {
+		min = 18
+		max = 24
+	}
+	learning = {
+		min = 2
+		max = 2
+	}
+}
+
+ck3ia_nade_kai_template = {
+	age = { 18 30 }
+	dynasty = none
+	gender = male
+	random_traits = yes
+	name = "Nade_Kai"
+	diplomacy = {
+		min = 6
+		max = 11
+	}
+	martial = {
+		min = 5
+		max = 10
+	}
+	stewardship = {
+		min = 7
+		max = 12
+	}
+	intrigue = {
+		min = 5
+		max = 10
+	}
+	learning = {
+		min = 6
+		max = 12
+	}
+}
+
+ck3ia_jace_desmond_father_template = {
+	age = { 36 50 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Alden_Desmond"
+	health = 1
+}
+
+ck3ia_jace_desmond_father_overhaul_template = {
+	age = { 36 50 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Alden_Desmond"
+	health = 1
+}
+
+ck3ia_jace_desmond_mother_template = {
+	age = { 36 42 }
+	dynasty = none
+	gender = female
+	random_traits = no
+	name = "Maera_Desmond"
+	health = 1
+}
+
+ck3ia_jace_desmond_mother_overhaul_template = {
+	age = { 36 42 }
+	dynasty = none
+	gender = female
+	random_traits = no
+	name = "Maera_Desmond"
+	health = 1
+}
+
+# Jace Desmond: configured from supplied ruler-designer export and linked DNA entry.
+# Portrait details now come from common/dna_data instead of approximate template-only appearance.
+ck3ia_jace_desmond_template = {
+	age = { 16 16 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Jace"
+	health = 5
+	trait = education_stewardship_3
+	trait = wrathful
+	trait = lustful
+	trait = compassionate
+	trait = eccentric
+	trait = incestuous
+	trait = beauty_good_2
+	trait = logistician
+	diplomacy = {
+		min = 7
+		max = 7
+	}
+	martial = {
+		min = 7
+		max = 7
+	}
+	stewardship = {
+		min = 9
+		max = 9
+	}
+	intrigue = {
+		min = 5
+		max = 5
+	}
+	learning = {
+		min = 7
+		max = 7
+	}
+	prowess = { 10 10 }
+}
+
+ck3ia_jace_desmond_overhaul_template = {
+	age = { 16 16 }
+	dynasty = none
+	gender = male
+	random_traits = no
+	name = "Jace"
+	health = 5
+	trait = education_stewardship_3
+	trait = wrathful
+	trait = lustful
+	trait = compassionate
+	trait = eccentric
+	trait = incestuous
+	trait = beauty_good_2
+	trait = logistician
+	diplomacy = {
+		min = 7
+		max = 7
+	}
+	martial = {
+		min = 7
+		max = 7
+	}
+	stewardship = {
+		min = 9
+		max = 9
+	}
+	intrigue = {
+		min = 5
+		max = 5
+	}
+	learning = {
+		min = 7
+		max = 7
+	}
+	prowess = { 10 10 }
+}
+
+# Aileann Desmond: Jace's sister, beautiful with brown hair, educated diplomat
+# Exact portrait reference notes live in docs until valid DNA is encoded.
+ck3ia_aileann_desmond_template = {
+	age = { 16 16 }
+	dynasty = none
+	gender = female
+	random_traits = no
+	name = "Aileann_Desmond"
+	trait = education_diplomacy_4
+	trait = beauty_good_3
+	trait = intellect_good_3
+	trait = chaste
+	trait = compassionate
+	trait = forgiving
+	trait = diligent
+	trait = lifestyle_gardener
+	diplomacy = {
+		min = 7
+		max = 7
+	}
+	martial = {
+		min = 6
+		max = 6
+	}
+	stewardship = {
+		min = 4
+		max = 4
+	}
+	intrigue = {
+		min = 9
+		max = 9
+	}
+	learning = {
+		min = 7
+		max = 7
+	}
+	prowess = { 10 10 }
+}

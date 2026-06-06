@@ -1,0 +1,30 @@
+﻿################################################################
+# Intelligent AI — Budget & memory effects
+################################################################
+
+# Initialise persistent variables on a character (idempotent).
+ck3ia_init_state_effect = {
+	if = {
+		limit = { NOT = { has_variable = ck3ia_initialised } }
+		set_variable = { name = ck3ia_initialised value = 1 }
+		set_variable = { name = ck3ia_brain_ticks value = 0 }
+		set_variable = { name = ck3ia_focus_changes_total value = 0 }
+		set_variable = { name = ck3ia_actions_attempted_total value = 0 }
+		set_variable = { name = ck3ia_actions_executed_total value = 0 }
+		set_variable = { name = ck3ia_actions_success_total value = 0 }
+		set_variable = { name = ck3ia_followup_actions_executed_total value = 0 }
+	}
+}
+
+# Mark recent loss memory (used by triggers to suppress aggression).
+ck3ia_record_recent_loss_effect = {
+	add_character_flag = {
+		flag = ck3ia_recent_loss
+		years = 5
+	}
+}
+
+ck3ia_clear_recent_loss_effect = {
+	remove_character_flag = ck3ia_recent_loss
+}
+

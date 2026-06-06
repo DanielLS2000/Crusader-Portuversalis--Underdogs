@@ -1,0 +1,696 @@
+﻿################################################################
+# Intelligent AI — War & threat triggers
+################################################################
+
+ck3ia_should_avoid_war = {
+	OR = {
+		ck3ia_realm_is_unstable = yes
+		ck3ia_economy_is_distressed = yes
+		ck3ia_is_in_succession_crisis = yes
+		has_character_flag = ck3ia_recent_loss
+		ck3ia_defensive_posture >= 40
+	}
+}
+
+ck3ia_war_window_open = {
+	is_at_war = no
+	NOT = { ck3ia_should_avoid_war = yes }
+	ck3ia_offensive_readiness >= 15
+	ck3ia_war_confidence >= 10
+}
+
+ck3ia_should_seek_alliance = {
+	is_at_war = no
+	ck3ia_alliance_hunger >= 25
+}
+
+ck3ia_should_hire_mercs = {
+	is_at_war = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	ck3ia_mercenary_affordable >= 20
+	OR = {
+		ck3ia_mercenary_tactical_need >= 45
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_mercenary_tactical_need >= 40
+		}
+	}
+	OR = {
+		ck3ia_defensive_posture >= 35
+		ck3ia_war_confidence <= 0
+	}
+}
+
+ck3ia_should_pause_military_spend = {
+	OR = {
+		ck3ia_debt_pressure >= 40
+		ck3ia_army_control_safety >= 55
+	}
+}
+
+ck3ia_should_regroup_armies = {
+	is_at_war = yes
+	OR = {
+		ck3ia_army_regroup_pressure >= 60
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_army_regroup_pressure >= 55
+		}
+	}
+}
+
+ck3ia_should_press_war_objective = {
+	is_at_war = yes
+	NOT = { ck3ia_should_regroup_armies = yes }
+	OR = {
+		ck3ia_war_objective_pressure >= 25
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_war_objective_pressure >= 20
+		}
+	}
+	ck3ia_war_confidence >= 0
+}
+
+ck3ia_should_declare_war_intelligently = {
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_war_containment = yes }
+	NOT = {
+		AND = {
+			has_royal_court = yes
+			ck3ia_should_avoid_artifact_risk = yes
+		}
+	}
+	ck3ia_war_declaration_intent >= 20
+	ck3ia_war_window_open = yes
+	OR = {
+		ck3ia_duel_intent >= 10
+		ck3ia_is_bold_personality = yes
+	}
+}
+
+ck3ia_should_abort_raid_posture = {
+	OR = {
+		ck3ia_raid_retreat_pressure >= 60
+		ck3ia_raid_sustainability < 20
+		ck3ia_should_pause_military_spend = yes
+	}
+}
+
+ck3ia_should_select_high_value_raid_targets = {
+	ck3ia_raid_target_value >= 35
+	NOT = { ck3ia_should_abort_raid_posture = yes }
+}
+
+ck3ia_should_raid_intelligently = {
+	is_at_war = no
+	ck3ia_dlc_raid_relevant = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_war_containment = yes }
+	NOT = { has_character_flag = ck3ia_raid_abort_cooldown }
+	ck3ia_should_select_high_value_raid_targets = yes
+	ck3ia_raid_sustainability >= 25
+}
+
+ck3ia_should_run_romance_scheme = {
+	is_at_war = no
+	ck3ia_realm_is_stable = yes
+	is_adult = yes
+	ck3ia_romance_appetite >= 25
+	NOT = { any_scheme = { always = yes } }
+	any_relation = { type = friend }
+}
+
+ck3ia_should_run_sway_scheme = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_sway_appetite >= 20
+	NOT = { ck3ia_should_preempt_faction_dissatisfaction = yes }
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	NOT = { has_character_flag = ck3ia_sway_scheme_cooldown }
+	NOT = { any_scheme = { always = yes } }
+	any_vassal = {
+		is_alive = yes
+		opinion = { target = root value <= 19 }
+		NOT = { is_close_or_extended_family_of = root }
+	}
+}
+
+ck3ia_should_run_murder_scheme = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { has_character_flag = ck3ia_realm_delegation_enabled }
+	NOT = { ck3ia_mod_should_block_profile_high_risk_intrigue = yes }
+	ck3ia_realm_is_stable = yes
+	NOT = { ck3ia_is_in_succession_crisis = yes }
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	ck3ia_murder_net_intent >= 20
+	any_relation = {
+		type = rival
+		count >= 1
+		is_alive = yes
+		NOT = { is_close_or_extended_family_of = root }
+	}
+	NOT = { any_scheme = { always = yes } }
+}
+
+ck3ia_should_prioritize_dynasty_continuity = {
+	OR = {
+		ck3ia_dynasty_continuation_pressure >= 40
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_dynasty_continuation_pressure >= 30
+		}
+	}
+}
+
+ck3ia_should_prioritize_holy_sites_and_travel = {
+	ck3ia_dlc_tours_relevant = yes
+	OR = {
+		ck3ia_holy_site_travel_drive >= 25
+		ck3ia_holy_site_conversion_pressure >= 25
+	}
+	ck3ia_route_opportunism >= 15
+}
+
+ck3ia_should_prioritize_culture_religion = {
+	is_at_war = no
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+	OR = {
+		ck3ia_cultural_management_pressure >= 25
+		ck3ia_religious_strategy_pressure >= 25
+		ck3ia_faith_head_overlay_pressure >= 35
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_cultural_management_pressure >= 20
+		}
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_religious_strategy_pressure >= 35
+		}
+	}
+	OR = {
+		ck3ia_faith_head_overlay_pressure < 35
+		NOT = { has_character_flag = ck3ia_faith_head_overlay_cooldown }
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_religious_strategy_pressure >= 35
+		}
+	}
+	NOT = { ck3ia_should_pursue_hybridization_strategy = yes }
+	NOT = { ck3ia_should_pursue_schism_strategy = yes }
+}
+
+ck3ia_should_prepare_holy_order_support = {
+	is_at_war = yes
+	is_adult = yes
+	ck3ia_holy_order_support_pressure >= 45
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { has_character_flag = ck3ia_holy_order_support_cooldown }
+}
+
+ck3ia_should_prioritize_reformation_drive = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	OR = {
+		ck3ia_reformation_drive >= 50
+		ck3ia_great_holy_war_advisory_pressure >= 55
+	}
+	ck3ia_realm_stability >= 45
+	NOT = { has_character_flag = ck3ia_reformation_drive_cooldown }
+}
+
+ck3ia_should_prioritize_admin_manor_building = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	OR = {
+		AND = {
+			ck3ia_realm_stability >= 45
+			ck3ia_liquidity_months >= 6
+			ck3ia_manor_admin_build_pressure >= 25
+			ck3ia_admin_manor_opportunity_pressure >= 35
+			ck3ia_building_priority >= 25
+		}
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_realm_stability >= 40
+			ck3ia_liquidity_months >= 5
+			ck3ia_manor_admin_build_pressure >= 20
+			ck3ia_admin_manor_opportunity_pressure >= 30
+			ck3ia_building_priority >= 20
+		}
+	}
+}
+
+ck3ia_should_prioritize_maritime_infrastructure = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	OR = {
+		has_game_rule = ck3ia_overhaul_agot_light
+		has_game_rule = ck3ia_overhaul_agot_full
+		has_game_rule = ck3ia_agot_extension_light
+		has_game_rule = ck3ia_agot_extension_full
+	}
+	ck3ia_realm_stability >= 40
+	ck3ia_liquidity_months >= 5
+	ck3ia_building_priority >= 20
+	NOT = { has_character_flag = ck3ia_dev_opportunism_cooldown }
+}
+
+ck3ia_should_manage_council_player_like = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	OR = {
+		AND = {
+			ck3ia_council_governance_pressure >= 30
+			ck3ia_council_assignment_intelligence >= 40
+			OR = {
+				ck3ia_council_family_network_pressure >= 30
+				ck3ia_council_hire_market_pressure >= 35
+				ck3ia_council_competence_pressure >= 35
+				ck3ia_council_replacement_pressure >= 35
+			}
+			ck3ia_realm_stability < 60
+		}
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_council_governance_pressure >= 24
+			ck3ia_council_assignment_intelligence >= 35
+			OR = {
+				ck3ia_council_family_network_pressure >= 25
+				ck3ia_council_hire_market_pressure >= 30
+				ck3ia_council_competence_pressure >= 30
+				ck3ia_council_replacement_pressure >= 30
+			}
+			ck3ia_realm_stability < 70
+		}
+	}
+	NOT = { has_character_flag = ck3ia_council_staffing_cooldown }
+}
+
+ck3ia_should_review_council_staffing = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_council_replacement_pressure >= 35
+	ck3ia_council_assignment_intelligence >= 35
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	NOT = { has_character_flag = ck3ia_council_staffing_cooldown }
+}
+
+ck3ia_should_prefer_family_council_staffing = {
+	ck3ia_council_family_network_pressure >= 30
+	ck3ia_council_hire_market_pressure < 45
+}
+
+ck3ia_should_prefer_hire_council_staffing = {
+	ck3ia_council_hire_market_pressure >= 35
+	ck3ia_council_competence_pressure >= 30
+}
+
+ck3ia_should_harden_regency_scale_posture = {
+	ck3ia_regency_scale_risk_pressure >= 45
+}
+
+ck3ia_should_prioritize_council_domestic_task = {
+	OR = {
+		ck3ia_council_task_domestic_pressure >= 45
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_council_task_domestic_pressure >= 40
+		}
+	}
+}
+
+ck3ia_should_prioritize_council_development_task = {
+	OR = {
+		ck3ia_council_task_development_pressure >= 45
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_council_task_development_pressure >= 40
+		}
+	}
+}
+
+ck3ia_should_prioritize_council_military_task = {
+	OR = {
+		ck3ia_council_task_military_pressure >= 45
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_council_task_military_pressure >= 40
+		}
+	}
+}
+
+ck3ia_should_prioritize_council_intrigue_task = {
+	OR = {
+		ck3ia_council_task_intrigue_pressure >= 45
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_council_task_intrigue_pressure >= 40
+		}
+	}
+}
+
+ck3ia_should_prioritize_council_faith_task = {
+	OR = {
+		ck3ia_council_task_faith_pressure >= 45
+		AND = {
+			ck3ia_is_extended_delegated_player_takeover = yes
+			ck3ia_council_task_faith_pressure >= 42
+		}
+	}
+}
+
+ck3ia_should_manage_prisoners_player_like = {
+	is_adult = yes
+	ck3ia_prisoner_control_pressure >= 25
+	ck3ia_decision_confidence >= 20
+}
+
+ck3ia_should_manage_courtiers_player_like = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_courtier_integration_pressure >= 20
+	ck3ia_realm_stability < 60
+}
+
+ck3ia_should_prioritize_realm_projects = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	ck3ia_realm_stability >= 50
+	ck3ia_liquidity_months >= 8
+	ck3ia_realm_project_pressure >= 30
+	ck3ia_building_priority >= 25
+}
+
+# Building-development opportunism: activate only when safe long-term growth signals are strong.
+ck3ia_should_execute_building_development_opportunism = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	gold >= 0
+	ck3ia_realm_stability >= 45
+	ck3ia_liquidity_months >= 6
+	ck3ia_faction_pressure < 30
+	ck3ia_debt_pressure < 30
+	ck3ia_building_priority >= 25
+	OR = {
+		AND = {
+			ck3ia_building_roi_estimate >= 35
+			ck3ia_domain_tier_investment_edge >= 20
+			ck3ia_strategic_building_type_pressure >= 10
+		}
+		AND = {
+			ck3ia_building_roi_estimate >= 30
+			ck3ia_domain_tier_investment_edge >= 10
+			ck3ia_strategic_building_type_pressure >= 15
+			ck3ia_balanced_holding_development_pressure >= 45
+			ck3ia_dynasty_successor_development_horizon >= 25
+		}
+	}
+	NOT = { has_character_flag = ck3ia_dev_opportunism_cooldown }
+}
+
+ck3ia_should_prioritize_activities_player_like = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_activity_strategic_pressure >= 20
+	ck3ia_liquidity_months >= 6
+}
+
+# Faction intervention cooldown gate.
+# Distinct from ck3ia_focus_change_cooldown so non-faction routing can still proceed.
+
+ck3ia_should_preempt_faction_dissatisfaction = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_faction_member_dissatisfaction_count >= 1
+	NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+	ck3ia_realm_stability > 30
+	NOT = { any_scheme = { always = yes } }
+}
+
+ck3ia_should_handle_faction_demand_pressure = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_faction_pressure >= 40
+	ck3ia_realm_stability > 30
+	ck3ia_faction_crisis_threshold = 0
+	NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+}
+
+ck3ia_should_escalate_faction_crisis_response = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_faction_crisis_threshold > 0
+	NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+}
+
+# Activity participation triggers with per-activity anti-churn cooldowns.
+
+ck3ia_should_pursue_tournament_activity = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_tournament_appetite >= 25
+	ck3ia_realm_stability > 40
+	NOT = { has_character_flag = ck3ia_activity_tournament_cooldown }
+}
+
+ck3ia_should_pursue_pilgrimage_activity = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_pilgrimage_appetite >= 30
+	ck3ia_realm_stability > 35
+	NOT = { has_character_flag = ck3ia_activity_pilgrimage_cooldown }
+}
+
+ck3ia_should_pursue_adventure_travel = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_travel_curiosity_appetite >= 25
+	ck3ia_dlc_tours_relevant = yes
+	NOT = { has_character_flag = ck3ia_activity_travel_cooldown }
+}
+
+ck3ia_should_pursue_feast_activity = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_feast_appetite >= 25
+	ck3ia_realm_stability > 40
+	NOT = { has_character_flag = ck3ia_activity_feast_cooldown }
+}
+
+# Culture hybridization opportunity: multi-culture realm with learning focus + stable conditions.
+# Used to route toward learning/theology focus to pursue cultural convergence strategies.
+ck3ia_should_pursue_hybridization_strategy = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_hybridization_appetite >= 25
+	ck3ia_realm_stability > 40
+	NOT = { has_character_flag = ck3ia_hybridization_focus_cooldown }
+}
+
+# Schism opportunity detection: high-piety/zealous rulers with stable realms pursue religious expansion.
+# Used to route toward theology focus when schism/religious conversion opportunities are high-value.
+ck3ia_should_pursue_schism_strategy = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+	OR = {
+		ck3ia_schism_opportunity_score >= 30
+		ck3ia_faith_head_overlay_pressure >= 45
+	}
+	ck3ia_realm_stability > 35
+	NOT = { has_character_flag = ck3ia_schism_focus_cooldown }
+}
+
+# Struggle containment posture: when escalation is high, prioritize stabilization before expansion.
+ck3ia_should_enter_struggle_containment_mode = {
+	is_adult = yes
+	ck3ia_struggle_escalation_pressure >= 55
+	NOT = { has_character_flag = ck3ia_struggle_resolution_cooldown }
+}
+
+# Struggle cooperation posture: coordinate diplomatic/social actions to converge on shared targets.
+ck3ia_should_coordinate_struggle_cooperation = {
+	is_adult = yes
+	NOT = { any_scheme = { always = yes } }
+	ck3ia_struggle_cooperation_pressure >= 45
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	any_vassal = {
+		is_alive = yes
+		is_adult = yes
+		opinion = { target = root value <= 29 }
+		NOT = { is_close_or_extended_family_of = root }
+		NOT = { has_character_flag = ck3ia_rejected_alliance_offer }
+	}
+	NOT = { has_character_flag = ck3ia_struggle_cooperation_cooldown }
+}
+
+# Struggle resolution posture: push toward closure/settlement when stability and planning allow it.
+ck3ia_should_push_struggle_resolution = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	ck3ia_struggle_resolution_drive >= 50
+	ck3ia_realm_stability >= 45
+	NOT = { has_character_flag = ck3ia_struggle_resolution_cooldown }
+}
+
+# Light house/cadet cooperation routing.
+ck3ia_should_prioritize_house_cadet_cooperation = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_house_unity_pressure >= 30
+	ck3ia_cadet_coordination_pressure >= 25
+	NOT = { has_character_flag = ck3ia_house_cadet_cooperation_cooldown }
+}
+
+# Child education strategy routing: prioritize learning/family posture while heirs are developing.
+ck3ia_should_route_child_education_strategy = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_child_development_pressure >= 20
+	ck3ia_heir_maturity_expectation >= 25
+	ck3ia_tutor_availability_score >= 25
+	ck3ia_education_path_alignment >= 35
+	ck3ia_guardian_ward_pressure >= 35
+	NOT = { has_character_flag = ck3ia_child_education_cooldown }
+}
+
+# Strategic marriage depth routing: use alliance + lineage projections and avoid fragmentation traps.
+ck3ia_should_route_marriage_depth_strategy = {
+	is_at_war = no
+	is_adult = yes
+	NOT = { any_scheme = { always = yes } }
+	OR = {
+		any_relation = {
+			type = friend
+			is_alive = yes
+			is_adult = yes
+			is_married = no
+			can_marry_trigger = yes
+			fertility >= 0.20
+			opinion = { target = root value >= -10 }
+			NOT = { is_close_or_extended_family_of = root }
+			NOT = { has_character_flag = ck3ia_rejected_marriage_offer }
+		}
+		any_vassal = {
+			is_alive = yes
+			is_adult = yes
+			is_married = no
+			can_marry_trigger = yes
+			fertility >= 0.20
+			opinion = { target = root value >= 0 }
+			NOT = { is_close_or_extended_family_of = root }
+			NOT = { has_character_flag = ck3ia_rejected_marriage_offer }
+		}
+	}
+	ck3ia_marriage_depth_strategy_score >= 30
+	ck3ia_marriage_target_breadth_pressure >= 30
+	ck3ia_lineage_consolidation_pressure >= 25
+	ck3ia_marriage_alliance_projection >= 30
+	NOT = { has_character_flag = ck3ia_diplo_marriage_cooldown }
+}
+
+# Concubine proxy routing: fallback only when marriage depth is weak and personality supports it.
+ck3ia_should_route_concubine_proxy_strategy = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_concubine_proxy_pressure >= 30
+	ck3ia_marriage_depth_strategy_score < 30
+	NOT = { has_character_flag = ck3ia_diplo_marriage_cooldown }
+	NOT = { has_character_flag = ck3ia_concubine_proxy_cooldown }
+}
+
+# Succession edge-case mitigation routing: lock into stabilization posture for law/heir management windows.
+ck3ia_should_route_succession_edge_case_mitigation = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_partition_mitigation_priority >= 55
+	ck3ia_partition_risk_pressure >= 50
+	ck3ia_inheritance_anomaly_pressure >= 40
+	ck3ia_succession_law_change_opportunity >= 35
+	NOT = { has_character_flag = ck3ia_succession_edge_cooldown }
+}
+
+# Artifact strategic value routing: prioritize artifacts only when strategic fit is high and risk is controlled.
+ck3ia_should_route_artifact_strategic_value = {
+	ck3ia_can_interact_with_artifacts = yes
+	is_adult = yes
+	ck3ia_can_change_focus_now = yes
+	OR = {
+		AND = {
+			NOT = { ck3ia_should_avoid_artifact_risk = yes }
+			ck3ia_artifact_strategic_value >= 60
+			OR = {
+				AND = {
+					ck3ia_should_seek_artifact_power = yes
+					NOT = { has_focus = stewardship_wealth_focus }
+				}
+				AND = {
+					ck3ia_should_preserve_artifact_power = yes
+					NOT = { has_focus = stewardship_wealth_focus }
+				}
+				AND = {
+					ck3ia_should_convert_artifact_to_soft_power = yes
+					NOT = { has_focus = diplomacy_family_focus }
+				}
+			}
+		}
+		ck3ia_should_route_artifact_ecosystem_strategy = yes
+	}
+	NOT = { has_character_flag = ck3ia_artifact_strategy_cooldown }
+}
+
+# Iberian regional routing: cooperation-first struggle bridge behavior.
+ck3ia_should_route_iberian_struggle_bridge = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_dlc_iberia_proxy_relevant = yes
+	ck3ia_iberian_struggle_bridge_pressure >= 45
+	NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+	NOT = { has_character_flag = ck3ia_iberia_struggle_cooldown }
+}
+
+# Iranian regional routing: intermezzo balancing posture under legitimacy pressure.
+ck3ia_should_route_iranian_intermezzo_balance = {
+	is_at_war = no
+	is_adult = yes
+	ck3ia_dlc_iran_proxy_relevant = yes
+	ck3ia_iranian_intermezzo_balance_pressure >= 45
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { has_character_flag = ck3ia_iran_intermezzo_cooldown }
+}
+
+# Asia regional routing: steppe/khan pressure routed through safe offensive windows.
+ck3ia_should_route_asia_steppe_khan_pressure = {
+	is_adult = yes
+	ck3ia_dlc_asia_proxy_relevant = yes
+	ck3ia_asia_steppe_khan_pressure >= 45
+	NOT = { ck3ia_should_regroup_armies = yes }
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	NOT = { has_character_flag = ck3ia_asia_steppe_khan_cooldown }
+}

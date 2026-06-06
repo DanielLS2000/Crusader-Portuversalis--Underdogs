@@ -1,0 +1,272 @@
+﻿################################################################
+# Intelligent AI — Economic decision values
+################################################################
+
+# Investment readiness: high = safe to invest in dev/buildings/court grandeur.
+ck3ia_investment_readiness = {
+	value = 0
+	add = { value = ck3ia_spending_headroom divide = 100 }
+	if = { limit = { gold >= 300 }              add = 5 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { is_at_war = yes }              add = -15 }
+	if = { limit = { ck3ia_realm_stability < 30 }   add = -10 }
+	if = { limit = { ck3ia_faction_pressure >= 25 } add = -15 }
+	if = { limit = { ck3ia_liquidity_months < 6 }   add = -20 }
+}
+
+# War-funding readiness: gold available beyond reserve to wage a war.
+ck3ia_war_funding_readiness = {
+	value = 0
+	add = { value = ck3ia_spending_headroom divide = 150 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 24 } add = 15 }
+	if = { limit = { is_at_war = yes }              add = -25 }
+	if = { limit = { gold < 0 }                     add = -50 }
+}
+
+# Mercenary affordability (proxy): can we sustain at least one mercenary contract?
+ck3ia_mercenary_affordable = {
+	value = 0
+	if = { limit = { gold >= 150 }  add = 10 }
+	if = { limit = { gold >= 350 }  add = 15 }
+	if = { limit = { gold >= 700 }  add = 20 }
+	if = { limit = { gold >= 1200 } add = 20 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 24 } add = 10 }
+	if = { limit = { ck3ia_spending_headroom < 0 } add = -35 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -45 }
+	if = { limit = { monthly_character_income < 0 } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Building/development priority under safe economy conditions.
+ck3ia_building_priority = {
+	value = 0
+	add = ck3ia_investment_readiness
+	add = { value = ck3ia_domain_expansion_signal divide = 2 }
+	add = { value = ck3ia_balanced_holding_development_pressure divide = 2 }
+	add = { value = ck3ia_dynasty_successor_development_horizon divide = 3 }
+	add = { value = ck3ia_military_staging_building_pressure divide = 5 }
+	add = { value = ck3ia_activity_estate_building_pressure divide = 5 }
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 5 }
+	add = { value = ck3ia_competition_building_pressure divide = 6 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 4 }
+	if = { limit = { ck3ia_realm_stability >= 60 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 15 }
+	if = { limit = { ck3ia_liquidity_months >= 10 } add = 10 }
+	if = { limit = { ck3ia_balanced_holding_development_pressure >= 50 } add = 10 }
+	if = { limit = { ck3ia_dynasty_successor_development_horizon >= 40 } add = 5 }
+	if = { limit = { ck3ia_special_building_upgrade_pressure >= 45 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -20 }
+	if = { limit = { ck3ia_faction_pressure >= 20 } add = -10 }
+	if = { limit = { gold < 0 } add = -40 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -30 }
+}
+
+# ROI proxy: compares investment readiness versus debt pressure and war drag.
+ck3ia_building_roi_estimate = {
+	value = 0
+	add = { value = ck3ia_investment_readiness multiply = 2 }
+	add = { value = ck3ia_domain_expansion_signal divide = 2 }
+	add = { value = ck3ia_balanced_holding_development_pressure divide = 3 }
+	add = { value = ck3ia_dynasty_successor_development_horizon divide = 4 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 3 }
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 5 }
+	add = { value = ck3ia_spending_headroom divide = 80 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 15 }
+	if = { limit = { ck3ia_balanced_holding_development_pressure >= 55 } add = 10 }
+	if = { limit = { ck3ia_building_requirement_strategy_pressure >= 45 } add = 8 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -45 }
+	if = { limit = { is_at_war = yes } add = -25 }
+	min = -100
+	max = 200
+}
+
+# Strategic building type pressure: trade/economic vs military preference proxy.
+ck3ia_strategic_building_type_pressure = {
+	value = 0
+	add = { value = ck3ia_balanced_holding_development_pressure divide = 3 }
+	add = { value = ck3ia_military_staging_building_pressure divide = 3 }
+	add = { value = ck3ia_competition_building_pressure divide = 5 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 5 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = 20 }
+	if = { limit = { ck3ia_war_window_open = yes } add = 15 }
+	if = { limit = { ck3ia_dynasty_successor_development_horizon >= 40 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -10 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 10 }
+	min = -50
+	max = 80
+}
+
+# Balanced holding/development proxy: favors economic, city/temple-style depth through safe ruler-scope signals.
+ck3ia_balanced_holding_development_pressure = {
+	value = 0
+	add = { value = ck3ia_investment_readiness divide = 2 }
+	add = { value = ck3ia_domain_expansion_signal divide = 3 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = 15 }
+	if = { limit = { government_has_flag = government_is_theocracy } add = 12 }
+	if = { limit = { government_has_flag = government_is_feudal } add = 8 }
+	if = { limit = { government_has_flag = government_is_clan } add = 8 }
+	if = { limit = { government_has_flag = government_is_administrative } add = 12 }
+	if = { limit = { highest_held_title_tier >= tier_duchy } add = 8 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { ck3ia_war_window_open = yes } add = -10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -20 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -30 }
+	if = { limit = { gold < 0 } add = -40 }
+	min = 0
+	max = 100
+}
+
+# Long-term dynasty/successor development horizon: invest when the next generation can inherit a stronger realm.
+ck3ia_dynasty_successor_development_horizon = {
+	value = 0
+	add = { value = ck3ia_planning_horizon divide = 2 }
+	add = { value = ck3ia_child_development_pressure divide = 2 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 4 }
+	if = { limit = { exists = primary_heir } add = 5 }
+	if = { limit = { exists = primary_heir primary_heir = { is_adult = no } } add = 10 }
+	if = { limit = { ck3ia_child_development_pressure >= 20 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 10 } add = 10 }
+	if = { limit = { ck3ia_succession_risk >= 40 } add = 8 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -15 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = -20 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -30 }
+	min = 0
+	max = 100
+}
+
+# Military staging building proxy: favors holdings that can support troop-start and MAA-style posture.
+ck3ia_military_staging_building_pressure = {
+	value = 0
+	add = { value = ck3ia_war_funding_readiness divide = 3 }
+	add = { value = ck3ia_offensive_readiness divide = 4 }
+	add = { value = ck3ia_defensive_posture divide = 5 }
+	if = { limit = { highest_held_title_tier >= tier_duchy } add = 8 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 8 }
+	if = { limit = { ck3ia_war_window_open = yes } add = 12 }
+	if = { limit = { is_at_war = yes } add = 8 }
+	if = { limit = { has_trait = brave } add = 8 }
+	if = { limit = { has_trait = craven } add = -12 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = -12 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -18 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -25 }
+	min = 0
+	max = 100
+}
+
+# Activity estate proxy: favors leisure/hunt/travel-support holdings without direct activity execution.
+ck3ia_activity_estate_building_pressure = {
+	value = 0
+	add = { value = ck3ia_travel_opportunity divide = 2 }
+	add = { value = ck3ia_planning_horizon divide = 4 }
+	if = { limit = { has_trait = gregarious } add = 8 }
+	if = { limit = { has_trait = generous } add = 6 }
+	if = { limit = { has_trait = curious } add = 6 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 10 } add = 8 }
+	if = { limit = { is_at_war = yes } add = -25 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -20 }
+	min = 0
+	max = 100
+}
+
+# University/scholarship proxy: favors scholarly development and university-like upgrade paths.
+ck3ia_university_scholarship_building_pressure = {
+	value = 0
+	add = { value = ck3ia_planning_horizon divide = 2 }
+	add = { value = ck3ia_child_development_pressure divide = 3 }
+	if = { limit = { has_trait = scholar } add = 15 }
+	if = { limit = { has_trait = curious } add = 10 }
+	if = { limit = { has_focus = learning_scholarship_focus } add = 10 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 8 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 8 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Competition building proxy: favors tournament, joust, and martial-prestige support holdings.
+ck3ia_competition_building_pressure = {
+	value = 0
+	add = { value = ck3ia_boldness divide = 3 }
+	add = { value = ck3ia_military_staging_building_pressure divide = 4 }
+	if = { limit = { has_trait = brave } add = 12 }
+	if = { limit = { has_trait = wrathful } add = 6 }
+	if = { limit = { prestige_level >= 3 } add = 10 }
+	if = { limit = { prestige_level >= 5 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 8 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -15 }
+	min = 0
+	max = 100
+}
+
+# Special-building upgrade proxy: favors rare, capital-scale, holy, and dynasty-defining upgrade paths.
+ck3ia_special_building_upgrade_pressure = {
+	value = 0
+	add = { value = ck3ia_investment_readiness divide = 2 }
+	add = { value = ck3ia_domain_expansion_signal divide = 3 }
+	add = { value = ck3ia_planning_horizon divide = 3 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 12 }
+	if = { limit = { highest_held_title_tier >= tier_empire } add = 8 }
+	if = { limit = { government_has_flag = government_is_theocracy } add = 8 }
+	if = { limit = { government_has_flag = government_is_administrative } add = 8 }
+	if = { limit = { piety_level >= 3 } add = 8 }
+	if = { limit = { prestige_level >= 3 } add = 8 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -15 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -30 }
+	min = 0
+	max = 120
+}
+
+# Requirement strategy proxy: prepares war/religion/culture/activity posture for valuable building paths.
+ck3ia_building_requirement_strategy_pressure = {
+	value = 0
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 3 }
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 4 }
+	add = { value = ck3ia_competition_building_pressure divide = 5 }
+	add = { value = ck3ia_military_staging_building_pressure divide = 5 }
+	if = { limit = { ck3ia_war_funding_readiness >= 30 } add = 8 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 8 }
+	if = { limit = { piety_level >= 3 } add = 8 }
+	if = { limit = { prestige_level >= 3 } add = 8 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -20 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -25 }
+	min = 0
+	max = 100
+}
+
+# Domain-tier investment edge: prioritize top-tier ruler domains for concentrated ROI.
+ck3ia_domain_tier_investment_edge = {
+	value = 0
+	add = { value = ck3ia_domain_expansion_signal divide = 3 }
+	add = { value = ck3ia_balanced_holding_development_pressure divide = 4 }
+	add = { value = ck3ia_dynasty_successor_development_horizon divide = 4 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 4 }
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 6 }
+	add = { value = ck3ia_military_staging_building_pressure divide = 6 }
+	if = { limit = { highest_held_title_tier >= tier_duchy } add = 10 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 15 }
+	if = { limit = { highest_held_title_tier >= tier_empire } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 10 } add = 10 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -20 }
+	min = -30
+	max = 60
+}
+
+# Debt pressure used to halt aggressive military actions.
+ck3ia_debt_pressure = {
+	value = 0
+	if = { limit = { gold < 0 } add = 50 }
+	if = { limit = { ck3ia_liquidity_months < 3 } add = 30 }
+	if = { limit = { monthly_character_income < 0 } add = 20 }
+}

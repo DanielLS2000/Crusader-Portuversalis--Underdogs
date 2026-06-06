@@ -1,0 +1,117 @@
+﻿################################################################
+# Intelligent AI - Realm delegation decisions
+# Player opt-in toggle: AI runs realm-level posture while player keeps character control.
+################################################################
+
+ck3ia_enable_realm_delegation_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_smith.dds"
+	}
+	decision_group_type = major
+	ai_check_interval = 0
+
+	desc = ck3ia_enable_realm_delegation_decision_desc
+	selection_tooltip = ck3ia_enable_realm_delegation_decision_tooltip
+	confirm_text = ck3ia_enable_realm_delegation_decision_confirm
+
+	is_shown = {
+		is_ai = no
+		is_landed = yes
+		has_game_rule = ck3ia_realm_delegation_opt_in
+		NOT = { has_game_rule = ck3ia_intensity_off }
+		NOT = { has_character_flag = ck3ia_realm_delegation_enabled }
+	}
+
+	is_valid = {
+		is_alive = yes
+		is_adult = yes
+		has_game_rule = ck3ia_realm_delegation_opt_in
+		NOT = { has_game_rule = ck3ia_intensity_off }
+	}
+
+	effect = {
+		trigger_event = {
+			id = ck3ia_realm_delegation.0001
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+ck3ia_disable_realm_delegation_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_smith.dds"
+	}
+	decision_group_type = major
+	ai_check_interval = 0
+
+	desc = ck3ia_disable_realm_delegation_decision_desc
+	selection_tooltip = ck3ia_disable_realm_delegation_decision_tooltip
+	confirm_text = ck3ia_disable_realm_delegation_decision_confirm
+
+	is_shown = {
+		is_ai = no
+		is_landed = yes
+		has_game_rule = ck3ia_realm_delegation_opt_in
+		has_character_flag = ck3ia_realm_delegation_enabled
+	}
+
+	is_valid = {
+		is_alive = yes
+		has_game_rule = ck3ia_realm_delegation_opt_in
+	}
+
+	effect = {
+		trigger_event = {
+			id = ck3ia_realm_delegation.0001
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
+
+ck3ia_review_realm_delegation_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_smith.dds"
+	}
+	decision_group_type = major
+	ai_check_interval = 0
+
+	desc = ck3ia_review_realm_delegation_decision_desc
+	selection_tooltip = ck3ia_review_realm_delegation_decision_tooltip
+	confirm_text = ck3ia_review_realm_delegation_decision_confirm
+
+	is_shown = {
+		ck3ia_is_delegated_player_ruler = yes
+	}
+
+	is_valid = {
+		ck3ia_is_delegated_player_ruler = yes
+	}
+
+	effect = {
+		trigger_event = {
+			id = ck3ia_realm_delegation.0003
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

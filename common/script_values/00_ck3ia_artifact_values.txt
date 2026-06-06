@@ -1,0 +1,271 @@
+﻿################################################################
+# Intelligent AI â€” Artifact intelligence: scoring values
+# All character scope.  DLC-gated in callers (has_royal_court).
+################################################################
+
+# How intensely does this character want to acquire or improve their artifacts?
+# Higher with greedy/bold/ambitious traits and higher title tier.
+ck3ia_artifact_desire = {
+	value = 0
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 20 }
+	if = { limit = { highest_held_title_tier >= tier_empire }  add = 15 }
+	add = { value = ck3ia_greed    divide = 2 }
+	add = { value = ck3ia_boldness divide = 4 }
+	if = { limit = { ck3ia_realm_is_stable = yes }  add = 10 }
+	if = { limit = { prestige_level >= 3 }           add = 10 }
+	if = { limit = { prestige_level >= 5 }           add = 10 }
+	if = { limit = { has_trait = greedy }             add = 10 }
+	if = { limit = { has_trait = ambitious }          add = 5  }
+}
+
+# Financial readiness to commission a new artifact.
+ck3ia_artifact_commission_readiness = {
+	value = 0
+	add = ck3ia_investment_readiness
+	if = { limit = { gold >= 200 }                    add = 20 }
+	if = { limit = { gold >= 400 }                    add = 15 }
+	if = { limit = { ck3ia_liquidity_months >= 12 }   add = 15 }
+	if = { limit = { ck3ia_realm_stability >= 50 }    add = 10 }
+	if = { limit = { ck3ia_debt_pressure >= 30 }      add = -50 }
+	if = { limit = { is_at_war = yes }                add = -30 }
+}
+
+# Propensity to pursue artifact theft via intrigue schemes.
+ck3ia_artifact_theft_drive = {
+	value = 0
+	add = { value = ck3ia_cruelty divide = 3 }
+	add = { value = ck3ia_greed   divide = 2 }
+	if = { limit = { intrigue >= 14 }             add = 10 }
+	if = { limit = { intrigue >= 18 }             add = 10 }
+	if = { limit = { is_at_war = yes }            add = -20 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -15 }
+}
+
+# Cultural compatibility proxy for artifact portfolio planning.
+ck3ia_artifact_culture_alignment = {
+	value = 0
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 3 }
+	add = { value = ck3ia_cultural_management_pressure divide = 2 }
+	if = { limit = { has_trait = scholar } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 45 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = -15 }
+	min = 0
+	max = 100
+}
+
+# Religious compatibility proxy for relic-oriented court strategy.
+ck3ia_artifact_religious_alignment = {
+	value = 0
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	if = { limit = { has_trait = zealous } add = 15 }
+	if = { limit = { piety_level >= 3 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	min = 0
+	max = 100
+}
+
+# Personality fit for stable long-term artifact investment.
+ck3ia_artifact_personality_fit = {
+	value = 0
+	add = { value = ck3ia_greed divide = 2 }
+	add = { value = ck3ia_planning_horizon divide = 2 }
+	if = { limit = { has_trait = ambitious } add = 10 }
+	if = { limit = { has_trait = content } add = -10 }
+	if = { limit = { ck3ia_should_avoid_artifact_risk = yes } add = -30 }
+	min = -50
+	max = 100
+}
+
+# Strategic value aggregate for artifact decisions.
+ck3ia_artifact_strategic_value = {
+	value = 0
+	add = ck3ia_artifact_desire
+	add = { value = ck3ia_artifact_culture_alignment divide = 2 }
+	add = { value = ck3ia_artifact_religious_alignment divide = 2 }
+	add = { value = ck3ia_artifact_personality_fit divide = 2 }
+	add = { value = ck3ia_artifact_commission_readiness divide = 2 }
+	if = { limit = { ck3ia_should_avoid_artifact_risk = yes } add = -40 }
+	min = -100
+	max = 200
+}
+
+ck3ia_artifact_soft_power_utility = {
+	value = 0
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	add = { value = ck3ia_relationship_expansion_pressure divide = 4 }
+	add = { value = ck3ia_courtier_integration_pressure divide = 2 }
+	add = { value = ck3ia_diplo_orient divide = 3 }
+	if = { limit = { ck3ia_realm_stability < 45 } add = 15 }
+	if = { limit = { has_trait = generous } add = 10 }
+	if = { limit = { has_trait = greedy } add = -20 }
+	if = { limit = { ck3ia_should_avoid_artifact_risk = yes } add = -25 }
+	min = 0
+	max = 100
+}
+
+ck3ia_artifact_hoarding_pressure = {
+	value = 0
+	add = { value = ck3ia_artifact_strategic_value divide = 2 }
+	add = { value = ck3ia_greed divide = 3 }
+	if = { limit = { prestige_level >= 3 } add = 10 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_artifact_soft_power_utility >= 55 } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Optional core-owned profile signals for artifact-heavy playsets.
+ck3ia_artifact_valyrian_steel_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_artifact_vs_light } add = 25 }
+	if = { limit = { has_game_rule = ck3ia_artifact_vs_full } add = 45 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_agot_light } add = 5 }
+	if = { limit = { has_game_rule = ck3ia_overhaul_agot_full } add = 10 }
+	min = 0
+	max = 60
+}
+
+ck3ia_artifact_manager_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_artifact_manager_light } add = 25 }
+	if = { limit = { has_game_rule = ck3ia_artifact_manager_full } add = 45 }
+	min = 0
+	max = 50
+}
+
+ck3ia_artifact_trade_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_artifact_trade_light } add = 25 }
+	if = { limit = { has_game_rule = ck3ia_artifact_trade_full } add = 45 }
+	min = 0
+	max = 50
+}
+
+ck3ia_highlander_immortals_signal = {
+	value = 0
+	if = { limit = { has_game_rule = ck3ia_highlander_light } add = 25 }
+	if = { limit = { has_game_rule = ck3ia_highlander_full } add = 45 }
+	min = 0
+	max = 50
+}
+
+ck3ia_artifact_ecosystem_pressure = {
+	value = 0
+	add = ck3ia_artifact_valyrian_steel_signal
+	add = ck3ia_artifact_manager_signal
+	add = ck3ia_artifact_trade_signal
+	add = ck3ia_highlander_immortals_signal
+	add = { value = ck3ia_artifact_strategic_value divide = 4 }
+	if = { limit = { ck3ia_should_avoid_artifact_risk = yes } add = -25 }
+	min = 0
+	max = 150
+}
+
+ck3ia_artifact_rare_weapon_pressure = {
+	value = 0
+	add = ck3ia_artifact_valyrian_steel_signal
+	add = { value = ck3ia_artifact_desire divide = 2 }
+	add = { value = ck3ia_war_declaration_intent divide = 3 }
+	if = { limit = { martial >= 12 } add = 10 }
+	if = { limit = { prowess >= 12 } add = 10 }
+	if = { limit = { prestige_level >= 3 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -25 }
+	min = 0
+	max = 120
+}
+
+ck3ia_artifact_dragon_lore_pressure = {
+	value = 0
+	add = ck3ia_artifact_valyrian_steel_signal
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_cultural_management_pressure divide = 3 }
+	if = { limit = { learning >= 12 } add = 10 }
+	if = { limit = { has_trait = scholar } add = 10 }
+	if = { limit = { has_trait = zealous } add = 5 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = -15 }
+	min = 0
+	max = 110
+}
+
+ck3ia_artifact_maintenance_pressure = {
+	value = 0
+	add = ck3ia_artifact_manager_signal
+	add = { value = ck3ia_artifact_desire divide = 3 }
+	if = { limit = { gold >= 200 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -25 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -25 }
+	min = 0
+	max = 110
+}
+
+ck3ia_artifact_upgrade_appetite = {
+	value = 0
+	add = ck3ia_artifact_manager_signal
+	add = { value = ck3ia_artifact_strategic_value divide = 3 }
+	add = { value = ck3ia_artifact_commission_readiness divide = 2 }
+	if = { limit = { has_game_rule = ck3ia_artifact_manager_full } add = 10 }
+	if = { limit = { gold >= 400 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -20 }
+	if = { limit = { ck3ia_debt_pressure >= 20 } add = -20 }
+	min = 0
+	max = 120
+}
+
+ck3ia_artifact_market_opportunity = {
+	value = 0
+	add = ck3ia_artifact_trade_signal
+	add = { value = ck3ia_artifact_soft_power_utility divide = 2 }
+	add = { value = ck3ia_diplo_orient divide = 3 }
+	if = { limit = { diplomacy >= 12 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 12 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -20 }
+	min = 0
+	max = 120
+}
+
+ck3ia_artifact_trade_liquidity_need = {
+	value = 0
+	add = ck3ia_artifact_trade_signal
+	if = { limit = { ck3ia_liquidity_months < 6 } add = 20 }
+	if = { limit = { ck3ia_spending_headroom < 0 } add = 15 }
+	if = { limit = { ck3ia_debt_pressure >= 15 } add = 15 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = 15 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	if = { limit = { ck3ia_faction_pressure >= 40 } add = -15 }
+	min = 0
+	max = 110
+}
+
+ck3ia_artifact_immortal_legacy_pressure = {
+	value = 0
+	add = ck3ia_highlander_immortals_signal
+	add = { value = ck3ia_succession_expansion_pressure divide = 4 }
+	add = { value = ck3ia_planning_horizon divide = 3 }
+	add = { value = ck3ia_partition_risk_pressure divide = 3 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { age >= 45 } add = 10 }
+	if = { limit = { stress_level >= 2 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	min = 0
+	max = 120
+}
+
+ck3ia_artifact_combat_prize_risk = {
+	value = 0
+	add = ck3ia_highlander_immortals_signal
+	add = { value = ck3ia_defensive_posture divide = 2 }
+	if = { limit = { martial >= 12 } add = 10 }
+	if = { limit = { prowess >= 12 } add = 10 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = 15 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = 15 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = -10 }
+	min = 0
+	max = 120
+}
+

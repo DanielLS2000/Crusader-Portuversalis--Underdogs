@@ -1,0 +1,251 @@
+﻿################################################################
+# Intelligent AI — DLC presence & opportunity triggers
+# Each trigger checks DLC-only scopes/effects safely so the mod
+# degrades gracefully on installs without that DLC.
+################################################################
+
+ck3ia_dlc_royal_court_active = {
+	has_royal_court = yes
+}
+
+ck3ia_dlc_tours_relevant = {
+	ck3ia_travel_opportunity >= 15
+}
+
+ck3ia_dlc_admin_relevant = {
+	government_has_flag = government_is_administrative
+}
+
+ck3ia_dlc_raid_relevant = {
+	can_raid_trigger = yes
+}
+
+# Regional proxy gates for expansion-specific behavior routing.
+ck3ia_dlc_iberia_proxy_relevant = {
+	ck3ia_iberia_proxy_relevance >= 25
+}
+
+ck3ia_dlc_iran_proxy_relevant = {
+	ck3ia_iran_proxy_relevance >= 25
+}
+
+ck3ia_dlc_asia_proxy_relevant = {
+	ck3ia_asia_proxy_relevance >= 25
+}
+
+# Optional overhaul-profile gates.
+ck3ia_mod_overhaul_active = {
+	NOT = { has_game_rule = ck3ia_overhaul_vanilla }
+}
+
+ck3ia_mod_agot_profile_light = {
+	OR = {
+		has_game_rule = ck3ia_overhaul_agot_light
+		has_game_rule = ck3ia_overhaul_agot_full
+	}
+}
+
+ck3ia_mod_rie_profile_light = {
+	OR = {
+		has_game_rule = ck3ia_overhaul_rie_light
+		has_game_rule = ck3ia_overhaul_rie_full
+	}
+}
+
+ck3ia_mod_rie_profile_full = {
+	has_game_rule = ck3ia_overhaul_rie_full
+}
+
+ck3ia_mod_godherja_profile_light = {
+	OR = {
+		has_game_rule = ck3ia_overhaul_godherja_light
+		has_game_rule = ck3ia_overhaul_godherja_full
+	}
+}
+
+ck3ia_mod_godherja_profile_full = {
+	has_game_rule = ck3ia_overhaul_godherja_full
+}
+
+ck3ia_mod_ek2_framework = {
+	has_game_rule = ck3ia_overhaul_ek2_framework
+}
+
+ck3ia_mod_supernatural_framework = {
+	has_game_rule = ck3ia_overhaul_supernatural_framework
+}
+
+ck3ia_mod_pod_framework = {
+	has_game_rule = ck3ia_overhaul_pod_framework
+}
+
+ck3ia_mod_agot_profile_full = {
+	has_game_rule = ck3ia_overhaul_agot_full
+}
+
+ck3ia_mod_agot_extension_profile_light = {
+	OR = {
+		has_game_rule = ck3ia_agot_extension_light
+		has_game_rule = ck3ia_agot_extension_full
+	}
+}
+
+ck3ia_mod_agot_extension_profile_full = {
+	has_game_rule = ck3ia_agot_extension_full
+}
+
+ck3ia_mod_faith_expansion_profile_light = {
+	OR = {
+		has_game_rule = ck3ia_faith_expansion_light
+		has_game_rule = ck3ia_faith_expansion_full
+	}
+}
+
+ck3ia_mod_faith_expansion_profile_full = {
+	has_game_rule = ck3ia_faith_expansion_full
+}
+
+ck3ia_mod_domain_expansion_profile_light = {
+	OR = {
+		has_game_rule = ck3ia_domain_expansion_light
+		has_game_rule = ck3ia_domain_expansion_full
+	}
+}
+
+ck3ia_mod_domain_expansion_profile_full = {
+	has_game_rule = ck3ia_domain_expansion_full
+}
+
+ck3ia_mod_should_route_overhaul_apex_caution = {
+	ck3ia_mod_overhaul_active = yes
+	ck3ia_overhaul_apex_threat_pressure >= 40
+	NOT = { ck3ia_mod_should_route_overhaul_finance_recovery = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_war_containment = yes }
+}
+
+ck3ia_mod_should_route_overhaul_finance_recovery = {
+	ck3ia_mod_overhaul_active = yes
+	ck3ia_overhaul_external_finance_stress >= 45
+}
+
+ck3ia_mod_should_route_overhaul_war_containment = {
+	ck3ia_mod_overhaul_active = yes
+	ck3ia_overhaul_war_containment_pressure >= 55
+	NOT = { ck3ia_mod_should_route_overhaul_finance_recovery = yes }
+}
+
+ck3ia_mod_should_route_overhaul_succession_containment = {
+	ck3ia_mod_overhaul_active = yes
+	ck3ia_overhaul_succession_fragility >= 50
+	NOT = { ck3ia_mod_should_route_overhaul_finance_recovery = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_war_containment = yes }
+}
+
+ck3ia_mod_should_route_overhaul_dynasty_consolidation = {
+	ck3ia_mod_overhaul_active = yes
+	ck3ia_overhaul_elite_feud_pressure >= 50
+	NOT = { ck3ia_mod_should_route_overhaul_finance_recovery = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_war_containment = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_succession_containment = yes }
+}
+
+ck3ia_mod_should_route_overhaul_intrigue_restraint = {
+	ck3ia_mod_overhaul_active = yes
+	ck3ia_overhaul_intrigue_backlash >= 50
+	NOT = { ck3ia_mod_should_route_overhaul_finance_recovery = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_war_containment = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_succession_containment = yes }
+	NOT = { ck3ia_mod_should_route_overhaul_dynasty_consolidation = yes }
+}
+
+ck3ia_mod_profile_enables_intrigue_block = {
+	OR = {
+		ck3ia_mod_agot_profile_full = yes
+		ck3ia_mod_rie_profile_full = yes
+	}
+}
+
+ck3ia_mod_should_block_overhaul_high_risk_intrigue = {
+	ck3ia_mod_profile_enables_intrigue_block = yes
+	ck3ia_overhaul_intrigue_backlash >= 55
+}
+
+ck3ia_mod_should_block_profile_high_risk_intrigue = {
+	ck3ia_mod_profile_enables_intrigue_block = yes
+	ck3ia_overhaul_intrigue_backlash >= 55
+}
+
+ck3ia_mod_should_route_dragon_caution = {
+	ck3ia_mod_agot_profile_light = yes
+	ck3ia_mod_should_route_overhaul_apex_caution = yes
+}
+
+ck3ia_mod_should_route_bank_recovery = {
+	ck3ia_mod_agot_profile_light = yes
+	ck3ia_mod_should_route_overhaul_finance_recovery = yes
+}
+
+ck3ia_mod_should_route_agot_war_containment = {
+	ck3ia_mod_agot_profile_light = yes
+	ck3ia_mod_should_route_overhaul_war_containment = yes
+}
+
+ck3ia_mod_should_route_agot_dynasty_consolidation = {
+	ck3ia_mod_agot_profile_light = yes
+	ck3ia_mod_should_route_overhaul_dynasty_consolidation = yes
+}
+
+ck3ia_mod_should_route_agot_succession_containment = {
+	ck3ia_mod_agot_profile_light = yes
+	ck3ia_mod_should_route_overhaul_succession_containment = yes
+}
+
+ck3ia_mod_should_route_agot_intrigue_restraint = {
+	ck3ia_mod_agot_profile_light = yes
+	ck3ia_mod_should_route_overhaul_intrigue_restraint = yes
+}
+
+ck3ia_mod_should_block_high_risk_intrigue = {
+	ck3ia_mod_agot_profile_full = yes
+	ck3ia_mod_should_block_profile_high_risk_intrigue = yes
+}
+
+ck3ia_mod_should_block_rie_high_risk_intrigue = {
+	ck3ia_mod_rie_profile_full = yes
+	ck3ia_mod_should_block_profile_high_risk_intrigue = yes
+}
+
+ck3ia_mod_should_route_gh_arcane_caution = {
+	ck3ia_mod_godherja_profile_light = yes
+	ck3ia_mod_should_route_overhaul_apex_caution = yes
+}
+
+ck3ia_mod_should_route_gh_shard_recovery = {
+	ck3ia_mod_godherja_profile_light = yes
+	ck3ia_mod_should_route_overhaul_finance_recovery = yes
+}
+
+ck3ia_mod_should_route_gh_war_containment = {
+	ck3ia_mod_godherja_profile_light = yes
+	ck3ia_mod_should_route_overhaul_war_containment = yes
+}
+
+ck3ia_mod_should_route_gh_succession_containment = {
+	ck3ia_mod_godherja_profile_light = yes
+	ck3ia_mod_should_route_overhaul_succession_containment = yes
+}
+
+ck3ia_mod_should_route_gh_dynasty_consolidation = {
+	ck3ia_mod_godherja_profile_light = yes
+	ck3ia_mod_should_route_overhaul_dynasty_consolidation = yes
+}
+
+ck3ia_mod_should_route_gh_intrigue_restraint = {
+	ck3ia_mod_godherja_profile_light = yes
+	ck3ia_mod_should_route_overhaul_intrigue_restraint = yes
+}
+
+ck3ia_mod_should_block_gh_high_risk_intrigue = {
+	ck3ia_mod_godherja_profile_full = yes
+	ck3ia_mod_should_block_profile_high_risk_intrigue = yes
+}

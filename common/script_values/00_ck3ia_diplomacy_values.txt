@@ -1,0 +1,198 @@
+﻿################################################################
+# Intelligent AI — Diplomacy & alliance values
+################################################################
+
+# Alliance hunger: low alliance count plus vulnerability proxies -> seek allies.
+ck3ia_alliance_hunger = {
+	value = 0
+	if = { limit = { NOT = { any_ally = { always = yes } } } add = 25 }
+	if = { limit = { ck3ia_size_class <= 2 }      add = 10 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 10 }
+	add = { value = ck3ia_diplo_orient divide = 4 }
+	subtract = { value = ck3ia_boldness divide = 6 }
+}
+
+# Marriage urgency for self / heir.
+ck3ia_marriage_urgency_self = {
+	value = 0
+	if = { limit = { is_married = no can_marry_trigger = yes } add = 15 }
+	if = { limit = { age >= 25 is_married = no }                 add = 10 }
+	if = { limit = { age >= 25 NOT = { any_child = { is_alive = yes } } } add = 20 }
+}
+
+ck3ia_marriage_urgency_heir = {
+	value = 0
+	if = {
+		limit = {
+			any_child = {
+				is_alive = yes
+				is_adult = yes
+				is_married = no
+			}
+		}
+		add = 20
+	}
+}
+
+# Romance appetite for legal personal-scheme behavior.
+ck3ia_romance_appetite = {
+	value = 0
+	add = { value = ck3ia_diplo_orient divide = 3 }
+	add = { value = ck3ia_marriage_urgency_self divide = 2 }
+	if = { limit = { has_trait = lustful } add = 20 }
+	if = { limit = { has_trait = chaste } add = -25 }
+	if = { limit = { is_married = no can_marry_trigger = yes } add = 15 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -15 }
+}
+
+# Duel intent influences aggressive legal choices (focus/scheme pressure).
+ck3ia_duel_intent = {
+	value = 0
+	add = { value = ck3ia_boldness divide = 2 }
+	add = { value = ck3ia_cruelty divide = 3 }
+	if = { limit = { has_trait = wrathful } add = 15 }
+	if = { limit = { has_trait = craven } add = -30 }
+	if = { limit = { has_trait = brave } add = 20 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = -15 }
+}
+
+# Vassal-taking appetite: cruelty-driven, risk-aware.
+ck3ia_vassal_taking_appetite = {
+	value = 0
+	add = { value = ck3ia_cruelty divide = 2 }
+	add = { value = ck3ia_boldness divide = 5 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -20 }
+	if = { limit = { realm_size >= 20 } add = 15 }
+	if = { limit = { has_trait = ambitious } add = 10 }
+	if = {
+		limit = {
+			highest_held_title_tier >= tier_empire
+			ck3ia_faction_pressure >= 25
+		}
+		add = -20
+	}
+	if = {
+		limit = {
+			highest_held_title_tier >= tier_empire
+			ck3ia_king_tier_vassal_count >= 2
+		}
+		add = -20
+	}
+	if = {
+		limit = {
+			highest_held_title_tier >= tier_empire
+			ck3ia_king_tier_vassal_count >= 4
+		}
+		add = -10
+	}
+}
+
+# Alliance-seeking score: threat-reactive, stability-sensitive, zealous add weight.
+ck3ia_alliance_seeking_score = {
+	value = 0
+	add = { value = ck3ia_alliance_hunger }
+	# Use existing alliance_hunger signal; ck3ia_threat_level is not defined in run-ready scope.
+	if = { limit = { ck3ia_alliance_hunger >= 40 } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 15 }
+	if = { limit = { has_trait = paranoid } add = 10 }
+	if = { limit = { ck3ia_zeal >= 20 } add = 5 }
+}
+
+# Marriage-seeking score: dynasty and stability focused.
+ck3ia_marriage_seeking_score = {
+	value = 0
+	add = { value = ck3ia_marriage_urgency_self }
+	add = { value = ck3ia_relationship_expansion_pressure divide = 3 }
+	add = { value = ck3ia_diplo_orient divide = 4 }
+	if = { limit = { ck3ia_cruelty <= -15 } add = 15 }
+	if = { limit = { ck3ia_zeal >= 20 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 50 } add = 20 }
+}
+
+# Inheritance consequence score: penalize unions likely to destabilize succession.
+ck3ia_marriage_inheritance_consequence = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 4 }
+	add = { value = ck3ia_partition_risk_pressure divide = 2 }
+	add = { value = ck3ia_inheritance_anomaly_pressure divide = 2 }
+	if = { limit = { ck3ia_succession_risk >= 40 } add = 15 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 15 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 20 }
+	min = 0
+	max = 120
+}
+
+# Lineage consolidation pressure: push for marriages that stabilize dynasty continuity.
+ck3ia_lineage_consolidation_pressure = {
+	value = 0
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 2 }
+	add = { value = ck3ia_heir_quality divide = 3 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 45 } add = 10 }
+	min = 0
+	max = 100
+}
+
+# Alliance projection score: longer-horizon estimate of alliance utility.
+ck3ia_marriage_alliance_projection = {
+	value = 0
+	add = { value = ck3ia_alliance_hunger }
+	add = { value = ck3ia_relationship_expansion_pressure divide = 5 }
+	add = { value = ck3ia_alliance_seeking_score divide = 2 }
+	if = { limit = { ck3ia_war_window_open = yes } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 55 } add = -10 }
+	min = 0
+	max = 120
+}
+
+# Successor fragmentation risk: higher means avoid low-value marriages and prefer stabilization.
+ck3ia_successor_fragmentation_risk = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 3 }
+	add = { value = ck3ia_marriage_inheritance_consequence divide = 2 }
+	add = { value = ck3ia_partition_risk_pressure divide = 2 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = 15 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 15 }
+	min = 0
+	max = 120
+}
+
+# Marriage depth strategy score: prefer marriage when lineage + alliance upside exceeds fragmentation risk.
+ck3ia_marriage_depth_strategy_score = {
+	value = 0
+	add = ck3ia_marriage_seeking_score
+	add = { value = ck3ia_relationship_expansion_pressure divide = 3 }
+	add = { value = ck3ia_lineage_consolidation_pressure divide = 2 }
+	add = { value = ck3ia_marriage_alliance_projection divide = 2 }
+	subtract = { value = ck3ia_successor_fragmentation_risk divide = 2 }
+	min = -100
+	max = 150
+}
+
+ck3ia_marriage_target_breadth_pressure = {
+	value = 0
+	add = { value = ck3ia_marriage_depth_strategy_score divide = 2 }
+	add = { value = ck3ia_relationship_expansion_pressure divide = 3 }
+	add = { value = ck3ia_alliance_hunger divide = 2 }
+	if = { limit = { NOT = { any_ally = { always = yes } } } add = 20 }
+	if = { limit = { ck3ia_lineage_consolidation_pressure >= 40 } add = 15 }
+	if = { limit = { ck3ia_successor_fragmentation_risk >= 70 } add = -30 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	min = 0
+	max = 120
+}
+
+# Concubine proxy pressure: fallback relationship expansion posture when marriage depth is weak.
+ck3ia_concubine_proxy_pressure = {
+	value = 0
+	add = { value = ck3ia_cruelty divide = 3 }
+	add = { value = ck3ia_boldness divide = 4 }
+	if = { limit = { ck3ia_marriage_depth_strategy_score < 20 } add = 20 }
+	if = { limit = { ck3ia_successor_fragmentation_risk >= 60 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = -20 }
+	min = 0
+	max = 100
+}

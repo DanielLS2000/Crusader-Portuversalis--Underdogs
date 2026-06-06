@@ -1,0 +1,53 @@
+﻿################################################################
+# Intelligent AI — Scheme value scoring
+################################################################
+
+# Murder appetite: cruelty + paranoia + low stress headroom.
+ck3ia_murder_appetite = {
+	value = 0
+	add = { value = ck3ia_cruelty divide = 2 }
+	if = { limit = { has_trait = paranoid }   add = 15 }
+	if = { limit = { has_trait = vengeful }   add = 10 }
+	subtract = { value = ck3ia_stress_pressure divide = 3 }
+	if = { limit = { has_trait = compassionate } add = -50 }
+	if = { limit = { has_trait = forgiving }     add = -20 }
+	if = { limit = { has_trait = zealous }       add = 5 }
+}
+
+# Long-term downside pressure for murder: realm backlash, instability, and overextension.
+ck3ia_murder_long_term_risk = {
+	value = 0
+	if = { limit = { ck3ia_faction_pressure >= 20 } add = 15 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 45 } add = 15 }
+	if = { limit = { ck3ia_realm_stability < 30 } add = 20 }
+	if = { limit = { ck3ia_is_in_succession_crisis = yes } add = 25 }
+	if = { limit = { is_at_war = yes } add = 15 }
+	if = { limit = { gold < 0 } add = 15 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = 10 }
+	if = { limit = { has_trait = compassionate } add = 20 }
+}
+
+# Net murder intent: positive means strategic upside outweighs long-term risks.
+ck3ia_murder_net_intent = {
+	value = 0
+	add = ck3ia_murder_appetite
+	subtract = ck3ia_murder_long_term_risk
+}
+
+# Befriend appetite: long-term + diplomatic ruler with stability needs.
+ck3ia_befriend_appetite = {
+	value = 0
+	add = { value = ck3ia_diplo_orient divide = 3 }
+	add = { value = ck3ia_patience divide = 4 }
+	if = { limit = { has_trait = gregarious } add = 10 }
+	if = { limit = { has_trait = trusting }   add = 5 }
+}
+
+# Sway appetite: needed when factions / vassals trending hostile.
+ck3ia_sway_appetite = {
+	value = 0
+	if = { limit = { ck3ia_faction_pressure >= 15 } add = 15 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 15 }
+	add = { value = ck3ia_diplo_orient divide = 5 }
+}

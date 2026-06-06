@@ -1,0 +1,240 @@
+﻿################################################################
+# Intelligent AI — Personality scripted triggers
+# Cheap legality / personality gates used everywhere.
+################################################################
+
+ck3ia_is_active_ai = {
+	is_ai = yes
+	is_alive = yes
+	NOT = { has_game_rule = ck3ia_intensity_off }
+}
+
+ck3ia_is_landed_ai = {
+	ck3ia_is_active_ai = yes
+	is_landed = yes
+}
+
+ck3ia_is_delegated_player_ruler = {
+	is_ai = no
+	is_alive = yes
+	is_landed = yes
+	is_adult = yes
+	has_game_rule = ck3ia_realm_delegation_opt_in
+	NOT = { has_game_rule = ck3ia_intensity_off }
+	has_character_flag = ck3ia_realm_delegation_enabled
+}
+
+ck3ia_is_full_brain_actor = {
+	OR = {
+		ck3ia_is_landed_ai = yes
+		AND = {
+			ck3ia_is_delegated_player_ruler = yes
+			has_character_flag = ck3ia_delegation_full_brain
+		}
+	}
+}
+
+ck3ia_has_delegation_war_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_war
+}
+
+ck3ia_has_delegation_build_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_build
+}
+
+ck3ia_has_delegation_activity_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_activity
+}
+
+ck3ia_has_delegation_family_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_family
+}
+
+ck3ia_has_delegation_council_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_council
+}
+
+ck3ia_has_delegation_diplomacy_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_diplomacy
+}
+
+ck3ia_has_delegation_culture_task_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_culture_task
+}
+
+ck3ia_has_delegation_religion_task_module = {
+	ck3ia_is_delegated_player_ruler = yes
+	has_character_flag = ck3ia_delegation_module_religion_task
+}
+
+ck3ia_has_active_delegation_modules = {
+	ck3ia_is_delegated_player_ruler = yes
+	OR = {
+		has_character_flag = ck3ia_delegation_module_war
+		has_character_flag = ck3ia_delegation_module_build
+		has_character_flag = ck3ia_delegation_module_activity
+		has_character_flag = ck3ia_delegation_module_family
+		has_character_flag = ck3ia_delegation_module_council
+		has_character_flag = ck3ia_delegation_module_diplomacy
+		has_character_flag = ck3ia_delegation_module_culture_task
+		has_character_flag = ck3ia_delegation_module_religion_task
+	}
+}
+
+ck3ia_is_brain_actor = {
+	OR = {
+		ck3ia_is_landed_ai = yes
+		ck3ia_is_delegated_player_ruler = yes
+	}
+}
+
+ck3ia_is_building_ai_actor = {
+	OR = {
+		ck3ia_is_landed_ai = yes
+		ck3ia_has_delegation_build_module = yes
+		AND = {
+			ck3ia_is_delegated_player_ruler = yes
+			has_character_flag = ck3ia_delegation_full_brain
+		}
+	}
+}
+
+ck3ia_is_landed_player = {
+	is_ai = no
+	is_alive = yes
+	is_landed = yes
+	is_adult = yes
+	NOT = { has_game_rule = ck3ia_intensity_off }
+}
+
+ck3ia_is_extended_delegated_player_takeover = {
+	ck3ia_is_delegated_player_ruler = yes
+	NOT = { has_game_rule = ck3ia_intensity_off }
+}
+
+ck3ia_is_independent_ruler_ai = {
+	ck3ia_is_landed_ai = yes
+	is_independent_ruler = yes
+}
+
+ck3ia_is_bold_personality = {
+	ck3ia_boldness >= 30
+}
+
+ck3ia_is_cautious_personality = {
+	ck3ia_boldness <= -20
+}
+
+ck3ia_is_cruel_personality = {
+	ck3ia_cruelty >= 25
+}
+
+ck3ia_is_compassionate_personality = {
+	ck3ia_cruelty <= -20
+}
+
+ck3ia_is_zealous_personality = {
+	ck3ia_zeal >= 25
+}
+
+ck3ia_is_long_term_planner = {
+	ck3ia_planning_horizon >= 20
+}
+
+# Anti-churn gate for monthly replan cadence.
+ck3ia_can_change_focus_now = {
+	NOT = { has_character_flag = ck3ia_focus_change_cooldown }
+}
+
+# Diplomatic action cooldown gates (independent of focus change).
+ck3ia_can_attempt_vassal_grant = {
+	NOT = { has_character_flag = ck3ia_diplo_vassal_cooldown }
+}
+
+ck3ia_can_attempt_alliance = {
+	NOT = { has_character_flag = ck3ia_diplo_alliance_cooldown }
+}
+
+ck3ia_can_attempt_marriage = {
+	NOT = { has_character_flag = ck3ia_diplo_marriage_cooldown }
+}
+
+# Anti-fragmentation gate for empire-tier realms.
+# Prevents high-risk expansion routing when faction pressure or king-vassal density is elevated.
+ck3ia_should_avoid_realm_fragmentation = {
+	highest_held_title_tier >= tier_empire
+	OR = {
+		ck3ia_king_tier_vassal_count >= 3
+		AND = {
+			ck3ia_king_tier_vassal_count >= 2
+			ck3ia_faction_pressure >= 20
+		}
+		AND = {
+			ck3ia_realm_stability < 45
+			ck3ia_faction_pressure >= 20
+		}
+		ck3ia_should_handle_faction_demand_pressure = yes
+		ck3ia_should_escalate_faction_crisis_response = yes
+	}
+}
+
+# Diplomatic decision gates (personality + realm state gating).
+ck3ia_should_offer_vassalization = {
+	ck3ia_is_cruel_personality = yes
+	ck3ia_vassal_taking_appetite >= 20
+	ck3ia_realm_stability >= 50
+	ck3ia_can_attempt_vassal_grant = yes
+	is_at_war = no
+	NOT = { has_trait = craven }
+}
+
+ck3ia_should_seek_strategic_alliance = {
+	ck3ia_alliance_seeking_score >= 20
+	ck3ia_can_attempt_alliance = yes
+	is_at_war = no
+	NOT = { any_scheme = { always = yes } }
+	any_vassal = {
+		is_alive = yes
+		is_adult = yes
+		opinion = { target = root value <= 29 }
+		NOT = { is_close_or_extended_family_of = root }
+		NOT = { has_character_flag = ck3ia_rejected_alliance_offer }
+	}
+}
+
+ck3ia_should_pursue_marriage_strategy = {
+	ck3ia_marriage_seeking_score >= 15
+	ck3ia_can_attempt_marriage = yes
+	is_at_war = no
+	NOT = { any_scheme = { always = yes } }
+	OR = {
+		any_relation = {
+			type = friend
+			is_alive = yes
+			is_adult = yes
+			is_married = no
+			can_marry_trigger = yes
+			fertility >= 0.20
+			opinion = { target = root value >= -10 }
+			NOT = { is_close_or_extended_family_of = root }
+			NOT = { has_character_flag = ck3ia_rejected_marriage_offer }
+		}
+		any_vassal = {
+			is_alive = yes
+			is_adult = yes
+			is_married = no
+			can_marry_trigger = yes
+			fertility >= 0.20
+			opinion = { target = root value >= 0 }
+			NOT = { is_close_or_extended_family_of = root }
+			NOT = { has_character_flag = ck3ia_rejected_marriage_offer }
+		}
+	}
+}

@@ -1,0 +1,2 @@
+﻿ck3ia_realm_delegation_feedback_modifier = {
+}

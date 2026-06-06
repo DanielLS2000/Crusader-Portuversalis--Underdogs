@@ -1,0 +1,751 @@
+﻿################################################################
+# Intelligent AI — Realm-state evaluations
+################################################################
+
+# Faction pressure: 0 (calm) .. 100 (about to explode).
+ck3ia_faction_pressure = {
+	value = 0
+	if = { limit = { is_landed = yes is_at_war_with_liege = yes } add = 25 }
+	if = { limit = { has_character_flag = ck3ia_faction_focus_cooldown } add = 10 }
+}
+
+# Internal stability composite (higher = more stable).
+ck3ia_realm_stability = {
+	value = 50
+	subtract = ck3ia_faction_pressure
+	if = { limit = { is_at_war = yes } add = -10 }
+	if = { limit = { gold < 0 } add = -25 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 5 }
+}
+
+# Liquidity = months of upkeep we can fund from gold reserves at ~current expense.
+# Approximated; CK3 has no direct expense getter, so we proxy with income & gold.
+ck3ia_liquidity_months = {
+	value = 0
+	if = { limit = { monthly_character_income > 0 } add = { value = gold divide = monthly_character_income } }
+	if = { limit = { monthly_character_income <= 0 } add = -1 }
+}
+
+# Reserve floor (gold the AI should keep idle): 12 months income, min 100, max 2500.
+ck3ia_reserve_floor = {
+	value = 100
+	add = { value = monthly_character_income multiply = 12 }
+	min = 100
+	max = 2500
+}
+
+# Spending headroom = gold above reserve floor (negative = below floor).
+ck3ia_spending_headroom = {
+	value = 0
+	add = gold
+	subtract = ck3ia_reserve_floor
+}
+
+# Realm size class proxy.
+ck3ia_size_class = {
+	value = 0
+	if = { limit = { highest_held_title_tier >= tier_county }   add = 1 }
+	if = { limit = { highest_held_title_tier >= tier_duchy }    add = 1 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom }  add = 2 }
+	if = { limit = { highest_held_title_tier >= tier_empire }   add = 3 }
+}
+
+# Decision confidence: low confidence forces stability-preserving fallback.
+ck3ia_decision_confidence = {
+	value = 40
+	add = { value = ck3ia_realm_stability divide = 2 }
+	add = { value = ck3ia_spending_headroom divide = 50 }
+	add = { value = ck3ia_planning_horizon divide = 3 }
+	subtract = { value = ck3ia_stress_pressure divide = 2 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = -15 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	min = -100
+	max = 100
+}
+
+# Telemetry ratio placeholders; direct var: arithmetic in script_values crashes CK3 1.19 startup.
+ck3ia_focus_to_action_execution_ratio = {
+	value = 0
+}
+
+ck3ia_action_success_ratio = {
+	value = 0
+}
+
+# No-selection relationship/family expansion proxy.
+# Covers Love Marriage Family-style playsets without external runtime keys.
+ck3ia_relationship_expansion_pressure = {
+	value = 0
+	if = {
+		limit = { ck3ia_is_brain_actor = yes }
+		add = { value = ck3ia_marriage_urgency_self divide = 2 }
+		add = { value = ck3ia_marriage_urgency_heir divide = 2 }
+		add = { value = ck3ia_lineage_consolidation_pressure divide = 3 }
+		add = { value = ck3ia_alliance_hunger divide = 4 }
+		add = { value = ck3ia_diplo_orient divide = 4 }
+		if = { limit = { has_trait = gregarious } add = 8 }
+		if = { limit = { has_trait = compassionate } add = 8 }
+		if = { limit = { ck3ia_realm_stability < 45 } add = 8 }
+		if = { limit = { is_at_war = yes } add = -10 }
+	}
+	min = 0
+	max = 100
+}
+
+# No-selection regional/culture expansion proxy.
+# Covers RICE and Culture Expanded-style playsets through generic culture/struggle routes.
+ck3ia_regional_culture_expansion_pressure = {
+	value = 0
+	if = {
+		limit = { ck3ia_is_brain_actor = yes }
+		add = { value = ck3ia_size_class multiply = 5 }
+		add = { value = ck3ia_planning_horizon divide = 4 }
+		if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+		if = { limit = { ck3ia_faction_pressure >= 20 } add = 10 }
+		if = { limit = { ck3ia_realm_stability >= 45 } add = 8 }
+		if = { limit = { is_at_war = yes } add = -12 }
+	}
+	min = 0
+	max = 100
+}
+
+# No-selection succession expansion proxy.
+# Covers Succession Expanded-style playsets by strengthening existing succession safety routes.
+ck3ia_succession_expansion_pressure = {
+	value = 0
+	if = {
+		limit = { ck3ia_is_brain_actor = yes }
+		add = { value = ck3ia_succession_risk divide = 2 }
+		add = { value = ck3ia_dynasty_continuation_pressure divide = 4 }
+		add = { value = ck3ia_planning_horizon divide = 5 }
+		if = { limit = { ck3ia_no_living_heir = 1 } add = 15 }
+		if = { limit = { exists = primary_heir primary_heir = { is_adult = no } } add = 10 }
+		if = { limit = { ck3ia_realm_stability < 45 } add = 8 }
+		if = { limit = { is_at_war = yes } add = -10 }
+	}
+	min = 0
+	max = 100
+}
+
+# Cultural management pressure (hybridization/divergence governance proxy).
+ck3ia_cultural_management_pressure = {
+	value = 0
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 3 }
+	add = { value = ck3ia_building_requirement_strategy_pressure divide = 6 }
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 6 }
+	add = { value = ck3ia_faith_expansion_signal divide = 5 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_size_class >= 3 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 20 } add = 10 }
+	add = { value = ck3ia_planning_horizon divide = 4 }
+	if = { limit = { is_at_war = yes } add = -15 }
+}
+
+# Religious strategic pressure (holy-sites/tradition coherence proxy).
+ck3ia_religious_strategy_pressure = {
+	value = 0
+	add = { value = ck3ia_building_requirement_strategy_pressure divide = 5 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 6 }
+	add = { value = ck3ia_faith_expansion_signal divide = 2 }
+	add = { value = ck3ia_zeal divide = 2 }
+	if = { limit = { piety_level >= 2 } add = 10 }
+	if = { limit = { piety_level >= 4 } add = 15 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = -10 }
+}
+
+# Faith-head overlay pressure (Pope and similar theocratic rulers).
+# Dedicated signal consumed only by religion routing triggers (G6/H5 paths).
+ck3ia_faith_head_overlay_pressure = {
+	value = 0
+	if = {
+		limit = {
+			any_held_title = {
+				is_head_of_faith = yes
+			}
+		}
+		add = 35
+	}
+	if = { limit = { government_has_flag = government_is_theocracy } add = 20 }
+	add = { value = ck3ia_zeal divide = 3 }
+	if = { limit = { piety_level >= 2 } add = 10 }
+	if = { limit = { piety_level >= 4 } add = 15 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -15 }
+	if = { limit = { ck3ia_faction_pressure >= 40 } add = -15 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+ck3ia_holy_order_support_pressure = {
+	value = 0
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_zeal divide = 3 }
+	add = { value = ck3ia_defensive_posture divide = 3 }
+	if = { limit = { is_at_war = yes } add = 15 }
+	if = { limit = { piety_level >= 2 } add = 10 }
+	if = { limit = { piety_level >= 4 } add = 15 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = 10 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -25 }
+	min = 0
+	max = 100
+}
+
+ck3ia_reformation_drive = {
+	value = 0
+	add = { value = ck3ia_faith_expansion_signal divide = 2 }
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_faith_head_overlay_pressure divide = 2 }
+	add = { value = ck3ia_planning_horizon divide = 3 }
+	if = { limit = { has_trait = zealous } add = 15 }
+	if = { limit = { piety_level >= 3 } add = 15 }
+	if = { limit = { piety_level >= 4 } add = 15 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -35 }
+	if = { limit = { ck3ia_faction_pressure >= 40 } add = -25 }
+	min = 0
+	max = 100
+}
+
+ck3ia_great_holy_war_advisory_pressure = {
+	value = 0
+	add = { value = ck3ia_reformation_drive divide = 2 }
+	add = { value = ck3ia_holy_order_support_pressure divide = 2 }
+	if = {
+		limit = {
+			any_held_title = {
+				is_head_of_faith = yes
+			}
+		}
+		add = 20
+	}
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -20 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Council governance pressure: unstable factions + larger realm = higher need for governance-first play.
+ck3ia_council_governance_pressure = {
+	value = 0
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	add = { value = ck3ia_council_family_network_pressure divide = 4 }
+	add = { value = ck3ia_council_hire_market_pressure divide = 4 }
+	add = { value = ck3ia_council_competence_pressure divide = 3 }
+	add = { value = ck3ia_regency_scale_risk_pressure divide = 3 }
+	if = { limit = { ck3ia_size_class >= 3 } add = 10 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { is_at_war = yes } add = -10 }
+}
+
+# Family-network pressure for council staffing.
+# Slightly favors trusted kin networks before raw competence tie-breakers.
+ck3ia_council_family_network_pressure = {
+	value = 0
+	add = { value = ck3ia_relationship_expansion_pressure divide = 4 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 3 }
+	add = { value = ck3ia_lineage_consolidation_pressure divide = 3 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 25 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	min = 0
+	max = 100
+}
+
+# Hire-market pressure for council staffing.
+# Signals when paid recruitment should be preferred to fill weak councils.
+ck3ia_council_hire_market_pressure = {
+	value = 0
+	add = { value = ck3ia_investment_readiness divide = 2 }
+	add = { value = ck3ia_spending_headroom divide = 120 }
+	if = { limit = { ck3ia_liquidity_months >= 8 } add = 15 }
+	if = { limit = { gold >= 200 } add = 10 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -35 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Competence demand pressure for council staffing.
+# Uses crisis and complexity load as the primary competence proxy.
+ck3ia_council_competence_pressure = {
+	value = 0
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	add = { value = ck3ia_realm_project_pressure divide = 2 }
+	add = { value = ck3ia_admin_manor_opportunity_pressure divide = 3 }
+	if = { limit = { ck3ia_size_class >= 3 } add = 15 }
+	if = { limit = { is_at_war = yes } add = 10 }
+	if = { limit = { ck3ia_decision_confidence < 20 } add = 15 }
+	min = 0
+	max = 120
+}
+
+# Council replacement/review pressure.
+# This routes delegated rulers toward legal staffing posture without direct councillor mutation.
+ck3ia_council_replacement_pressure = {
+	value = 0
+	add = { value = ck3ia_council_competence_pressure divide = 2 }
+	add = { value = ck3ia_council_hire_market_pressure divide = 2 }
+	add = { value = ck3ia_council_family_network_pressure divide = 3 }
+	if = { limit = { ck3ia_decision_confidence < 20 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 10 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -15 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	min = 0
+	max = 120
+}
+
+# Regency/diarch scale-risk proxy.
+# Keeps CK3IA parser-safe by using administrative and faction stability signals.
+ck3ia_regency_scale_risk_pressure = {
+	value = 0
+	add = ck3ia_admin_relevance
+	add = { value = ck3ia_faction_escalation_pressure divide = 2 }
+	add = { value = ck3ia_council_competence_pressure divide = 3 }
+	if = { limit = { government_has_flag = government_is_administrative } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 45 } add = 15 }
+	if = { limit = { ck3ia_should_escalate_faction_crisis_response = yes } add = 20 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	min = 0
+	max = 120
+}
+
+# Aggregate council assignment intelligence score.
+# Family/hire preferences are weighted slightly above competence tie-breakers.
+ck3ia_council_assignment_intelligence = {
+	value = 0
+	add = ck3ia_council_governance_pressure
+	add = { value = ck3ia_council_family_network_pressure divide = 2 }
+	add = { value = ck3ia_council_hire_market_pressure divide = 2 }
+	add = { value = ck3ia_council_competence_pressure divide = 3 }
+	add = { value = ck3ia_council_replacement_pressure divide = 2 }
+	add = { value = ck3ia_regency_scale_risk_pressure divide = 2 }
+	min = 0
+	max = 200
+}
+
+# Council task assignment: domestic stabilization posture.
+ck3ia_council_task_domestic_pressure = {
+	value = 0
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	add = { value = ck3ia_courtier_integration_pressure divide = 2 }
+	add = { value = ck3ia_council_family_network_pressure divide = 3 }
+	add = { value = ck3ia_regency_scale_risk_pressure divide = 3 }
+	if = { limit = { ck3ia_realm_stability < 45 } add = 15 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	min = 0
+	max = 120
+}
+
+# Council task assignment: development and economy posture.
+ck3ia_council_task_development_pressure = {
+	value = 0
+	add = { value = ck3ia_realm_project_pressure divide = 2 }
+	add = { value = ck3ia_building_priority divide = 2 }
+	add = { value = ck3ia_admin_manor_opportunity_pressure divide = 2 }
+	add = { value = ck3ia_council_hire_market_pressure divide = 3 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -20 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -15 }
+	min = 0
+	max = 120
+}
+
+# Council task assignment: military preparedness posture.
+ck3ia_council_task_military_pressure = {
+	value = 0
+	add = { value = ck3ia_defensive_posture divide = 2 }
+	add = { value = ck3ia_council_competence_pressure divide = 3 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = 20 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 10 }
+	if = { limit = { is_at_war = yes } add = 15 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 120
+}
+
+# Council task assignment: hostile-scheme disruption posture.
+ck3ia_council_task_intrigue_pressure = {
+	value = 0
+	add = { value = ck3ia_prisoner_control_pressure divide = 2 }
+	add = { value = ck3ia_faction_escalation_pressure divide = 2 }
+	add = { value = ck3ia_council_competence_pressure divide = 3 }
+	if = { limit = { ck3ia_stress_pressure >= 30 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 45 } add = 10 }
+	min = 0
+	max = 120
+}
+
+# Council task assignment: faith and legitimacy posture.
+ck3ia_council_task_faith_pressure = {
+	value = 0
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_reformation_drive divide = 3 }
+	add = { value = ck3ia_council_family_network_pressure divide = 4 }
+	if = {
+		limit = {
+			any_held_title = {
+				is_head_of_faith = yes
+			}
+		}
+		add = 15
+	}
+	if = { limit = { ck3ia_realm_stability < 40 } add = -10 }
+	min = 0
+	max = 120
+}
+
+# Prisoner pressure proxy: cruel rulers under stress/faction pressure should pivot to control posture.
+ck3ia_prisoner_control_pressure = {
+	value = 0
+	add = { value = ck3ia_cruelty divide = 3 }
+	add = { value = ck3ia_faction_pressure divide = 3 }
+	if = { limit = { ck3ia_stress_pressure >= 30 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 10 }
+	if = { limit = { is_at_war = yes } add = 5 }
+}
+
+# Courtier integration pressure: low stability or high faction pressure should favor relationship maintenance.
+ck3ia_courtier_integration_pressure = {
+	value = 0
+	add = { value = ck3ia_diplo_orient divide = 4 }
+	add = { value = ck3ia_relationship_expansion_pressure divide = 3 }
+	add = { value = ck3ia_chatgpt_flavor_social_pressure divide = 2 }
+	add = { value = ck3ia_vassal_interactivity_pressure divide = 6 }
+	if = { limit = { ck3ia_realm_stability < 45 } add = 15 }
+	if = { limit = { ck3ia_faction_pressure >= 25 } add = 10 }
+	if = { limit = { has_trait = gregarious } add = 10 }
+}
+
+# Realm project pressure: long-term players invest in internal growth when stable and liquid.
+ck3ia_realm_project_pressure = {
+	value = 0
+	add = { value = ck3ia_investment_readiness divide = 2 }
+	add = { value = ck3ia_planning_horizon divide = 3 }
+	add = { value = ck3ia_chatgpt_flavor_social_pressure divide = 4 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 10 }
+	if = { limit = { ck3ia_dark_ages_adaptation_pressure >= 40 } add = -15 }
+	if = { limit = { is_at_war = yes } add = -20 }
+}
+
+ck3ia_admin_manor_opportunity_pressure = {
+	value = 0
+	add = { value = ck3ia_manor_admin_build_pressure divide = 2 }
+	add = { value = ck3ia_realm_project_pressure divide = 2 }
+	if = { limit = { government_has_flag = government_is_administrative } add = 20 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { ck3ia_liquidity_months >= 8 } add = 10 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -25 }
+	min = 0
+	max = 100
+}
+
+# Activity strategic pressure: use tours/holy-site opportunities when safe.
+ck3ia_activity_strategic_pressure = {
+	value = 0
+	add = { value = ck3ia_travel_opportunity }
+	add = { value = ck3ia_activity_estate_building_pressure divide = 3 }
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 4 }
+	add = { value = ck3ia_competition_building_pressure divide = 4 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 5 }
+	add = { value = ck3ia_holy_site_travel_drive divide = 2 }
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 5 }
+	add = { value = ck3ia_chatgpt_flavor_social_pressure divide = 2 }
+	if = { limit = { is_at_war = yes } add = -20 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -15 }
+}
+
+# Faction member dissatisfaction count: count vassals eligible for proactive sway.
+# Gates: adult, opinion < -30, not family.
+# Scope safety: opinion check guarded with explicit target to prevent null opinion errors.
+ck3ia_faction_member_dissatisfaction_count = {
+	value = 0
+	every_vassal = {
+		limit = {
+			is_alive = yes
+			opinion = { target = root value <= -30 }
+			NOT = { is_close_or_extended_family_of = root }
+			is_adult = yes
+		}
+		add = 1
+	}
+}
+
+# King-tier vassal count: tracks potential bloc-formation risk in large realms.
+ck3ia_king_tier_vassal_count = {
+	value = 0
+	every_vassal = {
+		limit = {
+			is_alive = yes
+			is_adult = yes
+			highest_held_title_tier >= tier_kingdom
+		}
+		add = 1
+	}
+}
+
+# More Interactive Vassals proxy pressure.
+# Increases when faction risk and unhappy-vassal density are high.
+ck3ia_vassal_interactivity_pressure = {
+	value = 0
+	if = {
+		limit = {
+			ck3ia_is_brain_actor = yes
+		}
+		add = { value = ck3ia_faction_member_dissatisfaction_count divide = 2 }
+		add = { value = ck3ia_faction_pressure divide = 3 }
+		add = { value = ck3ia_diplo_orient divide = 4 }
+		if = { limit = { ck3ia_realm_stability < 45 } add = 10 }
+		if = { limit = { is_at_war = yes } add = -10 }
+	}
+	min = 0
+	max = 100
+}
+
+# Dark Ages proxy pressure.
+# Pushes toward survival-first containment during low-liquidity and low-stability phases.
+ck3ia_dark_ages_adaptation_pressure = {
+	value = 0
+	if = {
+		limit = {
+			ck3ia_is_brain_actor = yes
+		}
+		add = { value = ck3ia_defensive_posture divide = 2 }
+		if = { limit = { ck3ia_realm_stability < 45 } add = 15 }
+		if = { limit = { ck3ia_liquidity_months < 6 } add = 15 }
+		if = { limit = { is_at_war = yes } add = 15 }
+		if = { limit = { ck3ia_war_confidence < 0 } add = 10 }
+		if = { limit = { ck3ia_spending_headroom >= 200 } add = -10 }
+	}
+	min = 0
+	max = 100
+}
+
+# Chat GPT Flavor Pack proxy pressure.
+# Adds social-court and diplomacy routing pressure without external runtime keys.
+ck3ia_chatgpt_flavor_social_pressure = {
+	value = 0
+	if = {
+		limit = {
+			ck3ia_is_brain_actor = yes
+		}
+		add = { value = ck3ia_diplo_orient divide = 3 }
+		add = { value = ck3ia_planning_horizon divide = 5 }
+		if = { limit = { has_trait = gregarious } add = 10 }
+		if = { limit = { has_trait = compassionate } add = 10 }
+		if = { limit = { is_at_war = no } add = 10 }
+		if = { limit = { is_at_war = yes } add = -10 }
+		if = { limit = { ck3ia_stress_pressure >= 30 } add = 10 }
+	}
+	min = 0
+	max = 80
+}
+
+# Faction escalation pressure: composite measure of faction pressure vs stability.
+# 0-100 scale; higher = more urgent crisis response.
+# Capped to prevent overflow; uses stability_factor to avoid "panic spirals" when already weak.
+ck3ia_faction_escalation_pressure = {
+	value = 0
+	add = ck3ia_faction_pressure
+	add = { value = ck3ia_vassal_interactivity_pressure divide = 4 }
+	add = { value = ck3ia_dark_ages_adaptation_pressure divide = 4 }
+	if = { limit = { ck3ia_realm_stability <= 0 } subtract = 15 }
+	if = { limit = { ck3ia_realm_stability > 50 } subtract = { value = ck3ia_faction_pressure divide = 2 } }
+	min = 0
+	max = 100
+}
+
+# Faction crisis threshold: boolean proxy (1 if crisis, 0 otherwise).
+# 1 when faction_pressure > 70 AND stability > 10 (high risk but not desperation spiral).
+ck3ia_faction_crisis_threshold = {
+	value = 0
+	if = {
+		limit = {
+			ck3ia_faction_pressure > 70
+			ck3ia_realm_stability > 10
+		}
+		value = 1
+	}
+}
+
+# Tournament participation appetite: brave/bold/wrathful characters prefer martial tournaments.
+# High boldness or brave trait signals competitive drive; penalized during war or financial stress.
+ck3ia_tournament_appetite = {
+	value = 0
+	add = { value = ck3ia_competition_building_pressure divide = 3 }
+	if = { limit = { has_trait = brave } add = 20 }
+	if = { limit = { has_trait = wrathful } add = 5 }
+	if = { limit = { ck3ia_boldness >= 25 } add = 15 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -30 }
+	if = { limit = { ck3ia_liquidity_months < 4 } add = -10 }
+	min = 0
+	max = 80
+}
+
+# Pilgrimage appetite: piety and zeal drive holy-site devotional travel.
+# Zealous trait handled by Branch E; this value also supports high-piety non-zealous characters.
+ck3ia_pilgrimage_appetite = {
+	value = 0
+	add = { value = ck3ia_building_requirement_strategy_pressure divide = 6 }
+	add = { value = ck3ia_special_building_upgrade_pressure divide = 6 }
+	add = { value = ck3ia_zeal divide = 2 }
+	if = { limit = { piety_level >= 3 } add = 15 }
+	if = { limit = { piety_level >= 4 } add = 15 }
+	if = { limit = { has_trait = zealous } add = 15 }
+	if = { limit = { ck3ia_realm_stability >= 40 } add = 5 }
+	if = { limit = { is_at_war = yes } add = -30 }
+	if = { limit = { ck3ia_liquidity_months < 3 } add = -15 }
+	min = 0
+	max = 80
+}
+
+# Travel curiosity appetite: curious characters seek exploratory and scholarly travel.
+ck3ia_travel_curiosity_appetite = {
+	value = 0
+	add = { value = ck3ia_university_scholarship_building_pressure divide = 4 }
+	add = { value = ck3ia_activity_estate_building_pressure divide = 5 }
+	if = { limit = { has_trait = curious } add = 25 }
+	add = { value = ck3ia_planning_horizon divide = 4 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -30 }
+	if = { limit = { ck3ia_liquidity_months < 5 } add = -10 }
+	min = 0
+	max = 80
+}
+
+# Feast and social appetite: gregarious or generous characters seek court social engagement.
+ck3ia_feast_appetite = {
+	value = 0
+	if = { limit = { has_trait = gregarious } add = 20 }
+	if = { limit = { has_trait = generous } add = 10 }
+	add = { value = ck3ia_diplo_orient divide = 4 }
+	if = { limit = { ck3ia_realm_stability >= 45 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -25 }
+	if = { limit = { ck3ia_liquidity_months < 4 } add = -15 }
+	min = 0
+	max = 80
+}
+
+# Culture hybridization appetite: rulers of diverse/multi-culture realms pursue strategic hybridization.
+# Driven by learning-focus intent and cultural diversity within realm. Suppressed during war/instability.
+ck3ia_hybridization_appetite = {
+	value = 0
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 2 }
+	add = { value = ck3ia_cultural_management_pressure divide = 2 }
+	if = { limit = { ck3ia_cultural_management_pressure >= 35 } add = 12 }
+	if = { limit = { has_trait = scholar } add = 10 }
+	if = { limit = { has_trait = cynical } add = 5 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -25 }
+	if = { limit = { ck3ia_liquidity_months < 4 } add = -10 }
+	min = 0
+	max = 75
+}
+
+# Schism opportunity scoring: detect high-value schism opportunities for religious expansion.
+# Scores based on realm religious diversity, religious authority, and piety level.
+# Multiplied by peace-time stability factor; used to route toward theology focus.
+ck3ia_schism_opportunity_score = {
+	value = 0
+	if = { limit = { has_trait = zealous } add = 20 }
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_zeal divide = 3 }
+	if = { limit = { piety_level >= 3 } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -30 }
+	if = { limit = { ck3ia_liquidity_months < 3 } add = -15 }
+	min = 0
+	max = 80
+}
+
+# Struggle escalation pressure: conflict-heavy posture signal.
+# This is a legal proxy for "hostility phase" behavior without direct DLC-only API reliance.
+ck3ia_struggle_escalation_pressure = {
+	value = 0
+	add = { value = ck3ia_faction_pressure divide = 2 }
+	if = { limit = { is_at_war = yes } add = 25 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 15 }
+	if = { limit = { ck3ia_liquidity_months < 4 } add = 10 }
+	min = 0
+	max = 100
+}
+
+# Struggle cooperation pressure: willingness to align with others for shared outcomes.
+# Intentionally weighted toward diplomacy + dynasty continuity while remaining moderate.
+ck3ia_struggle_cooperation_pressure = {
+	value = 0
+	add = { value = ck3ia_relationship_expansion_pressure divide = 5 }
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 5 }
+	add = { value = ck3ia_diplo_orient divide = 3 }
+	add = { value = ck3ia_alliance_hunger divide = 2 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 3 }
+	if = { limit = { ck3ia_is_compassionate_personality = yes } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 10 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	min = 0
+	max = 100
+}
+
+# Struggle resolution drive: ability to push from contention toward settlement/closure.
+# Requires stability and planning; penalized by crisis-like pressure.
+ck3ia_struggle_resolution_drive = {
+	value = 0
+	add = { value = ck3ia_realm_stability divide = 2 }
+	add = { value = ck3ia_planning_horizon divide = 2 }
+	add = { value = ck3ia_struggle_cooperation_pressure divide = 2 }
+	if = { limit = { ck3ia_struggle_escalation_pressure >= 60 } add = -20 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# House unity pressure: modest family-house cooperation signal.
+ck3ia_house_unity_pressure = {
+	value = 0
+	add = { value = ck3ia_relationship_expansion_pressure divide = 4 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 2 }
+	add = { value = ck3ia_diplo_orient divide = 4 }
+	if = { limit = { ck3ia_faction_pressure >= 25 } add = 10 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = 5 }
+	min = 0
+	max = 80
+}
+
+# Cadet coordination pressure: slight extra push for side-branch alignment.
+ck3ia_cadet_coordination_pressure = {
+	value = 0
+	add = { value = ck3ia_house_unity_pressure divide = 2 }
+	add = { value = ck3ia_marriage_seeking_score divide = 3 }
+	add = { value = ck3ia_alliance_seeking_score divide = 3 }
+	if = { limit = { is_at_war = yes } add = -10 }
+	min = 0
+	max = 80
+}
+
+# Iberian struggle bridge pressure: diplomatic/cultural convergence under contest conditions.
+ck3ia_iberian_struggle_bridge_pressure = {
+	value = 0
+	add = { value = ck3ia_iberia_proxy_relevance divide = 2 }
+	add = { value = ck3ia_struggle_cooperation_pressure divide = 2 }
+	add = { value = ck3ia_regional_culture_expansion_pressure divide = 4 }
+	add = { value = ck3ia_cultural_management_pressure divide = 3 }
+	if = { limit = { ck3ia_realm_stability >= 45 } add = 10 }
+	if = { limit = { ck3ia_should_escalate_faction_crisis_response = yes } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Iranian intermezzo balance pressure: legitimacy, religion, and house cohesion balancing.
+ck3ia_iranian_intermezzo_balance_pressure = {
+	value = 0
+	add = { value = ck3ia_iran_proxy_relevance divide = 2 }
+	add = { value = ck3ia_religious_strategy_pressure divide = 2 }
+	add = { value = ck3ia_house_unity_pressure divide = 2 }
+	if = { limit = { ck3ia_realm_stability >= 40 } add = 10 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -20 }
+	min = 0
+	max = 100
+}

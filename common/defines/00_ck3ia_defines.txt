@@ -1,0 +1,7 @@
+﻿# Intelligent AI - tunables (consumed by script_values via define())
+# Kept lightweight to avoid clobbering vanilla NDefines.
+
+NDefines = {
+	# Reserved for future calibrated overrides. Empty by design in v0.1
+	# so we never accidentally cheat or break vanilla balance.
+}

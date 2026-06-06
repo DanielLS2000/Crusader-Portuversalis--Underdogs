@@ -1,0 +1,180 @@
+﻿# Intelligent AI - game rules
+# Option names are globally unique so triggers can use
+# `has_game_rule = <option_name>` directly.
+
+ck3ia_intensity = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_intensity_full = {
+	}
+	ck3ia_intensity_light = {
+	}
+	ck3ia_intensity_off = {
+	}
+	default = ck3ia_intensity_full
+}
+
+ck3ia_debug = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_debug_off = {
+	}
+	ck3ia_debug_on = {
+	}
+	default = ck3ia_debug_off
+}
+
+ck3ia_aggression_bias = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_aggression_balanced = {
+	}
+	ck3ia_aggression_cautious = {
+	}
+	ck3ia_aggression_aggressive = {
+	}
+	default = ck3ia_aggression_balanced
+}
+
+ck3ia_realm_delegation = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_realm_delegation_off = {
+	}
+	ck3ia_realm_delegation_opt_in = {
+	}
+	default = ck3ia_realm_delegation_off
+}
+
+ck3ia_easter_eggs = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_easter_eggs_off = {
+	}
+	ck3ia_easter_eggs_on = {
+	}
+	default = ck3ia_easter_eggs_off
+}
+
+ck3ia_overhaul_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_overhaul_vanilla = {
+	}
+	ck3ia_overhaul_agot_light = {
+	}
+	ck3ia_overhaul_agot_full = {
+	}
+	ck3ia_overhaul_rie_light = {
+	}
+	ck3ia_overhaul_rie_full = {
+	}
+	ck3ia_overhaul_godherja_light = {
+	}
+	ck3ia_overhaul_godherja_full = {
+	}
+	ck3ia_overhaul_ek2_framework = {
+	}
+	ck3ia_overhaul_supernatural_framework = {
+	}
+	ck3ia_overhaul_pod_framework = {
+	}
+	default = ck3ia_overhaul_vanilla
+}
+
+ck3ia_agot_extension_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_agot_extension_off = {
+	}
+	ck3ia_agot_extension_light = {
+	}
+	ck3ia_agot_extension_full = {
+	}
+	default = ck3ia_agot_extension_light
+}
+
+ck3ia_faith_expansion_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_faith_expansion_off = {
+	}
+	ck3ia_faith_expansion_light = {
+	}
+	ck3ia_faith_expansion_full = {
+	}
+	default = ck3ia_faith_expansion_light
+}
+
+ck3ia_domain_expansion_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_domain_expansion_off = {
+	}
+	ck3ia_domain_expansion_light = {
+	}
+	ck3ia_domain_expansion_full = {
+	}
+	default = ck3ia_domain_expansion_light
+}
+
+ck3ia_artifact_valyrian_steel_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_artifact_vs_off = {
+	}
+	ck3ia_artifact_vs_light = {
+	}
+	ck3ia_artifact_vs_full = {
+	}
+	default = ck3ia_artifact_vs_light
+}
+
+ck3ia_artifact_manager_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_artifact_manager_off = {
+	}
+	ck3ia_artifact_manager_light = {
+	}
+	ck3ia_artifact_manager_full = {
+	}
+	default = ck3ia_artifact_manager_light
+}
+
+ck3ia_artifact_trade_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_artifact_trade_off = {
+	}
+	ck3ia_artifact_trade_light = {
+	}
+	ck3ia_artifact_trade_full = {
+	}
+	default = ck3ia_artifact_trade_light
+}
+
+ck3ia_highlander_immortals_profile = {
+	categories = {
+		ck3ia
+	}
+	ck3ia_highlander_off = {
+	}
+	ck3ia_highlander_light = {
+	}
+	ck3ia_highlander_full = {
+	}
+	default = ck3ia_highlander_light
+}

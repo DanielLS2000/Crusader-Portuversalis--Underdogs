@@ -1,0 +1,212 @@
+﻿################################################################
+# Intelligent AI — Succession risk & dynasty values
+################################################################
+
+ck3ia_no_living_heir = {
+	value = 0
+	if = {
+		limit = {
+			NOT = {
+				any_child = {
+					is_alive = yes
+					NOT = { has_trait = bastard }
+				}
+			}
+		}
+		add = 1
+	}
+}
+
+ck3ia_succession_risk = {
+	value = 0
+	if = { limit = { age >= 50 } add = 10 }
+	if = { limit = { age >= 60 } add = 15 }
+	if = { limit = { age >= 70 } add = 25 }
+	if = { limit = { has_trait = ill } add = 20 }
+	if = { limit = { has_trait = pneumonic } add = 25 }
+	if = { limit = { has_trait = cancer } add = 30 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 40 }
+	# Scope safety: guard primary_heir access to prevent unset scope errors for childless rulers.
+	if = {
+		limit = {
+			exists = primary_heir
+			primary_heir = {
+				OR = {
+					is_adult = no
+					has_trait = intellect_bad_3
+					has_trait = inbred
+				}
+			}
+		}
+		add = 25
+	}
+}
+
+# Heir-quality self-assessment (player-visible info).
+# Scope safety: all primary_heir accesses guarded to prevent unset scope errors for childless rulers.
+ck3ia_heir_quality = {
+	value = 0
+	if = {
+		limit = {
+			exists = primary_heir
+			primary_heir = {
+				OR = {
+					diplomacy >= 12
+					martial >= 12
+					stewardship >= 12
+					intrigue >= 12
+					learning >= 12
+				}
+			}
+		}
+		add = 15
+	}
+	if = { limit = { exists = primary_heir primary_heir = { has_trait = intellect_good_3 } } add = 25 }
+	if = { limit = { exists = primary_heir primary_heir = { has_trait = intellect_good_2 } } add = 15 }
+	if = { limit = { exists = primary_heir primary_heir = { has_trait = intellect_bad_3 } } add = -40 }
+	if = { limit = { exists = primary_heir primary_heir = { has_trait = inbred } } add = -25 }
+	if = { limit = { exists = primary_heir primary_heir = { is_adult = yes } } add = 10 }
+}
+
+# Dynasty continuation pressure (selective breeding / marriage urgency proxy).
+ck3ia_dynasty_continuation_pressure = {
+	value = 0
+	add = ck3ia_succession_risk
+	add = ck3ia_marriage_urgency_self
+	add = ck3ia_marriage_urgency_heir
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 35 }
+	if = { limit = { age >= 40 } add = 10 }
+}
+
+# Child development pressure for guardian/ward intelligence weighting.
+ck3ia_child_development_pressure = {
+	value = 0
+	if = {
+		limit = {
+			any_child = {
+				is_alive = yes
+				is_adult = no
+			}
+		}
+		add = 20
+	}
+	if = {
+		limit = {
+			any_child = {
+				is_alive = yes
+				is_adult = no
+				age >= 6
+				age <= 15
+			}
+		}
+		add = 20
+	}
+	if = { limit = { ck3ia_realm_stability < 35 } add = -10 }
+}
+
+# Heir maturity expectation: measures urgency for grooming based on adult-ready heirs.
+ck3ia_heir_maturity_expectation = {
+	value = 0
+	if = { limit = { exists = primary_heir } add = 10 }
+	if = { limit = { exists = primary_heir primary_heir = { is_adult = no } } add = 25 }
+	if = { limit = { exists = primary_heir primary_heir = { age >= 12 age <= 15 } } add = 15 }
+	if = { limit = { exists = primary_heir primary_heir = { age < 8 } } add = 10 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 20 }
+	min = 0
+	max = 100
+}
+
+# Tutor availability proxy: stable, planned realms are more capable of education optimization.
+ck3ia_tutor_availability_score = {
+	value = 0
+	add = { value = ck3ia_planning_horizon divide = 2 }
+	add = { value = ck3ia_realm_stability divide = 2 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = -20 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -15 }
+	min = 0
+	max = 100
+}
+
+# Education path alignment: dynasty goals matched to learning/diplomacy succession posture.
+ck3ia_education_path_alignment = {
+	value = 0
+	add = { value = ck3ia_heir_quality divide = 2 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 3 }
+	add = { value = ck3ia_tutor_availability_score divide = 2 }
+	if = { limit = { ck3ia_realm_stability >= 45 } add = 10 }
+	if = { limit = { ck3ia_succession_risk >= 40 } add = 10 }
+	min = 0
+	max = 120
+}
+
+# Guardian/ward posture pressure.
+# Used for delegation routing and reporting only; direct guardian assignment remains deferred until CK3-valid syntax is proven.
+ck3ia_guardian_ward_pressure = {
+	value = 0
+	add = { value = ck3ia_child_development_pressure divide = 2 }
+	add = { value = ck3ia_heir_maturity_expectation divide = 2 }
+	add = { value = ck3ia_tutor_availability_score divide = 3 }
+	add = { value = ck3ia_education_path_alignment divide = 3 }
+	if = { limit = { exists = primary_heir primary_heir = { is_adult = no age >= 6 age <= 15 } } add = 15 }
+	if = { limit = { ck3ia_realm_stability >= 45 } add = 10 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = -15 }
+	if = { limit = { is_at_war = yes } add = -15 }
+	min = 0
+	max = 120
+}
+
+# Partition risk proxy: succession complexity pressure for non-consolidated dynasties.
+ck3ia_partition_risk_pressure = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 4 }
+	add = { value = ck3ia_dynasty_continuation_pressure divide = 2 }
+	if = { limit = { highest_held_title_tier >= tier_kingdom } add = 15 }
+	if = { limit = { ck3ia_heir_quality < 0 } add = 20 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 25 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = 10 }
+	min = 0
+	max = 120
+}
+
+# Inheritance anomaly pressure: edge-case detector for unstable heir/realm combinations.
+ck3ia_inheritance_anomaly_pressure = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 4 }
+	if = { limit = { exists = primary_heir primary_heir = { is_adult = no } } add = 20 }
+	if = { limit = { exists = primary_heir primary_heir = { has_trait = inbred } } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = 20 }
+	if = { limit = { ck3ia_faction_pressure >= 35 } add = 15 }
+	if = { limit = { ck3ia_partition_risk_pressure >= 60 } add = 20 }
+	min = 0
+	max = 100
+}
+
+# Succession law-change opportunity proxy: when long-horizon and stability permit mitigation.
+ck3ia_succession_law_change_opportunity = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 3 }
+	add = { value = ck3ia_planning_horizon divide = 2 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 50 } add = 20 }
+	if = { limit = { ck3ia_partition_risk_pressure >= 50 } add = 20 }
+	if = { limit = { ck3ia_debt_pressure >= 30 } add = -20 }
+	min = 0
+	max = 100
+}
+
+ck3ia_partition_mitigation_priority = {
+	value = 0
+	add = { value = ck3ia_succession_expansion_pressure divide = 3 }
+	add = { value = ck3ia_partition_risk_pressure divide = 2 }
+	add = { value = ck3ia_inheritance_anomaly_pressure divide = 2 }
+	add = { value = ck3ia_succession_law_change_opportunity divide = 2 }
+	add = { value = ck3ia_education_path_alignment divide = 3 }
+	if = { limit = { ck3ia_no_living_heir = 1 } add = 20 }
+	if = { limit = { exists = primary_heir primary_heir = { is_adult = no } } add = 15 }
+	if = { limit = { is_at_war = yes } add = -30 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -25 }
+	if = { limit = { ck3ia_faction_pressure >= 50 } add = -20 }
+	min = 0
+	max = 140
+}

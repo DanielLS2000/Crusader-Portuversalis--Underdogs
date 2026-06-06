@@ -1,0 +1,191 @@
+﻿################################################################
+# Intelligent AI â€” Artifact decision gates
+# All top-level gates require has_royal_court for DLC safety.
+################################################################
+
+# Base availability: landed AI with Royal Court DLC active.
+ck3ia_can_interact_with_artifacts = {
+	ck3ia_is_landed_ai = yes
+	has_royal_court = yes
+}
+
+# Optional artifact-ecosystem profiles are CK3IA-owned and default off.
+ck3ia_is_artifact_system_active = {
+	ck3ia_can_interact_with_artifacts = yes
+	OR = {
+		has_game_rule = ck3ia_artifact_vs_light
+		has_game_rule = ck3ia_artifact_vs_full
+		has_game_rule = ck3ia_artifact_manager_light
+		has_game_rule = ck3ia_artifact_manager_full
+		has_game_rule = ck3ia_artifact_trade_light
+		has_game_rule = ck3ia_artifact_trade_full
+		has_game_rule = ck3ia_highlander_light
+		has_game_rule = ck3ia_highlander_full
+	}
+}
+
+# Character-level health risk proxy for artifact ambition decisions.
+ck3ia_is_health_fragile_for_artifacts = {
+	OR = {
+		stress_level >= 2
+		age >= 55
+	}
+}
+
+# Artifact strategy should be cautious when health/economy are fragile.
+ck3ia_should_avoid_artifact_risk = {
+	ck3ia_can_interact_with_artifacts = yes
+	OR = {
+		ck3ia_is_health_fragile_for_artifacts = yes
+		ck3ia_debt_pressure >= 30
+		is_at_war = yes
+	}
+}
+
+# Broad desire gate for pursuing artifact power behaviors.
+ck3ia_should_seek_artifact_power = {
+	ck3ia_can_interact_with_artifacts = yes
+	NOT = { ck3ia_should_avoid_artifact_risk = yes }
+	ck3ia_artifact_strategic_value >= 45
+	ck3ia_realm_is_stable = yes
+}
+
+# Conditions under which commissioning a new artifact makes sense.
+ck3ia_should_commission_artifact = {
+	ck3ia_can_interact_with_artifacts = yes
+	NOT = { ck3ia_should_avoid_artifact_risk = yes }
+	ck3ia_artifact_commission_readiness >= 30
+	ck3ia_artifact_strategic_value >= 55
+	NOT = { has_character_flag = ck3ia_recently_commissioned_artifact }
+}
+
+# Strategic commissioning posture for culturally/religiously aligned artifact investments.
+ck3ia_should_commission_strategic_artifact = {
+	ck3ia_should_commission_artifact = yes
+	OR = {
+		ck3ia_artifact_culture_alignment >= 35
+		ck3ia_artifact_religious_alignment >= 35
+	}
+	ck3ia_artifact_personality_fit >= 20
+}
+
+ck3ia_should_convert_artifact_to_soft_power = {
+	ck3ia_can_interact_with_artifacts = yes
+	NOT = { ck3ia_should_avoid_artifact_risk = yes }
+	ck3ia_artifact_soft_power_utility >= 50
+	ck3ia_artifact_hoarding_pressure < 65
+}
+
+ck3ia_should_preserve_artifact_power = {
+	ck3ia_can_interact_with_artifacts = yes
+	ck3ia_artifact_hoarding_pressure >= 55
+	ck3ia_artifact_strategic_value >= 55
+}
+
+# Conditions to initiate artifact theft pressure through intrigue-oriented play.
+ck3ia_should_steal_artifact = {
+	ck3ia_can_interact_with_artifacts = yes
+	is_adult = yes
+	NOT = { ck3ia_should_avoid_artifact_risk = yes }
+	ck3ia_can_change_focus_now = yes
+	ck3ia_artifact_theft_drive >= 30
+	intrigue >= 10
+	is_at_war = no
+	NOT = { any_scheme = { always = yes } }
+	NOT = { has_focus = intrigue_skulduggery_focus }
+}
+
+# Should we orient toward martial focus to pursue artifact-theft wars?
+ck3ia_should_pursue_artifact_theft_war = {
+	ck3ia_can_interact_with_artifacts = yes
+	NOT = { ck3ia_should_avoid_artifact_risk = yes }
+	ck3ia_war_window_open = yes
+	ck3ia_war_declaration_intent >= 25
+	ck3ia_artifact_strategic_value >= 60
+}
+
+ck3ia_should_prioritize_rare_weapon_artifacts = {
+	ck3ia_is_artifact_system_active = yes
+	is_adult = yes
+	NOT = { ck3ia_should_avoid_artifact_risk = yes }
+	ck3ia_can_change_focus_now = yes
+	ck3ia_artifact_rare_weapon_pressure >= 45
+	NOT = { has_focus = martial_strategy_focus }
+	NOT = { has_character_flag = ck3ia_artifact_rare_weapon_cooldown }
+}
+
+ck3ia_should_prioritize_dragon_lore_artifacts = {
+	ck3ia_is_artifact_system_active = yes
+	is_adult = yes
+	is_at_war = no
+	ck3ia_faction_pressure < 35
+	ck3ia_can_change_focus_now = yes
+	ck3ia_artifact_dragon_lore_pressure >= 40
+	NOT = { has_focus = learning_scholarship_focus }
+	NOT = { has_focus = learning_theology_focus }
+	NOT = { has_character_flag = ck3ia_artifact_dragon_lore_cooldown }
+}
+
+ck3ia_should_prioritize_artifact_maintenance = {
+	ck3ia_is_artifact_system_active = yes
+	is_adult = yes
+	is_at_war = no
+	NOT = { ck3ia_should_pause_military_spend = yes }
+	ck3ia_can_change_focus_now = yes
+	OR = {
+		ck3ia_artifact_maintenance_pressure >= 45
+		ck3ia_artifact_upgrade_appetite >= 45
+	}
+	NOT = { has_focus = stewardship_wealth_focus }
+	NOT = { has_focus = stewardship_domain_focus }
+	NOT = { has_character_flag = ck3ia_artifact_maintenance_cooldown }
+}
+
+ck3ia_should_prioritize_artifact_market = {
+	ck3ia_is_artifact_system_active = yes
+	is_adult = yes
+	is_at_war = no
+	ck3ia_debt_pressure < 30
+	ck3ia_can_change_focus_now = yes
+	ck3ia_artifact_market_opportunity >= 45
+	NOT = { has_focus = diplomacy_foreign_affairs_focus }
+	NOT = { has_focus = stewardship_wealth_focus }
+	NOT = { has_character_flag = ck3ia_artifact_market_cooldown }
+}
+
+ck3ia_should_preserve_artifact_liquidity = {
+	ck3ia_is_artifact_system_active = yes
+	is_adult = yes
+	is_at_war = no
+	ck3ia_faction_pressure < 40
+	ck3ia_can_change_focus_now = yes
+	ck3ia_artifact_trade_liquidity_need >= 45
+	NOT = { has_focus = stewardship_wealth_focus }
+	NOT = { has_character_flag = ck3ia_artifact_trade_cooldown }
+}
+
+ck3ia_should_delay_artifact_risk_for_immortal_conflict = {
+	ck3ia_is_artifact_system_active = yes
+	is_adult = yes
+	is_at_war = no
+	ck3ia_can_change_focus_now = yes
+	OR = {
+		ck3ia_artifact_immortal_legacy_pressure >= 45
+		ck3ia_artifact_combat_prize_risk >= 45
+	}
+	NOT = { has_focus = learning_scholarship_focus }
+	NOT = { has_focus = diplomacy_majesty_focus }
+	NOT = { has_character_flag = ck3ia_artifact_immortal_legacy_cooldown }
+}
+
+ck3ia_should_route_artifact_ecosystem_strategy = {
+	OR = {
+		ck3ia_should_preserve_artifact_liquidity = yes
+		ck3ia_should_prioritize_artifact_maintenance = yes
+		ck3ia_should_prioritize_artifact_market = yes
+		ck3ia_should_prioritize_rare_weapon_artifacts = yes
+		ck3ia_should_prioritize_dragon_lore_artifacts = yes
+		ck3ia_should_delay_artifact_risk_for_immortal_conflict = yes
+	}
+}
+

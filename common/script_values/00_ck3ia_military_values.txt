@@ -1,0 +1,159 @@
+﻿################################################################
+# Intelligent AI — Military readiness & threat values
+################################################################
+
+# Crude military strength self-assessment. CK3 exposes max_military_strength.
+ck3ia_military_strength_self = {
+	value = 0
+	add = max_military_strength
+}
+
+# Defensive posture score (higher = should defend, not attack).
+ck3ia_defensive_posture = {
+	value = 0
+	if = { limit = { is_at_war = yes }                         add = 25 }
+	if = { limit = { ck3ia_faction_pressure >= 30 }            add = 20 }
+	if = { limit = { ck3ia_realm_stability < 25 }              add = 20 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss }  add = 25 }
+	if = { limit = { ck3ia_liquidity_months < 6 }              add = 15 }
+}
+
+# Offensive readiness (higher = good time to declare war).
+ck3ia_offensive_readiness = {
+	value = 0
+	add = ck3ia_war_funding_readiness
+	if = { limit = { is_at_war = no }                            add = 10 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss }    add = -25 }
+	if = { limit = { ck3ia_faction_pressure < 15 }               add = 10 }
+	if = { limit = { ck3ia_realm_stability >= 60 }               add = 10 }
+	add = { value = ck3ia_boldness divide = 5 }
+	subtract = ck3ia_defensive_posture
+}
+
+# War confidence: positive means we can pressure, negative means preserve.
+ck3ia_war_confidence = {
+	value = 0
+	add = ck3ia_offensive_readiness
+	subtract = { value = ck3ia_defensive_posture divide = 2 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = -20 }
+	if = { limit = { ck3ia_realm_stability < 30 } add = -15 }
+	if = { limit = { ck3ia_liquidity_months < 4 } add = -15 }
+}
+
+# War declaration intent with explicit debt/cost control.
+ck3ia_war_declaration_intent = {
+	value = 0
+	add = ck3ia_war_confidence
+	add = { value = ck3ia_war_funding_readiness divide = 2 }
+	add = { value = ck3ia_building_requirement_strategy_pressure divide = 6 }
+	if = { limit = { gold < 0 } add = -50 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -30 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -20 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = -25 }
+}
+
+# Tactical wartime support pressure.
+# Routes toward legal military posture while vanilla AI handles contracts and orders.
+ck3ia_mercenary_tactical_need = {
+	value = 0
+	add = { value = ck3ia_defensive_posture divide = 2 }
+	if = { limit = { is_at_war = yes } add = 20 }
+	if = { limit = { ck3ia_war_confidence <= 0 } add = 20 }
+	if = { limit = { ck3ia_war_confidence < -20 } add = 20 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = 10 }
+	if = { limit = { ck3ia_mercenary_affordable < 20 } add = -35 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -35 }
+	min = 0
+	max = 100
+}
+
+# Raid sustainability score (DLC-gated in trigger layer).
+ck3ia_raid_sustainability = {
+	value = 0
+	add = ck3ia_raid_opportunity
+	add = { value = ck3ia_raid_target_value divide = 2 }
+	add = { value = ck3ia_spending_headroom divide = 120 }
+	if = { limit = { is_at_war = yes } add = -40 }
+	if = { limit = { gold < 0 } add = -40 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -25 }
+	if = { limit = { ck3ia_realm_stability < 40 } add = -20 }
+	if = { limit = { ck3ia_overhaul_apex_threat_pressure >= 45 } add = -20 }
+	if = { limit = { ck3ia_overhaul_external_finance_stress >= 50 } add = -20 }
+}
+
+# Raid target value proxy.
+# Higher means the ruler can sustain profitable raids with manageable downside.
+ck3ia_raid_target_value = {
+	value = 0
+	add = ck3ia_raid_opportunity
+	add = { value = ck3ia_war_confidence divide = 2 }
+	add = { value = ck3ia_boldness divide = 5 }
+	if = { limit = { ck3ia_defensive_posture >= 45 } add = -35 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -40 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = -20 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = -20 }
+	min = 0
+	max = 100
+}
+
+# Raid retreat pressure proxy.
+# Higher means we should disengage from raid posture quickly.
+ck3ia_raid_retreat_pressure = {
+	value = 0
+	add = { value = ck3ia_defensive_posture divide = 2 }
+	add = { value = ck3ia_army_regroup_pressure divide = 2 }
+	if = { limit = { ck3ia_raid_sustainability < 20 } add = 35 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = 25 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = 20 }
+	if = { limit = { ck3ia_overhaul_apex_threat_pressure >= 55 } add = 20 }
+	min = 0
+	max = 100
+}
+
+# Automatic troop control safety proxy: higher means avoid risky maneuvers.
+ck3ia_army_control_safety = {
+	value = 0
+	add = ck3ia_defensive_posture
+	if = { limit = { ck3ia_liquidity_months < 6 } add = 20 }
+	if = { limit = { gold < 0 } add = 30 }
+	if = { limit = { ck3ia_faction_pressure >= 30 } add = 15 }
+}
+
+# War-map navigation pressure: higher means push objective-centered movement.
+ck3ia_war_objective_pressure = {
+	value = 0
+	add = ck3ia_war_confidence
+	add = { value = ck3ia_military_staging_building_pressure divide = 4 }
+	add = { value = ck3ia_boldness divide = 6 }
+	if = { limit = { is_at_war = yes } add = 15 }
+	if = { limit = { ck3ia_defensive_posture >= 40 } add = -25 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = -20 }
+	if = { limit = { ck3ia_liquidity_months < 6 } add = -15 }
+	if = { limit = { gold < 0 } add = -20 }
+}
+
+# Army regroup pressure: higher means regroup and avoid overextension.
+ck3ia_army_regroup_pressure = {
+	value = 0
+	add = ck3ia_army_control_safety
+	subtract = { value = ck3ia_military_staging_building_pressure divide = 5 }
+	if = { limit = { is_at_war = yes } add = 15 }
+	if = { limit = { has_character_flag = ck3ia_recent_loss } add = 20 }
+	if = { limit = { ck3ia_realm_stability < 35 } add = 15 }
+	if = { limit = { ck3ia_war_confidence < 0 } add = 20 }
+}
+
+# Asia steppe/khan pressure: opportunistic military posture with strict safety penalties.
+ck3ia_asia_steppe_khan_pressure = {
+	value = 0
+	add = { value = ck3ia_asia_proxy_relevance divide = 2 }
+	add = { value = ck3ia_war_objective_pressure divide = 2 }
+	add = { value = ck3ia_offensive_readiness divide = 2 }
+	add = { value = ck3ia_mercenary_tactical_need divide = 4 }
+	if = { limit = { is_at_war = no } add = 10 }
+	if = { limit = { ck3ia_should_regroup_armies = yes } add = -25 }
+	if = { limit = { ck3ia_should_pause_military_spend = yes } add = -25 }
+	min = 0
+	max = 100
+}

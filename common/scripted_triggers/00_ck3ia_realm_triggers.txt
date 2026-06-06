@@ -1,0 +1,40 @@
+﻿################################################################
+# Intelligent AI — Realm-state triggers
+################################################################
+
+ck3ia_is_in_succession_crisis = {
+	OR = {
+		ck3ia_succession_risk >= 50
+		AND = {
+			age >= 60
+			ck3ia_no_living_heir = 1
+		}
+	}
+}
+
+ck3ia_realm_is_unstable = {
+	OR = {
+		ck3ia_realm_stability < 30
+		ck3ia_faction_pressure >= 30
+		gold < 0
+	}
+}
+
+ck3ia_realm_is_stable = {
+	ck3ia_realm_stability >= 50
+	ck3ia_faction_pressure < 20
+	gold >= 0
+}
+
+ck3ia_economy_is_healthy = {
+	monthly_character_income > 0
+	ck3ia_liquidity_months >= 6
+}
+
+ck3ia_economy_is_distressed = {
+	OR = {
+		monthly_character_income < 0
+		gold < 0
+		ck3ia_liquidity_months < 3
+	}
+}

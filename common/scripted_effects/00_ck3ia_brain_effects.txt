@@ -1,0 +1,1779 @@
+﻿################################################################
+# Intelligent AI — Brain "tick" effect
+# Called on important on_actions for AI rulers. Picks the highest
+# utility legal action currently exposed by CK3IA.
+# All actions are mechanics the player can use too.
+################################################################
+
+ck3ia_route_council_staffing_posture_effect = {
+	if = {
+		limit = {
+			ck3ia_should_harden_regency_scale_posture = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_council_intrigue_task = yes
+			NOT = { has_focus = intrigue_intimidation_focus }
+		}
+		set_focus = intrigue_intimidation_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 160 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_council_military_task = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 160 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_council_domestic_task = yes
+			ck3ia_should_prefer_family_council_staffing = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 160 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_council_development_task = yes
+			ck3ia_should_prefer_hire_council_staffing = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 160 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_council_faith_task = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 150 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_prefer_family_council_staffing = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 160 }
+	}
+	else_if = {
+		limit = {
+			NOT = { ck3ia_should_harden_regency_scale_posture = yes }
+			NOT = { ck3ia_should_prioritize_council_intrigue_task = yes }
+			NOT = { ck3ia_should_prioritize_council_military_task = yes }
+			NOT = { ck3ia_should_prioritize_council_domestic_task = yes }
+			NOT = { ck3ia_should_prioritize_council_development_task = yes }
+			NOT = { ck3ia_should_prioritize_council_faith_task = yes }
+			NOT = { ck3ia_should_prefer_hire_council_staffing = yes }
+			NOT = { ck3ia_should_prefer_family_council_staffing = yes }
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_council_staffing_cooldown days = 140 }
+	}
+}
+
+ck3ia_brain_tick_effect = {
+	ck3ia_init_state_effect = yes
+	change_variable = { name = ck3ia_brain_ticks add = 1 }
+
+	ck3ia_debug_log_intent_effect = yes
+	if = {
+		limit = { has_character_flag = ck3ia_focus_change_cooldown }
+		add_character_flag = { flag = ck3ia_focus_cd_preexisting days = 2 }
+	}
+
+	# Branch 0: execute pending followup intent before generic focus routing.
+	if = {
+		limit = {
+			ck3ia_decision_confidence >= 45
+			has_character_flag = ck3ia_pending_followup_action
+			OR = {
+				AND = {
+					has_character_flag = ck3ia_pending_followup_vassal
+					ck3ia_should_offer_vassalization = yes
+				}
+				AND = {
+					has_character_flag = ck3ia_pending_followup_alliance
+					ck3ia_should_seek_strategic_alliance = yes
+				}
+				AND = {
+					has_character_flag = ck3ia_pending_followup_sway
+					NOT = { has_character_flag = ck3ia_sway_scheme_cooldown }
+				}
+			}
+		}
+		remove_character_flag = ck3ia_action_result_success
+		if = {
+			limit = {
+				has_character_flag = ck3ia_pending_followup_vassal
+				ck3ia_should_offer_vassalization = yes
+			}
+			change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+			ck3ia_attempt_vassal_grant_effect = yes
+			add_character_flag = { flag = ck3ia_diplo_vassal_cooldown days = 180 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = ck3ia_pending_followup_alliance
+				ck3ia_should_seek_strategic_alliance = yes
+			}
+			change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+			ck3ia_attempt_strategic_alliance_effect = yes
+			add_character_flag = { flag = ck3ia_diplo_alliance_cooldown days = 90 }
+		}
+		else_if = {
+			limit = {
+				has_character_flag = ck3ia_pending_followup_sway
+				NOT = { has_character_flag = ck3ia_sway_scheme_cooldown }
+			}
+			change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+			ck3ia_attempt_loyalty_sway_effect = yes
+		}
+
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+			change_variable = { name = ck3ia_followup_actions_executed_total add = 1 }
+			remove_character_flag = ck3ia_pending_followup_action
+			remove_character_flag = ck3ia_pending_followup_alliance
+			remove_character_flag = ck3ia_pending_followup_vassal
+			remove_character_flag = ck3ia_pending_followup_sway
+		}
+	}
+	# Branch 0b: high-confidence direct actions execute before generic focus routing.
+	else_if = {
+		limit = {
+			ck3ia_decision_confidence >= 45
+			ck3ia_should_offer_vassalization = yes
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		ck3ia_attempt_vassal_grant_effect = yes
+		add_character_flag = { flag = ck3ia_diplo_vassal_cooldown days = 180 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch C6 (priority override): reactive faction demand routing must run before generic focus/activity routing.
+	else_if = {
+		limit = {
+			ck3ia_should_handle_faction_demand_pressure = yes
+			ck3ia_is_compassionate_personality = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_faction_focus_cooldown days = 180 }
+	}
+	# Branch H3 (priority override): faction crisis escalation routing.
+	else_if = {
+		limit = {
+			ck3ia_should_handle_faction_demand_pressure = yes
+			NOT = { ck3ia_is_compassionate_personality = yes }
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_faction_focus_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_escalate_faction_crisis_response = yes
+			ck3ia_is_cruel_personality = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = intrigue_intimidation_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = intrigue_intimidation_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_faction_focus_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_escalate_faction_crisis_response = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_faction_focus_cooldown days = 180 }
+	}
+	# Branch 0d: drop stale followup intent when confidence collapses.
+	else_if = {
+		limit = {
+			has_character_flag = ck3ia_pending_followup_action
+			ck3ia_decision_confidence < 35
+		}
+		remove_character_flag = ck3ia_pending_followup_action
+		remove_character_flag = ck3ia_pending_followup_alliance
+		remove_character_flag = ck3ia_pending_followup_vassal
+		remove_character_flag = ck3ia_pending_followup_sway
+	}
+	# Branch 0e: clear orphaned pending action flag with no subtype marker.
+	else_if = {
+		limit = {
+			has_character_flag = ck3ia_pending_followup_action
+			NOT = {
+				OR = {
+					has_character_flag = ck3ia_pending_followup_alliance
+					has_character_flag = ck3ia_pending_followup_vassal
+					has_character_flag = ck3ia_pending_followup_sway
+				}
+			}
+		}
+		remove_character_flag = ck3ia_pending_followup_action
+	}
+	# Branch C5 (priority override): proactive faction dissatisfaction targeting.
+	else_if = {
+		limit = {
+			ck3ia_should_preempt_faction_dissatisfaction = yes
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				opinion = { target = root value <= -30 }
+				NOT = { is_close_or_extended_family_of = root }
+				is_adult = yes
+			}
+			save_scope_as = ck3ia_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_target
+				scope:ck3ia_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+				can_start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_target
+				}
+			}
+			start_scheme = {
+				type = sway
+				target_character = scope:ck3ia_target
+			}
+			add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+			add_character_flag = { flag = ck3ia_faction_focus_cooldown days = 180 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_decision_confidence >= 45
+			ck3ia_should_pursue_marriage_strategy = yes
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		ck3ia_attempt_marriage_alliance_effect = yes
+		add_character_flag = { flag = ck3ia_diplo_marriage_cooldown days = 90 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_decision_confidence >= 45
+			ck3ia_should_seek_strategic_alliance = yes
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		ck3ia_attempt_strategic_alliance_effect = yes
+		add_character_flag = { flag = ck3ia_diplo_alliance_cooldown days = 90 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_decision_confidence >= 45
+			OR = {
+				ck3ia_should_manage_council_player_like = yes
+				ck3ia_should_manage_courtiers_player_like = yes
+			}
+			NOT = { any_scheme = { always = yes } }
+			NOT = { has_character_flag = ck3ia_sway_scheme_cooldown }
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		ck3ia_attempt_loyalty_sway_effect = yes
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+
+	# Branch A: critical economic distress -> stewardship focus.
+	else_if = {
+		limit = {
+			ck3ia_economy_is_distressed = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_wealth_focus }
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_wealth_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch A2: explicit military spend pause under debt/unsafe army control.
+	else_if = {
+		limit = {
+			ck3ia_should_pause_military_spend = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch B: succession crisis -> intrigue or diplomacy depending on cruelty.
+	else_if = {
+		limit = {
+			ck3ia_is_in_succession_crisis = yes
+			is_adult = yes
+			ck3ia_is_cruel_personality = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = intrigue_skulduggery_focus }
+		}
+		set_focus = intrigue_skulduggery_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_pending_followup_action days = 240 }
+		add_character_flag = { flag = ck3ia_pending_followup_vassal days = 240 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_is_in_succession_crisis = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_pending_followup_action days = 240 }
+		add_character_flag = { flag = ck3ia_pending_followup_alliance days = 240 }
+	}
+	# Branch C: faction pressure high -> diplomacy/family or skulduggery.
+	else_if = {
+		limit = {
+			ck3ia_faction_pressure >= 30
+			is_adult = yes
+			ck3ia_is_compassionate_personality = yes
+			NOT = { ck3ia_should_manage_council_player_like = yes }
+			NOT = { ck3ia_should_manage_courtiers_player_like = yes }
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_pending_followup_action days = 240 }
+		add_character_flag = { flag = ck3ia_pending_followup_sway days = 240 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_faction_pressure >= 30
+			is_adult = yes
+			ck3ia_is_cruel_personality = yes
+			NOT = { ck3ia_should_manage_council_player_like = yes }
+			NOT = { ck3ia_should_manage_courtiers_player_like = yes }
+			NOT = { ck3ia_should_manage_prisoners_player_like = yes }
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = intrigue_intimidation_focus }
+		}
+		set_focus = intrigue_intimidation_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_pending_followup_action days = 240 }
+		add_character_flag = { flag = ck3ia_pending_followup_sway days = 240 }
+	}
+	# Branch C2: player-like council stabilization under internal stress.
+	# Gated by ck3ia_faction_focus_cooldown to defer governance when faction intervention
+	# (C5/C6/H3) recently occurred. Preserves intervention priority over general governance routing.
+	else_if = {
+		limit = {
+			ck3ia_should_manage_council_player_like = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+		}
+		ck3ia_route_council_staffing_posture_effect = yes
+	}
+	# Branch C3: player-like prisoner control posture for intimidation windows.
+	# Gated by ck3ia_faction_focus_cooldown so C6/H3 crisis routing keeps priority.
+	else_if = {
+		limit = {
+			ck3ia_should_manage_prisoners_player_like = yes
+			ck3ia_is_cruel_personality = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = intrigue_intimidation_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = intrigue_intimidation_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch C4: player-like courtier relationship maintenance.
+	else_if = {
+		limit = {
+			ck3ia_should_manage_courtiers_player_like = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_pending_followup_action days = 240 }
+		add_character_flag = { flag = ck3ia_pending_followup_sway days = 240 }
+	}
+	# Branch D: war window open + bold -> martial focus.
+	else_if = {
+		limit = {
+			ck3ia_should_declare_war_intelligently = yes
+			ck3ia_is_bold_personality = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch D1: raid abort posture -> disengage and recover economy.
+	else_if = {
+		limit = {
+			ck3ia_should_abort_raid_posture = yes
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 120 }
+		add_character_flag = { flag = ck3ia_raid_abort_cooldown days = 120 }
+	}
+	# Branch D2: raid opportunity branch (debt-safe and DLC-gated).
+	else_if = {
+		limit = {
+			ck3ia_should_raid_intelligently = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { ck3ia_should_abort_raid_posture = yes }
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch D3: artifact theft war — orient to martial when a worthy relic is claimable.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_artifact_theft_war = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch E: zealous + stable -> learning theology.
+	else_if = {
+		limit = {
+			ck3ia_is_zealous_personality = yes
+			ck3ia_realm_is_stable = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch F: murder scheme only when long-term risk is acceptable.
+	else_if = {
+		limit = { ck3ia_should_run_murder_scheme = yes }
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		random_relation = {
+			type = rival
+			limit = {
+				is_alive = yes
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			save_scope_as = ck3ia_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_target
+				scope:ck3ia_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+				can_start_scheme = {
+					type = murder
+					target_character = scope:ck3ia_target
+				}
+			}
+			start_scheme = {
+				type = murder
+				target_character = scope:ck3ia_target
+			}
+			add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch F2: romance scheme for relationship and lineage play.
+	else_if = {
+		limit = { ck3ia_should_run_romance_scheme = yes }
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		random_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_married = no
+				can_marry_trigger = yes
+				fertility >= 0.20
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			save_scope_as = ck3ia_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_target
+				scope:ck3ia_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+			}
+			if = {
+				limit = {
+					can_start_scheme = {
+						type = courting
+						target_character = scope:ck3ia_target
+					}
+				}
+				start_scheme = {
+					type = courting
+					target_character = scope:ck3ia_target
+				}
+				add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+				change_variable = { name = ck3ia_actions_executed_total add = 1 }
+				change_variable = { name = ck3ia_actions_success_total add = 1 }
+			}
+			else_if = {
+				limit = {
+					can_start_scheme = {
+						type = sway
+						target_character = scope:ck3ia_target
+					}
+				}
+				start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_target
+				}
+				add_character_flag = { flag = ck3ia_sway_scheme_cooldown days = 120 }
+				add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+				change_variable = { name = ck3ia_actions_executed_total add = 1 }
+				change_variable = { name = ck3ia_actions_success_total add = 1 }
+			}
+		}
+	}
+	# Branch F3: sway scheme for player-like vassal relation management.
+	else_if = {
+		limit = { ck3ia_should_run_sway_scheme = yes }
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				opinion = { target = root value <= 19 }
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			save_scope_as = ck3ia_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_target
+				scope:ck3ia_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+				can_start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_target
+				}
+			}
+			start_scheme = {
+				type = sway
+				target_character = scope:ck3ia_target
+			}
+			add_character_flag = { flag = ck3ia_sway_scheme_cooldown days = 120 }
+			add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch G: at-war regroup stance -> authority focus to avoid map overextension.
+	else_if = {
+		limit = {
+			ck3ia_should_regroup_armies = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch G2: at-war objective stance -> strategy focus to pressure war targets.
+	else_if = {
+		limit = {
+			ck3ia_should_press_war_objective = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch G3: at-war and strained -> martial fallback while vanilla AI handles mercenary contracts.
+	else_if = {
+		limit = {
+			ck3ia_should_hire_mercs = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch G3b: faith-war support posture.
+	else_if = {
+		limit = {
+			ck3ia_should_prepare_holy_order_support = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 150 }
+		add_character_flag = { flag = ck3ia_holy_order_support_cooldown days = 180 }
+	}
+	# Branch G4: dynasty continuity and child guidance pressure.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_dynasty_continuity = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch G5: holy-site and travel strategic orientation.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_holy_sites_and_travel = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch G5b: reformation and great-holy-war advisory preparation.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_reformation_drive = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_reformation_drive_cooldown days = 365 }
+	}
+	# Branch G6: culture/religion strategy management.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_culture_religion = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		if = {
+			limit = { ck3ia_faith_head_overlay_pressure >= 35 }
+			add_character_flag = { flag = ck3ia_faith_head_overlay_cooldown days = 365 }
+		}
+	}
+	# Branch G6b: explicit building-development opportunism execution.
+	# Uses ROI + domain-edge gates to prefer concentrated growth windows.
+	else_if = {
+		limit = {
+			ck3ia_should_execute_building_development_opportunism = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 300 }
+	}
+	# Branch G7: manor/admin/building pressure branch.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_admin_manor_building = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_character_flag = ck3ia_dev_opportunism_cooldown }
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+	# Branch G7b: maritime/pirate infrastructure pressure for AGOT-style playsets.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_maritime_infrastructure = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+	# Branch G8: player-like realm project management (decisions/build-up cadence).
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_realm_projects = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_character_flag = ck3ia_dev_opportunism_cooldown }
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+	# Branch G9a: tournament drive — brave/bold characters seek martial tournament participation.
+	# Fires at peace to complement wartime D branches; routes to martial_strategy_focus.
+	# Independent per-activity cooldown (365d) allows annual tournament-seeking cadence.
+	# Ordered before generic G9 so personality signal takes priority over generic activity pressure.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_tournament_activity = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_tournament_cooldown days = 365 }
+	}
+	# Branch G9b: pilgrimage drive — high-piety characters seek holy-site devotional travel.
+	# Note: zealous characters handled by Branch E (zealous + stable → theology_focus earlier).
+	# G9b targets piety_level >= 3 population; stability guard matches Branch E intent to avoid
+	# bypassing the zealous-routing stability floor via the appetite path.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_pilgrimage_activity = yes
+			ck3ia_realm_is_stable = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_pilgrimage_cooldown days = 365 }
+	}
+	# Branch G9c: travel/curiosity drive — curious characters pursue exploratory scholarly travel.
+	# DLC-gated by ck3ia_dlc_tours_relevant (travel opportunity proxy); routes to scholarship.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_adventure_travel = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_travel_cooldown days = 180 }
+	}
+	# Branch G9d: feast/social drive — gregarious/generous characters engage court social activities.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_feast_activity = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_feast_cooldown days = 180 }
+	}
+	# Branch G9: generic fallback for activity intent when G9a-G9d do not match.
+	# Excludes fresh activity cooldowns to reduce focus churn.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_activities_player_like = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+			NOT = { has_character_flag = ck3ia_activity_tournament_cooldown }
+			NOT = { has_character_flag = ck3ia_activity_pilgrimage_cooldown }
+			NOT = { has_character_flag = ck3ia_activity_travel_cooldown }
+			NOT = { has_character_flag = ck3ia_activity_feast_cooldown }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Branch H1: steal artifact scheme — high intrigue characters target worthy neighbors.
+	else_if = {
+		limit = {
+			ck3ia_should_steal_artifact = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { ck3ia_should_convert_artifact_to_soft_power = yes }
+			NOT = { ck3ia_should_pursue_artifact_theft_war = yes }
+			NOT = { has_focus = intrigue_skulduggery_focus }
+			NOT = { has_character_flag = ck3ia_recently_tried_artifact_steal }
+		}
+		ck3ia_artifact_strategy_effect = yes
+		add_character_flag = { flag = ck3ia_recently_tried_artifact_steal days = 365 }
+	}
+	# Branch H2: commission artifact — shift focus to stewardship when we can afford it.
+	else_if = {
+		limit = {
+			ck3ia_should_commission_artifact = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_domain_focus }
+			NOT = { has_focus = stewardship_wealth_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_recently_commissioned_artifact days = 730 }
+	}
+	# Branch I: vassal-taking for cruel, strong rulers (stability-gated).
+	else_if = {
+		limit = {
+			ck3ia_should_offer_vassalization = yes
+			ck3ia_decision_confidence >= 35
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_vassal_grant_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_vassal_cooldown days = 180 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch J: strategic alliance-seeking for threatened or isolated rulers.
+	else_if = {
+		limit = {
+			ck3ia_should_seek_strategic_alliance = yes
+			ck3ia_decision_confidence >= 35
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_strategic_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_alliance_cooldown days = 90 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch K: marriage alliance-seeking for compassionate or zealous rulers.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_marriage_strategy = yes
+			ck3ia_decision_confidence >= 35
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_marriage_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_marriage_cooldown days = 60 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch H4: culture hybridization strategy for multi-culture realm rulers.
+	# Routes toward learning/theology to pursue cultural convergence and hybridization opportunities.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_hybridization_strategy = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+			NOT = { has_focus = learning_theology_focus }
+		}
+		if = {
+			limit = { has_trait = zealous }
+			set_focus = learning_theology_focus
+		}
+		else = {
+			set_focus = learning_scholarship_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_hybridization_focus_cooldown days = 365 }
+	}
+	# Branch H5: schism opportunity strategy for high-piety/zealous rulers.
+	# Routes toward theology focus when religious expansion opportunities are favorable.
+	else_if = {
+		limit = {
+			ck3ia_should_pursue_schism_strategy = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_schism_focus_cooldown days = 365 }
+	}
+	# Branch H6: struggle containment posture.
+	# When escalation is high, hold realm together and avoid further spread of instability.
+	else_if = {
+		limit = {
+			ck3ia_should_enter_struggle_containment_mode = yes
+			NOT = { has_character_flag = ck3ia_struggle_resolution_cooldown }
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_struggle_resolution_cooldown days = 180 }
+	}
+	# Branch H7: struggle cooperation posture.
+	# Uses one legal alliance proxy action to build cooperative momentum.
+	else_if = {
+		limit = {
+			ck3ia_should_coordinate_struggle_cooperation = yes
+			ck3ia_decision_confidence >= 35
+			NOT = { has_character_flag = ck3ia_diplo_alliance_cooldown }
+			NOT = { has_character_flag = ck3ia_struggle_cooperation_cooldown }
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_strategic_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_alliance_cooldown days = 90 }
+		add_character_flag = { flag = ck3ia_struggle_cooperation_cooldown days = 120 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch H8: struggle resolution posture.
+	# Push toward scholarship/theology coordination while keeping actions legal and bounded.
+	else_if = {
+		limit = {
+			ck3ia_should_push_struggle_resolution = yes
+			NOT = { has_character_flag = ck3ia_struggle_resolution_cooldown }
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+			NOT = { has_focus = learning_theology_focus }
+		}
+		if = {
+			limit = { ck3ia_religious_strategy_pressure >= ck3ia_cultural_management_pressure }
+			set_focus = learning_theology_focus
+		}
+		else = {
+			set_focus = learning_scholarship_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_struggle_resolution_cooldown days = 365 }
+	}
+	# Branch H9: light house/cadet cooperation.
+	# Slightly increase family-house alignment without overpowering core diplomacy branches.
+	else_if = {
+		limit = {
+			ck3ia_should_prioritize_house_cadet_cooperation = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_house_cadet_cooperation_cooldown days = 240 }
+	}
+	# Branch H9b: child education strategy routing.
+	# Prioritize learning/family posture during active heir development windows.
+	else_if = {
+		limit = {
+			ck3ia_should_route_child_education_strategy = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_child_education_cooldown days = 240 }
+	}
+	# Branch H9c: succession edge-case mitigation.
+	# Enter a stability/legitimacy posture when partition and anomaly pressure spike.
+	else_if = {
+		limit = {
+			ck3ia_should_route_succession_edge_case_mitigation = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_succession_edge_cooldown days = 300 }
+	}
+	# Branch H10: Iberian struggle bridge routing.
+	# Prefer diplomacy/foreign posture under guarded regional pressure.
+	else_if = {
+		limit = {
+			ck3ia_should_route_iberian_struggle_bridge = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_foreign_affairs_focus }
+		}
+		set_focus = diplomacy_foreign_affairs_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_iberia_struggle_cooldown days = 240 }
+	}
+	# Branch H11: Iranian intermezzo balancing routing.
+	# Route to learning posture for legitimacy/cultural-religious balancing when stable.
+	else_if = {
+		limit = {
+			ck3ia_should_route_iranian_intermezzo_balance = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		if = {
+			limit = { ck3ia_religious_strategy_pressure >= ck3ia_cultural_management_pressure }
+			set_focus = learning_theology_focus
+		}
+		else = {
+			set_focus = learning_scholarship_focus
+		}
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_iran_intermezzo_cooldown days = 300 }
+	}
+	# Branch H12: Asia steppe/khan pressure routing.
+	# Use martial authority posture only when safety gates allow expansion pressure.
+	else_if = {
+		limit = {
+			ck3ia_should_route_asia_steppe_khan_pressure = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_asia_steppe_khan_cooldown days = 240 }
+	}
+	# Branch H12a: fantasy-overhaul apex-threat caution routing.
+	# Treat apex-threat pressure as a defensive military posture request.
+	else_if = {
+		limit = {
+			ck3ia_mod_should_route_overhaul_apex_caution = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+			NOT = { has_character_flag = ck3ia_overhaul_apex_caution_cooldown }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 150 }
+		add_character_flag = { flag = ck3ia_overhaul_apex_caution_cooldown days = 180 }
+	}
+	# Branch H12b: fantasy-overhaul finance recovery routing.
+	# Shift to economic stabilization when liquidity stress rises.
+	else_if = {
+		limit = {
+			ck3ia_mod_should_route_overhaul_finance_recovery = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_wealth_focus }
+			NOT = { has_character_flag = ck3ia_overhaul_finance_recovery_cooldown }
+		}
+		set_focus = stewardship_wealth_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 150 }
+		add_character_flag = { flag = ck3ia_overhaul_finance_recovery_cooldown days = 180 }
+	}
+	# Branch H12c: fantasy-overhaul war-containment routing.
+	# Suppress expansion behavior and favor legitimacy/stabilization posture.
+	else_if = {
+		limit = {
+			ck3ia_mod_should_route_overhaul_war_containment = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+			NOT = { has_character_flag = ck3ia_agot_war_containment_cooldown }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_agot_war_containment_cooldown days = 240 }
+	}
+	# Branch H12d: fantasy-overhaul succession containment routing.
+	# Prioritize orderly succession and legitimacy during fragile inheritance windows.
+	else_if = {
+		limit = {
+			ck3ia_mod_should_route_overhaul_succession_containment = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+			NOT = { has_character_flag = ck3ia_agot_succession_cooldown }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_agot_succession_cooldown days = 300 }
+	}
+	# Branch H12e: fantasy-overhaul dynasty-feud consolidation routing.
+	# Favor family consolidation under feud pressure to reduce civil volatility.
+	else_if = {
+		limit = {
+			ck3ia_mod_should_route_overhaul_dynasty_consolidation = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+			NOT = { has_character_flag = ck3ia_agot_dynasty_cooldown }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_agot_dynasty_cooldown days = 240 }
+	}
+	# Branch H12f: fantasy-overhaul intrigue-restraint routing.
+	# When backlash risk is high, de-escalate intrigue posture and favor planning.
+	else_if = {
+		limit = {
+			ck3ia_mod_should_route_overhaul_intrigue_restraint = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+			NOT = { has_character_flag = ck3ia_agot_intrigue_restraint_cooldown }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_agot_intrigue_restraint_cooldown days = 180 }
+	}
+	# Branch H13: strategic artifact value routing.
+	# Runs artifact strategy only when strategic value and risk controls are both favorable.
+	else_if = {
+		limit = {
+			ck3ia_should_route_artifact_strategic_value = yes
+		}
+		if = {
+			limit = { ck3ia_should_route_artifact_ecosystem_strategy = yes }
+			ck3ia_artifact_ecosystem_strategy_effect = yes
+		}
+		else = {
+			ck3ia_artifact_strategy_effect = yes
+		}
+		add_character_flag = { flag = ck3ia_artifact_strategy_cooldown days = 180 }
+	}
+	# Branch J2: strategic marriage-depth execution.
+	# Uses one legal marriage effect when long-term dynasty+alliance payoff is positive.
+	else_if = {
+		limit = {
+			ck3ia_should_route_marriage_depth_strategy = yes
+			ck3ia_decision_confidence >= 35
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_marriage_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_marriage_cooldown days = 120 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	# Branch J3: concubine proxy posture.
+	# Fallback route when marriage-depth score is weak; uses intrigue posture only.
+	else_if = {
+		limit = {
+			ck3ia_should_route_concubine_proxy_strategy = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = intrigue_skulduggery_focus }
+		}
+		set_focus = intrigue_skulduggery_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_concubine_proxy_cooldown days = 240 }
+	}
+	# Branch L: low confidence -> stability-first fallback.
+	else_if = {
+		limit = {
+			ck3ia_decision_confidence < 35
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	# Default: alliance hunger -> diplomacy/foreign focus.
+	else_if = {
+		limit = {
+			ck3ia_should_seek_alliance = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_foreign_affairs_focus }
+		}
+		set_focus = diplomacy_foreign_affairs_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+
+	if = {
+		limit = {
+			NOT = { has_character_flag = ck3ia_focus_cd_preexisting }
+			has_character_flag = ck3ia_focus_change_cooldown
+		}
+		change_variable = { name = ck3ia_focus_changes_total add = 1 }
+	}
+	remove_character_flag = ck3ia_focus_cd_preexisting
+	ck3ia_debug_log_outcome_effect = yes
+}
+
+# Selective module tick for delegated players when compatibility full takeover is off.
+# Keeps current broad takeover available while letting players gate specific automation slices.
+ck3ia_delegated_player_tick_effect = {
+	if = {
+		limit = {
+			ck3ia_has_delegation_culture_task_module = yes
+			ck3ia_should_prioritize_culture_religion = yes
+			NOT = { has_character_flag = ck3ia_culture_task_assignment_cooldown }
+			exists = capital_county
+			capital_county = {
+				culture != root.culture
+				NOT = { is_target_of_council_task = task_promote_culture }
+			}
+			exists = cp:councillor_steward
+			NOT = {
+				cp:councillor_steward = {
+					is_performing_council_task = task_promote_culture
+					councillor_task_target = root.capital_county
+				}
+			}
+			cp:councillor_steward = {
+				is_council_task_valid = {
+					task_type = task_promote_culture
+					target = root.capital_county
+				}
+			}
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		cp:councillor_steward = {
+			set_council_task = {
+				task_type = task_promote_culture
+				target = root.capital_county
+			}
+		}
+		add_character_flag = { flag = ck3ia_culture_task_assignment_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+		change_variable = { name = ck3ia_actions_executed_total add = 1 }
+		change_variable = { name = ck3ia_actions_success_total add = 1 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_religion_task_module = yes
+			ck3ia_should_prioritize_culture_religion = yes
+			NOT = { has_character_flag = ck3ia_religion_task_assignment_cooldown }
+			exists = capital_county
+			capital_county = {
+				faith != root.faith
+				NOT = { is_target_of_council_task = task_conversion }
+			}
+			exists = cp:councillor_court_chaplain
+			NOT = {
+				cp:councillor_court_chaplain = {
+					is_performing_council_task = task_conversion
+					councillor_task_target = root.capital_county
+				}
+			}
+			cp:councillor_court_chaplain = {
+				is_council_task_valid = {
+					task_type = task_conversion
+					target = root.capital_county
+				}
+			}
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		cp:councillor_court_chaplain = {
+			set_council_task = {
+				task_type = task_conversion
+				target = root.capital_county
+			}
+		}
+		add_character_flag = { flag = ck3ia_religion_task_assignment_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+		change_variable = { name = ck3ia_actions_executed_total add = 1 }
+		change_variable = { name = ck3ia_actions_success_total add = 1 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_council_module = yes
+			OR = {
+				ck3ia_should_manage_council_player_like = yes
+				ck3ia_should_review_council_staffing = yes
+			}
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+		}
+		ck3ia_route_council_staffing_posture_effect = yes
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_diplomacy_module = yes
+			ck3ia_should_run_romance_scheme = yes
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		random_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_married = no
+				can_marry_trigger = yes
+				fertility >= 0.20
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			save_scope_as = ck3ia_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_target
+				scope:ck3ia_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+			}
+			if = {
+				limit = {
+					can_start_scheme = {
+						type = courting
+						target_character = scope:ck3ia_target
+					}
+				}
+				start_scheme = {
+					type = courting
+					target_character = scope:ck3ia_target
+				}
+				add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+				change_variable = { name = ck3ia_actions_executed_total add = 1 }
+				change_variable = { name = ck3ia_actions_success_total add = 1 }
+			}
+			else_if = {
+				limit = {
+					can_start_scheme = {
+						type = sway
+						target_character = scope:ck3ia_target
+					}
+				}
+				start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_target
+				}
+				add_character_flag = { flag = ck3ia_sway_scheme_cooldown days = 120 }
+				add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+				change_variable = { name = ck3ia_actions_executed_total add = 1 }
+				change_variable = { name = ck3ia_actions_success_total add = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_diplomacy_module = yes
+			ck3ia_should_run_sway_scheme = yes
+		}
+		remove_character_flag = ck3ia_action_result_success
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				opinion = { target = root value <= 19 }
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			save_scope_as = ck3ia_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_target
+				scope:ck3ia_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+				can_start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_target
+				}
+			}
+			start_scheme = {
+				type = sway
+				target_character = scope:ck3ia_target
+			}
+			add_character_flag = { flag = ck3ia_sway_scheme_cooldown days = 120 }
+			add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_diplomacy_module = yes
+			ck3ia_should_offer_vassalization = yes
+			ck3ia_decision_confidence >= 35
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_vassal_grant_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_vassal_cooldown days = 180 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_diplomacy_module = yes
+			ck3ia_should_seek_strategic_alliance = yes
+			ck3ia_decision_confidence >= 35
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_strategic_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_alliance_cooldown days = 90 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_diplomacy_module = yes
+			ck3ia_should_pursue_marriage_strategy = yes
+			ck3ia_decision_confidence >= 35
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_marriage_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_marriage_cooldown days = 60 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_diplomacy_module = yes
+			ck3ia_should_route_marriage_depth_strategy = yes
+			ck3ia_decision_confidence >= 35
+		}
+		remove_character_flag = ck3ia_action_result_success
+		ck3ia_attempt_marriage_alliance_effect = yes
+		change_variable = { name = ck3ia_actions_attempted_total add = 1 }
+		add_character_flag = { flag = ck3ia_diplo_marriage_cooldown days = 120 }
+		if = {
+			limit = { has_character_flag = ck3ia_action_result_success }
+			change_variable = { name = ck3ia_actions_executed_total add = 1 }
+			change_variable = { name = ck3ia_actions_success_total add = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_family_module = yes
+			ck3ia_should_manage_courtiers_player_like = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+			NOT = { has_character_flag = ck3ia_faction_focus_cooldown }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_pending_followup_action days = 240 }
+		add_character_flag = { flag = ck3ia_pending_followup_sway days = 240 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_declare_war_intelligently = yes
+			ck3ia_is_bold_personality = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_abort_raid_posture = yes
+			NOT = { ck3ia_should_handle_faction_demand_pressure = yes }
+			NOT = { ck3ia_should_escalate_faction_crisis_response = yes }
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 120 }
+		add_character_flag = { flag = ck3ia_raid_abort_cooldown days = 120 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_raid_intelligently = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { ck3ia_should_abort_raid_posture = yes }
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_pursue_artifact_theft_war = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_regroup_armies = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_press_war_objective = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_hire_mercs = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_war_module = yes
+			ck3ia_should_prepare_holy_order_support = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 150 }
+		add_character_flag = { flag = ck3ia_holy_order_support_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_family_module = yes
+			ck3ia_should_prioritize_dynasty_continuity = yes
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_build_module = yes
+			ck3ia_should_prioritize_realm_projects = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_character_flag = ck3ia_dev_opportunism_cooldown }
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_activity_module = yes
+			ck3ia_should_pursue_tournament_activity = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_strategy_focus }
+		}
+		set_focus = martial_strategy_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_tournament_cooldown days = 365 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_activity_module = yes
+			ck3ia_should_pursue_pilgrimage_activity = yes
+			ck3ia_realm_is_stable = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_pilgrimage_cooldown days = 365 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_activity_module = yes
+			ck3ia_should_pursue_adventure_travel = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_travel_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_activity_module = yes
+			ck3ia_should_pursue_feast_activity = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_activity_feast_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_activity_module = yes
+			ck3ia_should_prioritize_activities_player_like = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_theology_focus }
+			NOT = { has_character_flag = ck3ia_activity_tournament_cooldown }
+			NOT = { has_character_flag = ck3ia_activity_pilgrimage_cooldown }
+			NOT = { has_character_flag = ck3ia_activity_travel_cooldown }
+			NOT = { has_character_flag = ck3ia_activity_feast_cooldown }
+		}
+		set_focus = learning_theology_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_family_module = yes
+			ck3ia_should_prioritize_house_cadet_cooperation = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_family_focus }
+		}
+		set_focus = diplomacy_family_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_house_cadet_cooperation_cooldown days = 240 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_family_module = yes
+			ck3ia_should_route_child_education_strategy = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = learning_scholarship_focus }
+		}
+		set_focus = learning_scholarship_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_child_education_cooldown days = 240 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_family_module = yes
+			ck3ia_should_route_succession_edge_case_mitigation = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_succession_edge_cooldown days = 300 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_has_delegation_build_module = yes
+		}
+		ck3ia_infrastructure_tick_effect = yes
+	}
+}
+
+# Lightweight infrastructure tick used by delegated build-module routing.
+ck3ia_infrastructure_tick_effect = {
+	if = {
+		limit = {
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			ck3ia_should_execute_building_development_opportunism = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 120 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+	else_if = {
+		limit = {
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			ck3ia_should_prioritize_admin_manor_building = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 120 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+	else_if = {
+		limit = {
+			is_adult = yes
+			ck3ia_can_change_focus_now = yes
+			ck3ia_should_prioritize_maritime_infrastructure = yes
+			NOT = { has_focus = stewardship_domain_focus }
+		}
+		set_focus = stewardship_domain_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 120 }
+		add_character_flag = { flag = ck3ia_dev_opportunism_cooldown days = 240 }
+	}
+}

@@ -1,0 +1,100 @@
+﻿################################################################
+# Intelligent AI — Personality scoring values
+# Pure evaluations. Consumed by triggers and effects.
+# All inputs are LEGAL (visible to a human player about themselves).
+################################################################
+
+# Boldness axis: -100 (timid) .. +100 (reckless). 0 = balanced.
+ck3ia_boldness = {
+	value = 0
+	if = { limit = { has_trait = brave }      add = 30 }
+	if = { limit = { has_trait = craven }     add = -45 }
+	if = { limit = { has_trait = ambitious }  add = 15 }
+	if = { limit = { has_trait = content }    add = -10 }
+	if = { limit = { has_trait = wrathful }   add = 10 }
+	if = { limit = { has_trait = patient }    add = -10 }
+	if = { limit = { has_trait = impatient }  add = 15 }
+	if = { limit = { has_trait = paranoid }   add = -10 }
+	if = { limit = { martial >= 14 }          add = 10 }
+	if = { limit = { martial >= 18 }          add = 10 }
+	if = { limit = { stress_level >= 2 }      add = -10 }
+	if = { limit = { stress_level >= 3 }      add = -10 }
+	if = { limit = { has_game_rule = ck3ia_aggression_aggressive } add = 15 }
+	if = { limit = { has_game_rule = ck3ia_aggression_cautious }   add = -15 }
+}
+
+# Greed axis: financial / opportunistic gain weighting.
+ck3ia_greed = {
+	value = 0
+	if = { limit = { has_trait = greedy }     add = 30 }
+	if = { limit = { has_trait = generous }   add = -30 }
+	if = { limit = { has_trait = ambitious }  add = 10 }
+	if = { limit = { has_trait = lazy }       add = -10 }
+	if = { limit = { stewardship >= 14 }      add = 5 }
+	if = { limit = { stewardship >= 18 }      add = 10 }
+}
+
+# Cruelty axis: tolerance for tyranny, dread, executions, schemes-of-violence.
+ck3ia_cruelty = {
+	value = 0
+	if = { limit = { has_trait = sadistic }        add = 35 }
+	if = { limit = { has_trait = callous }         add = 15 }
+	if = { limit = { has_trait = compassionate }   add = -35 }
+	if = { limit = { has_trait = just }            add = -15 }
+	if = { limit = { has_trait = arbitrary }       add = 10 }
+	if = { limit = { has_trait = vengeful }        add = 15 }
+	if = { limit = { has_trait = forgiving }       add = -15 }
+	if = { limit = { has_trait = paranoid }        add = 10 }
+	if = { limit = { has_trait = wrathful }        add = 10 }
+}
+
+# Zeal axis: religion-driven vs cynical.
+ck3ia_zeal = {
+	value = 0
+	if = { limit = { has_trait = zealous }    add = 35 }
+	if = { limit = { has_trait = cynical }    add = -35 }
+	if = { limit = { piety_level >= 2 }       add = 5 }
+	if = { limit = { piety_level >= 4 }       add = 10 }
+	if = { limit = { learning >= 14 }         add = 5 }
+}
+
+# Diplomacy axis: alliance / negotiation orientation.
+ck3ia_diplo_orient = {
+	value = 0
+	if = { limit = { has_trait = gregarious }     add = 15 }
+	if = { limit = { has_trait = shy }            add = -10 }
+	if = { limit = { has_trait = honest }         add = 5 }
+	if = { limit = { has_trait = deceitful }      add = 10 }
+	if = { limit = { has_trait = trusting }       add = 10 }
+	if = { limit = { has_trait = paranoid }       add = -15 }
+	if = { limit = { diplomacy >= 14 }            add = 10 }
+	if = { limit = { diplomacy >= 18 }            add = 10 }
+}
+
+# Patience axis: long-term vs short-term planning bias.
+ck3ia_patience = {
+	value = 0
+	if = { limit = { has_trait = patient }    add = 25 }
+	if = { limit = { has_trait = impatient }  add = -25 }
+	if = { limit = { has_trait = lazy }       add = -10 }
+	if = { limit = { has_trait = diligent }   add = 15 }
+	if = { limit = { learning >= 14 }         add = 10 }
+}
+
+# Composite: planning_horizon used by long-term controllers.
+ck3ia_planning_horizon = {
+	value = 0
+	add = ck3ia_patience
+	add = { value = ck3ia_greed multiply = 0.2 }
+	subtract = { value = ck3ia_boldness multiply = 0.2 }
+	if = { limit = { stress_level >= 3 } add = -25 }
+}
+
+# Stress weight: how much current stress should suppress risky actions.
+ck3ia_stress_pressure = {
+	value = 0
+	if = { limit = { stress_level >= 1 } add = 15 }
+	if = { limit = { stress_level >= 2 } add = 25 }
+	if = { limit = { stress_level >= 3 } add = 40 }
+	if = { limit = { has_trait = depressed_1 } add = 10 }
+}

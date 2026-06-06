@@ -1,0 +1,197 @@
+﻿################################################################
+# Intelligent AI - Diplomacy Action Effects (run-ready)
+# Uses legal, parser-safe mechanics only: focus steering and schemes.
+################################################################
+
+# Vassalization intent proxy: route toward majesty focus and diplomacy posture.
+ck3ia_attempt_vassal_grant_effect = {
+	if = {
+		limit = {
+			ck3ia_should_avoid_realm_fragmentation = yes
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = martial_authority_focus }
+		}
+		set_focus = martial_authority_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+	}
+	else_if = {
+		limit = {
+			ck3ia_should_avoid_realm_fragmentation = yes
+			has_focus = martial_authority_focus
+		}
+		add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+	}
+	else_if = {
+		limit = {
+			NOT = { ck3ia_should_avoid_realm_fragmentation = yes }
+			ck3ia_can_change_focus_now = yes
+			NOT = { has_focus = diplomacy_majesty_focus }
+		}
+		set_focus = diplomacy_majesty_focus
+		add_character_flag = { flag = ck3ia_focus_change_cooldown days = 180 }
+		add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+	}
+	else_if = {
+		limit = {
+			NOT = { ck3ia_should_avoid_realm_fragmentation = yes }
+			has_focus = diplomacy_majesty_focus
+		}
+		add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+	}
+}
+
+# Alliance intent proxy: attempt sway on an eligible non-family vassal.
+ck3ia_attempt_strategic_alliance_effect = {
+	if = {
+		limit = { NOT = { any_scheme = { always = yes } } }
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				opinion = { target = root value <= 29 }
+				NOT = { is_close_or_extended_family_of = root }
+				NOT = { has_character_flag = ck3ia_rejected_alliance_offer }
+			}
+			save_scope_as = ck3ia_ally_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_ally_target
+				scope:ck3ia_ally_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+				can_start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_ally_target
+				}
+			}
+			start_scheme = {
+				type = sway
+				target_character = scope:ck3ia_ally_target
+			}
+			add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+			scope:ck3ia_ally_target = {
+				add_character_flag = { flag = ck3ia_rejected_alliance_offer days = 365 }
+			}
+		}
+	}
+}
+
+# Marriage intent proxy: romance scheme attempt with eligible relation target.
+ck3ia_attempt_marriage_alliance_effect = {
+	if = {
+		limit = { NOT = { any_scheme = { always = yes } } }
+		random_relation = {
+			type = friend
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_married = no
+				can_marry_trigger = yes
+				fertility >= 0.20
+				opinion = { target = root value >= -10 }
+				NOT = { is_close_or_extended_family_of = root }
+				NOT = { has_character_flag = ck3ia_rejected_marriage_offer }
+			}
+			save_scope_as = ck3ia_marriage_target
+		}
+		if = {
+			limit = { NOT = { exists = scope:ck3ia_marriage_target } }
+			random_vassal = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_married = no
+					can_marry_trigger = yes
+					fertility >= 0.20
+					opinion = { target = root value >= 0 }
+					NOT = { is_close_or_extended_family_of = root }
+					NOT = { has_character_flag = ck3ia_rejected_marriage_offer }
+				}
+				save_scope_as = ck3ia_marriage_target
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_marriage_target
+				scope:ck3ia_marriage_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+			}
+			if = {
+				limit = {
+					can_start_scheme = {
+						type = courting
+						target_character = scope:ck3ia_marriage_target
+					}
+				}
+				start_scheme = {
+					type = courting
+					target_character = scope:ck3ia_marriage_target
+				}
+				add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+				scope:ck3ia_marriage_target = {
+					add_character_flag = { flag = ck3ia_rejected_marriage_offer days = 365 }
+				}
+			}
+			else_if = {
+				limit = {
+					can_start_scheme = {
+						type = sway
+						target_character = scope:ck3ia_marriage_target
+					}
+				}
+				start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_marriage_target
+				}
+				add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+				scope:ck3ia_marriage_target = {
+					add_character_flag = { flag = ck3ia_rejected_marriage_offer days = 365 }
+				}
+			}
+		}
+	}
+}
+
+# Immediate relation-management action used by council/courtier pressure windows.
+ck3ia_attempt_loyalty_sway_effect = {
+	if = {
+		limit = {
+			NOT = { any_scheme = { always = yes } }
+			NOT = { has_character_flag = ck3ia_sway_scheme_cooldown }
+		}
+		random_vassal = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				opinion = { target = root value <= 14 }
+				NOT = { is_close_or_extended_family_of = root }
+			}
+			save_scope_as = ck3ia_loyalty_target
+		}
+		if = {
+			limit = {
+				exists = scope:ck3ia_loyalty_target
+				scope:ck3ia_loyalty_target = {
+					is_alive = yes
+					is_adult = yes
+				}
+				can_start_scheme = {
+					type = sway
+					target_character = scope:ck3ia_loyalty_target
+				}
+			}
+			start_scheme = {
+				type = sway
+				target_character = scope:ck3ia_loyalty_target
+			}
+			add_character_flag = { flag = ck3ia_sway_scheme_cooldown days = 120 }
+			add_character_flag = { flag = ck3ia_action_result_success days = 2 }
+		}
+	}
+}
+

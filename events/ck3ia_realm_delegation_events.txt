@@ -1,0 +1,365 @@
+﻿namespace = ck3ia_realm_delegation
+
+ck3ia_realm_delegation.0001 = {
+	type = character_event
+	title = ck3ia_realm_delegation.0001.t
+	desc = ck3ia_realm_delegation.0001.desc
+	theme = realm
+
+	option = {
+		name = ck3ia_realm_delegation.0001.a
+		trigger = {
+			NOT = { has_character_flag = ck3ia_realm_delegation_enabled }
+		}
+		ck3ia_enable_realm_delegation_effect = yes
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0001.b
+		trigger = {
+			has_character_flag = ck3ia_realm_delegation_enabled
+		}
+		ck3ia_disable_realm_delegation_effect = yes
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0001.c
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0001.d
+		if = {
+			limit = {
+				NOT = { has_character_flag = ck3ia_realm_delegation_enabled }
+			}
+			ck3ia_enable_realm_delegation_effect = yes
+		}
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+}
+
+ck3ia_realm_delegation.0002 = {
+	type = character_event
+	title = ck3ia_realm_delegation.0002.t
+	desc = ck3ia_realm_delegation.0002.desc
+	theme = realm
+
+	option = {
+		name = ck3ia_realm_delegation.0002.a_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_full_brain
+		}
+		ck3ia_toggle_realm_delegation_full_brain_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.a_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_full_brain }
+		}
+		ck3ia_toggle_realm_delegation_full_brain_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.b_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_war
+		}
+		ck3ia_toggle_realm_delegation_war_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.b_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_war }
+		}
+		ck3ia_toggle_realm_delegation_war_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.c_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_build
+		}
+		ck3ia_toggle_realm_delegation_build_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.c_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_build }
+		}
+		ck3ia_toggle_realm_delegation_build_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.d_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_activity
+		}
+		ck3ia_toggle_realm_delegation_activity_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.d_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_activity }
+		}
+		ck3ia_toggle_realm_delegation_activity_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.e_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_family
+		}
+		ck3ia_toggle_realm_delegation_family_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.e_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_family }
+		}
+		ck3ia_toggle_realm_delegation_family_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.k_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_council
+		}
+		ck3ia_toggle_realm_delegation_council_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.k_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_council }
+		}
+		ck3ia_toggle_realm_delegation_council_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.g_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_diplomacy
+		}
+		ck3ia_toggle_realm_delegation_diplomacy_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.g_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_diplomacy }
+		}
+		ck3ia_toggle_realm_delegation_diplomacy_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.h_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_culture_task
+		}
+		ck3ia_toggle_realm_delegation_culture_task_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.h_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_culture_task }
+		}
+		ck3ia_toggle_realm_delegation_culture_task_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.i_on
+		trigger = {
+			has_character_flag = ck3ia_delegation_module_religion_task
+		}
+		ck3ia_toggle_realm_delegation_religion_task_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.i_off
+		trigger = {
+			NOT = { has_character_flag = ck3ia_delegation_module_religion_task }
+		}
+		ck3ia_toggle_realm_delegation_religion_task_module_effect = yes
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.j
+		trigger_event = { id = ck3ia_realm_delegation.0003 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0002.f
+		trigger_event = { id = ck3ia_realm_delegation.0001 }
+	}
+}
+
+ck3ia_realm_delegation.0003 = {
+	type = character_event
+	title = ck3ia_realm_delegation.0003.t
+	desc = {
+		desc = ck3ia_realm_delegation.0003.desc
+
+		triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_full_brain }
+		desc = ck3ia_realm_delegation.0003.full_takeover_on
+	}
+	triggered_desc = {
+		trigger = { NOT = { has_character_flag = ck3ia_delegation_full_brain } }
+		desc = ck3ia_realm_delegation.0003.full_takeover_off
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_war }
+		desc = ck3ia_realm_delegation.0003.module_war
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_build }
+		desc = ck3ia_realm_delegation.0003.module_build
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_activity }
+		desc = ck3ia_realm_delegation.0003.module_activity
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_family }
+		desc = ck3ia_realm_delegation.0003.module_family
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_council }
+		desc = ck3ia_realm_delegation.0003.module_council
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_diplomacy }
+		desc = ck3ia_realm_delegation.0003.module_diplomacy
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_culture_task }
+		desc = ck3ia_realm_delegation.0003.module_culture_task
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_delegation_module_religion_task }
+		desc = ck3ia_realm_delegation.0003.module_religion_task
+	}
+	triggered_desc = {
+		trigger = { ck3ia_should_handle_faction_demand_pressure = yes }
+		desc = ck3ia_realm_delegation.0003.signal_faction
+	}
+	triggered_desc = {
+		trigger = { ck3ia_should_declare_war_intelligently = yes }
+		desc = ck3ia_realm_delegation.0003.signal_war
+	}
+	triggered_desc = {
+		trigger = { ck3ia_should_prioritize_realm_projects = yes }
+		desc = ck3ia_realm_delegation.0003.signal_build
+	}
+	triggered_desc = {
+		trigger = { ck3ia_should_prioritize_culture_religion = yes }
+		desc = ck3ia_realm_delegation.0003.signal_culture_religion
+	}
+	triggered_desc = {
+		trigger = {
+			OR = {
+				ck3ia_should_manage_council_player_like = yes
+				ck3ia_should_review_council_staffing = yes
+			}
+		}
+		desc = ck3ia_realm_delegation.0003.signal_council
+	}
+	triggered_desc = {
+		trigger = { ck3ia_should_prioritize_activities_player_like = yes }
+		desc = ck3ia_realm_delegation.0003.signal_activity
+	}
+	triggered_desc = {
+		trigger = { ck3ia_should_manage_courtiers_player_like = yes }
+		desc = ck3ia_realm_delegation.0003.signal_family
+	}
+	triggered_desc = {
+		trigger = { ck3ia_guardian_ward_pressure >= 35 }
+		desc = ck3ia_realm_delegation.0003.signal_guardian
+	}
+	triggered_desc = {
+		trigger = {
+			OR = {
+				has_character_flag = ck3ia_culture_task_assignment_cooldown
+				has_character_flag = ck3ia_religion_task_assignment_cooldown
+				has_character_flag = ck3ia_council_staffing_cooldown
+			}
+		}
+		desc = ck3ia_realm_delegation.0003.recent_council
+	}
+	triggered_desc = {
+		trigger = {
+			OR = {
+				has_character_flag = ck3ia_sway_scheme_cooldown
+				has_character_flag = ck3ia_diplo_vassal_cooldown
+				has_character_flag = ck3ia_diplo_alliance_cooldown
+				has_character_flag = ck3ia_diplo_marriage_cooldown
+			}
+		}
+		desc = ck3ia_realm_delegation.0003.recent_diplomacy
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_dev_opportunism_cooldown }
+		desc = ck3ia_realm_delegation.0003.recent_build
+	}
+	triggered_desc = {
+		trigger = {
+			OR = {
+				has_character_flag = ck3ia_activity_tournament_cooldown
+				has_character_flag = ck3ia_activity_pilgrimage_cooldown
+				has_character_flag = ck3ia_activity_travel_cooldown
+				has_character_flag = ck3ia_activity_feast_cooldown
+			}
+		}
+		desc = ck3ia_realm_delegation.0003.recent_activity
+	}
+	triggered_desc = {
+		trigger = {
+			OR = {
+				has_character_flag = ck3ia_house_cadet_cooperation_cooldown
+				has_character_flag = ck3ia_child_education_cooldown
+				has_character_flag = ck3ia_succession_edge_cooldown
+			}
+		}
+		desc = ck3ia_realm_delegation.0003.recent_family
+	}
+	triggered_desc = {
+		trigger = { has_character_flag = ck3ia_focus_change_cooldown }
+		desc = ck3ia_realm_delegation.0003.recent_focus
+	}
+	}
+
+	theme = realm
+
+	option = {
+		name = ck3ia_realm_delegation.0003.a
+		trigger_event = { id = ck3ia_realm_delegation.0002 }
+	}
+
+	option = {
+		name = ck3ia_realm_delegation.0003.b
+	}
+}
