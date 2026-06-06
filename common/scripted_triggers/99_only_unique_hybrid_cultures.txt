@@ -1,0 +1,7277 @@
+﻿ouhc_azeri_hybrid = {
+	OR = {
+		capital_county ?= {
+			OR = {
+				title:d_shirvan = { is_de_jure_liege_or_above_target = prev }
+				title:d_azerbaijan = { is_de_jure_liege_or_above_target = prev }
+			}
+		}
+		has_primary_title = title:d_shirvan
+		has_primary_title = title:d_azerbaijan
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_turkic }
+			scope:culture = { has_cultural_pillar = heritage_iranian }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_iranian }
+			scope:culture = { has_cultural_pillar = heritage_turkic }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_anatolian_turkish = {
+	capital_county.title_province ?= { geographical_region = ghw_region_anatolia }
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			geographical_region = ghw_region_anatolia
+		}
+	}
+	OR = {
+		root.culture = { has_cultural_pillar = heritage_turkic }
+		scope:culture = { has_cultural_pillar = heritage_turkic }
+	}
+}
+
+ouhc_norse_gael = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_goidelic }
+			scope:culture = { has_cultural_pillar = heritage_north_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_north_germanic }
+			scope:culture = { has_cultural_pillar = heritage_goidelic }
+		}
+	}
+}
+
+ouhc_danelander = {
+	OR = {
+		AND = {
+			OR = {
+				root.culture = culture:anglo_saxon
+				root.culture = culture:english
+			}
+			scope:culture = { has_cultural_pillar = heritage_north_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_north_germanic }
+			OR = {
+				scope:culture = culture:anglo_saxon
+				scope:culture = culture:english
+			}
+		}
+	}
+	OR = {
+		capital_county ?= {
+			OR = {
+				title:k_danelaw = { is_de_jure_liege_or_above_target = prev }
+				title:k_daneland = { is_de_jure_liege_or_above_target = prev }
+			}
+		}
+		primary_title = title:k_danelaw
+		primary_title = title:k_daneland
+	}
+}
+
+ouhc_engelsk = {
+	OR = {
+		AND = {
+			root.culture = culture:anglo_saxon
+			scope:culture = culture:norwegian
+		}
+		AND = {
+			root.culture = culture:norwegian
+			scope:culture = culture:anglo_saxon
+		}
+	}
+	NOT = { religion = religion:germanic_religion } # Norse followers should become Anglo-Norse
+}
+
+ouhc_anglo_norse = {
+	OR = {
+		AND = {
+			OR = {
+				root.culture = culture:anglo_saxon
+				root.culture = culture:english
+			}
+			scope:culture = { has_cultural_pillar = heritage_north_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_north_germanic }
+			OR = {
+				scope:culture = culture:anglo_saxon
+				scope:culture = culture:english
+			}
+		}
+	}
+}
+
+ouhc_hindustani_proper = {
+	capital_county = {
+		title_province = { geographical_region = ghw_region_northern_india }
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_iranian }
+			scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_turkic }
+			scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			geographical_region = ghw_region_northern_india
+		}
+	}
+}
+
+ouhc_rhinelander = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	capital_county ?= {
+		title_province = { geographical_region = custom_rhineland }
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			geographical_region = custom_rhineland
+		}
+	}
+}
+
+ouhc_turko_iranian = { #Just making sure we get a pretty name for Oghuz+Persian regardless of who hybridizes who.
+	root.culture = culture:turkish
+	scope:culture = culture:persian
+}
+
+ouhc_turko_afghan = { #Just making sure we get a pretty name for Afghan+Oghuz regardless of who hybridizes who.
+	root.culture = culture:turkish
+	scope:culture = culture:afghan
+}
+
+ouhc_ulster_scots = {
+	OR = {
+		AND = {
+			root.culture = culture:scottish
+			scope:culture = culture:irish
+		}
+		AND = {
+			root.culture = culture:irish
+			scope:culture = culture:scottish
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			duchy = title:d_ulster
+		}
+	}
+}
+
+ouhc_romansh_hybrid = {
+	OR = {
+		capital_county ?= {
+			title:d_currezia = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:d_currezia
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_swiss = {
+	OR = {
+		capital_county ?= {
+			title:k_switzerland = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:k_switzerland
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_transylvanian = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_magyar }
+			scope:culture = { has_cultural_pillar = heritage_vlach }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_vlach }
+			scope:culture = { has_cultural_pillar = heritage_magyar }
+		}
+	}
+	OR = {
+		capital_county ?= {
+			OR = {
+				title:d_transylvania = { is_de_jure_liege_or_above_target = prev }
+				title:d_transylvanian_alps = { is_de_jure_liege_or_above_target = prev }
+			}
+		}
+		has_primary_title = title:d_transylvania
+		has_primary_title = title:d_transylvanian_alps
+	}
+	any_sub_realm_county = {
+		OR = {
+			duchy = title:d_transylvania
+			duchy = title:d_transylvanian_alps
+		}
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_alsatian = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			duchy = title:d_alsace
+			duchy = title:d_upper_lorraine
+		}
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_vlaemsch = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = culture:dutch
+		}
+		AND = {
+			root.culture = culture:dutch
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_khalkha = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_tibetan }
+			scope:culture = { has_cultural_pillar = heritage_mongolic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_mongolic }
+			scope:culture = { has_cultural_pillar = heritage_tibetan }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_himalayan = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_tibetan }
+			scope:culture = culture:nepali
+		}
+		AND = {
+			root.culture = culture:nepali
+			scope:culture = { has_cultural_pillar = heritage_tibetan }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_angevin_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_west_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_west_germanic }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_kazakh = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_mongolic }
+			scope:culture = { has_cultural_pillar = heritage_turkic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_turkic }
+			scope:culture = { has_cultural_pillar = heritage_mongolic }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_kurlander = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_baltic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		duchy = title:d_courland
+	}
+}
+
+ouhc_livonian = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_balto_finnic }
+			scope:culture = { has_cultural_pillar = heritage_baltic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_baltic }
+			scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_moroccan_hybrid = {
+	OR = {
+		AND = {
+			OR = { # Arabic language to make Andalusian valid
+				root.culture = { has_cultural_pillar = heritage_arabic }
+				root.culture = { has_cultural_pillar = language_arabic }
+			}
+			scope:culture = { has_cultural_pillar = heritage_berber }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_berber }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_arabic }
+				scope:culture = { has_cultural_pillar = language_arabic }
+			}
+		}
+	}
+	OR = {
+		capital_county = {
+			title:k_maghreb = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		primary_title = title:k_maghreb
+		# You are an Andalusian expanding into Africa
+		AND = {
+			OR = {
+				root.culture = culture:andalusian
+				scope:culture = culture:andalusian
+			}
+			has_title = title:k_maghreb
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_algerian_hybrid = {
+	OR = {
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_arabic }
+				root.culture = { has_cultural_pillar = language_arabic }
+			}
+			scope:culture = { has_cultural_pillar = heritage_berber }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_berber }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_arabic }
+				scope:culture = { has_cultural_pillar = language_arabic }
+			}
+		}
+	}
+	OR = {
+		capital_county ?= {
+			title:k_tahert = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		primary_title = title:k_tahert
+		# You are an Andalusian expanding into Africa
+		AND = {
+			OR = {
+				root.culture = culture:andalusian
+				scope:culture = culture:andalusian
+			}
+			has_title = title:k_tahert
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_tripolitanian_hybrid = {
+	OR = {
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_arabic }
+				root.culture = { has_cultural_pillar = language_arabic }
+			}
+			scope:culture = { has_cultural_pillar = heritage_berber }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_berber }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_arabic }
+				scope:culture = { has_cultural_pillar = language_arabic }
+			}
+		}
+	}
+	OR = {
+		capital_county ?= {
+			OR = {
+				title:d_syrte = { is_de_jure_liege_or_above_target = prev }
+				title:d_fezzan = { is_de_jure_liege_or_above_target = prev }
+				title:d_cyrenaica = { is_de_jure_liege_or_above_target = prev }
+			}
+		}
+		primary_title = title:d_syrte
+		primary_title = title:d_fezzan
+		primary_title = title:d_cyrenaica
+		# You are an Andalusian expanding into Africa
+		AND = {
+			OR = {
+				root.culture = culture:andalusian
+				scope:culture = culture:andalusian
+			}
+			OR = {
+				has_title = title:d_syrte
+				has_title = title:d_fezzan
+				has_title = title:d_cyrenaica
+			}
+			NOT = { has_title = title:k_africa }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_tunisian_hybrid = {
+	OR = {
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_arabic }
+				root.culture = { has_cultural_pillar = language_arabic }
+			}
+			scope:culture = { has_cultural_pillar = heritage_berber }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_berber }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_arabic }
+				scope:culture = { has_cultural_pillar = language_arabic }
+			}
+		}
+	}
+	OR = {
+		capital_county = {
+			title:k_africa = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		primary_title = title:k_africa
+		# You are an Andalusian expanding into Africa
+		AND = {
+			OR = {
+				root.culture = culture:andalusian
+				scope:culture = culture:andalusian
+			}
+			has_title = title:k_tahert
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_kuzarim = {
+	OR = {
+		AND = {
+			root.culture = culture:khazar
+			scope:culture = { has_cultural_pillar = heritage_israelite }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_israelite }
+			scope:culture = culture:khazar
+		}
+	}
+	faith = { religion_tag = judaism_religion }
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_siddi = {
+	OR = {
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_east_african }
+				root.culture = { has_cultural_pillar = heritage_somalian }
+			}
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+				scope:culture = { has_cultural_pillar = heritage_dravidian }
+			}
+		}
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_indo_aryan }
+				root.culture = { has_cultural_pillar = heritage_dravidian }
+			}
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_east_african }
+				scope:culture = { has_cultural_pillar = heritage_somalian }
+			}
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_bari = { # Emirate of Bari
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_berber }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_latin }
+				scope:culture = { has_cultural_pillar = heritage_frankish }
+			}
+		}
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_latin }
+				root.culture = { has_cultural_pillar = heritage_frankish }
+			}
+			scope:culture = { has_cultural_pillar = heritage_berber }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_gyalrong = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_tibetan }
+			scope:culture = { has_cultural_pillar = heritage_qiangic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_qiangic }
+			scope:culture = { has_cultural_pillar = heritage_tibetan }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_lebanese_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_byzantine }
+			scope:culture = { has_cultural_pillar = heritage_arabic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_arabic }
+			scope:culture = { has_cultural_pillar = heritage_byzantine }
+		}
+	}
+	OR = {
+		capital_county = {
+			title:k_syria = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		primary_title = title:k_syria
+	}
+	any_sub_realm_county = {
+		title:k_syria = {
+			is_de_jure_liege_or_above_target = prev
+		}
+	}
+}
+
+ouhc_outremer = {
+	root.culture = { has_cultural_pillar = heritage_frankish }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_oltremare = {
+	root.culture = { has_cultural_pillar = heritage_latin }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_ultramar = {
+	root.culture = { has_cultural_pillar = heritage_iberian }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	faith.religion = religion:christianity_religion # Prevents Andalusians from becoming Ultramar
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_jerusalemer = {
+	OR = {
+		root.culture = { has_cultural_pillar = heritage_north_germanic }
+		root.culture = { has_cultural_pillar = heritage_central_germanic }
+		root.culture = { has_cultural_pillar = heritage_west_germanic }
+	}
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_jeruzaleman = {
+	OR = {
+		root.culture = { has_cultural_pillar = heritage_south_slavic }
+		root.culture = { has_cultural_pillar = heritage_west_slavic }
+		root.culture = { has_cultural_pillar = heritage_east_slavic }
+	}
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_kulfoldi = {
+	root.culture = { has_cultural_pillar = heritage_magyar }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_dramor = {
+	root.culture = { has_cultural_pillar = heritage_brythonic }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_coigriche = {
+	root.culture = { has_cultural_pillar = heritage_goidelic }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+	any_sub_realm_county = {
+		title_province = { geographical_region = world_middle_east_jerusalem }
+	}
+}
+
+ouhc_arpitan_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+	}
+	OR = {
+		capital_county ?= {
+			OR = {
+				title:d_dauphine = { is_de_jure_liege_or_above_target = prev }
+				title:d_savoie = { is_de_jure_liege_or_above_target = prev }
+				title:d_provence = { is_de_jure_liege_or_above_target = prev }
+			}
+		}
+		has_primary_title = title:d_dauphine
+		has_primary_title = title:d_savoie
+		has_primary_title = title:d_provence
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		OR = {
+			duchy = title:d_dauphine
+			duchy = title:d_savoie
+			duchy = title:d_provence
+		}
+	}
+}
+
+ouhc_new_english_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_west_germanic }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_mongolic }
+				scope:culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_mongolic }
+				root.culture = { has_cultural_pillar = heritage_turkic }
+			}
+			scope:culture = { has_cultural_pillar = heritage_west_germanic }
+		}
+	}
+	capital_county = {
+		title_province = {
+			geographical_region = world_steppe
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			geographical_region = world_steppe
+		}
+	}
+}
+
+ouhc_upper_saxon_hybrid = {
+	OR = {
+		AND = {
+			root.culture = culture:saxon
+			scope:culture = culture:polabian
+		}
+		AND = {
+			root.culture = culture:polabian
+			scope:culture = culture:saxon
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_dobrujan = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_vlach }
+			scope:culture = { has_cultural_pillar = heritage_turkic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_turkic }
+			scope:culture = { has_cultural_pillar = heritage_vlach }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			OR = {
+				duchy = title:d_dobrudja
+				duchy = title:d_bugeac
+			}
+		}
+	}
+}
+
+ouhc_aromanian = {
+	OR = {
+		AND = {
+			root.culture = {
+				OR = {
+					this = { has_cultural_pillar = heritage_vlach }
+					any_parent_culture_or_above = { this = { has_cultural_pillar = heritage_vlach } }
+				}
+			}
+			scope:culture = {
+				has_cultural_pillar = heritage_byzantine
+			}
+		}
+		AND = {
+			root.culture = {
+				has_cultural_pillar = heritage_byzantine
+			}
+			scope:culture = {
+				OR = {
+					this = { has_cultural_pillar = heritage_vlach }
+					any_parent_culture_or_above = { this = { has_cultural_pillar = heritage_vlach } }
+				}
+			}
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+			title:k_thessalonika = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			title:k_epirus = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			title:k_hellas = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+	}
+}
+
+ouhc_dalmatian_hybrid = {
+	capital_county = {
+		# Is in the Balkans but not Greece, Bulgaria, or Romania
+		title_province = {
+			geographical_region = custom_south_slavia
+		}
+		NOR = {
+			title:k_dacia = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			title:k_moldavia = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			title:k_bulgaria = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+	}
+	root.culture = {
+		OR = {
+			has_cultural_pillar = heritage_south_slavic
+			has_cultural_pillar = heritage_byzantine
+			has_cultural_pillar = heritage_latin
+		}
+	}
+	scope:culture = {
+		OR = {
+			has_cultural_pillar = heritage_south_slavic
+			has_cultural_pillar = heritage_byzantine
+			has_cultural_pillar = heritage_latin
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		has_coastal_province = yes
+	}
+}
+
+ouhc_neapolitan_hybrid = {
+	capital_county = {
+		title:k_sicily = {
+			is_de_jure_liege_or_above_target = prev
+		}
+		NOT = {
+			title:d_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+	}
+	root.culture = {
+		OR = {
+			has_cultural_pillar = heritage_latin
+			has_cultural_pillar = heritage_byzantine
+			has_cultural_pillar = heritage_berber
+		}
+	}
+	scope:culture = {
+		OR = {
+			has_cultural_pillar = heritage_latin
+			has_cultural_pillar = heritage_byzantine
+			has_cultural_pillar = heritage_berber
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title:d_capua = {
+			is_de_jure_liege_or_above_target = prev
+		}
+	}
+}
+
+ouhc_siculo_norman = {
+	capital_county = {
+		title:k_sicily = {
+			is_de_jure_liege_or_above_target = prev
+		}
+	}
+	root.culture = culture:norman
+	scope:culture = {
+		OR = {
+			has_cultural_pillar = heritage_latin
+			has_cultural_pillar = heritage_byzantine
+			has_cultural_pillar = heritage_berber
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_arvorigeg = {
+	root.culture = {
+		has_cultural_pillar = heritage_brythonic
+	}
+	scope:culture = {
+		has_cultural_pillar = heritage_frankish
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_gallo = {
+	root.culture = {
+		has_cultural_pillar = heritage_frankish
+	}
+	scope:culture = {
+		has_cultural_pillar = heritage_brythonic
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_scota = {
+	OR = {
+		AND = {
+			root.culture = culture:scottish
+			scope:culture = culture:egyptian
+		}
+		AND = {
+			root.culture = culture:egyptian
+			scope:culture = culture:scottish
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_parsi_hybrid = {
+	capital_county ?= {
+		title_province = { geographical_region = world_india }
+	}
+	faith = { religion_tag = zoroastrianism_religion }
+	OR = {
+		AND = {
+			OR = {
+				root.culture = { has_cultural_pillar = heritage_dravidian }
+				root.culture = { has_cultural_pillar = heritage_indo_aryan }
+			}
+			scope:culture = { has_cultural_pillar = heritage_iranian }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_iranian }
+			OR = {
+				scope:culture = { has_cultural_pillar = heritage_dravidian }
+				scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+			}
+		}
+	}
+	any_sub_realm_county = {
+		faith = { religion_tag = zoroastrianism_religion }
+		title_province = { geographical_region = world_india }
+	}
+}
+
+ouhc_arvanite_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_byzantine }
+			scope:culture = { has_cultural_pillar = heritage_albanian }
+		}
+		AND = {
+			scope:culture = { has_cultural_pillar = heritage_albanian }
+			root.culture = { has_cultural_pillar = heritage_byzantine }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_wendish_hybrid = { # West Slav-speakers in Germany
+	OR = {
+		root.culture = { has_cultural_pillar = language_czech_slovak }
+		root.culture = { has_cultural_pillar = language_lechitic }
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+		}
+		AND = {
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_west_germanic }
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+		}
+		AND = {
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+			root.culture = { has_cultural_pillar = heritage_west_germanic }
+		}
+	}
+
+	OR = {
+		capital_county ?= {
+			title:e_hre = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:e_hre
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_bohemian_hybrid = { # German-speakers in Czechia. using Böhmisch just to differentiate from the title and really hammer home the point
+	OR = {
+		root.culture = { has_cultural_pillar = language_high_german }
+		root.culture = { has_cultural_pillar = language_saxon }
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+		}
+		AND = {
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+			root.culture = { has_cultural_pillar = heritage_central_germanic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_west_germanic }
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+		}
+		AND = {
+			scope:culture = { has_cultural_pillar = heritage_west_slavic }
+			root.culture = { has_cultural_pillar = heritage_west_germanic }
+		}
+	}
+
+	any_sub_realm_county = {
+		title:k_bohemia = {
+			is_de_jure_liege_or_above_target = prev
+		}
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_gasmouloi_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_byzantine }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_byzantine }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_byzantine }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = heritage_byzantine }
+		}
+	}
+	OR = {
+		capital_county ?= {
+			title:e_byzantium = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		primary_title = title:e_byzantium
+		capital_county ?= {
+			title:e_latin_empire = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		primary_title = title:e_latin_empire
+	}
+	any_sub_realm_county = {
+		OR = {
+			title:e_byzantium = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			title:e_latin_empire = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+	}
+}
+
+ouhc_aquitanian_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = language_basque }
+			scope:culture = { has_cultural_pillar = heritage_frankish }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_frankish }
+			scope:culture = { has_cultural_pillar = language_basque }
+		}
+	}
+}
+
+ouhc_griko_hybrid = {
+	OR = {
+		capital_county ?= {
+			title:k_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:k_sicily
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_byzantine }
+			scope:culture = { has_cultural_pillar = heritage_latin }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_latin }
+			scope:culture = { has_cultural_pillar = heritage_byzantine }
+		}
+	}
+}
+
+ouhc_egyptiote_hybrid = {
+	OR = {
+		capital_county ?= {
+			title:k_egypt = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		has_primary_title = title:k_egypt
+	}
+	root.culture = { has_cultural_pillar = heritage_byzantine }
+	scope:culture = { has_cultural_pillar = heritage_arabic }
+}
+
+ouhc_shirazi = {
+	capital_county.title_province ?= { geographical_region = world_africa_east }
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			geographical_region = world_africa_east
+		}
+	}
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_bantu }
+			scope:culture = { has_cultural_pillar = heritage_arabic }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_arabic }
+			scope:culture = { has_cultural_pillar = heritage_bantu }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_bantu }
+			scope:culture = { has_cultural_pillar = heritage_iranian }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_iranian }
+			scope:culture = { has_cultural_pillar = heritage_bantu }
+		}
+	}
+}
+
+ouhc_goryeo_hybrid = {
+	root.culture = culture:goguryeo
+	OR = {
+		scope:culture = culture:baekje
+		scope:culture = culture:silla
+	}
+}
+
+ouhc_samhan_hybrid = {
+	OR = {
+		root.culture = culture:baekje
+		root.culture = culture:silla
+	}
+	scope:culture = {
+		OR = {
+			has_cultural_pillar = heritage_buyeo
+			has_cultural_pillar = heritage_korean
+		}
+	}
+}
+
+# TUYUHUN
+ouhc_RICE_wahati_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_arabic }
+			scope:culture = { has_cultural_pillar = heritage_berber }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_berber }
+			scope:culture = { has_cultural_pillar = heritage_arabic }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			OR = {
+				duchy = title:d_al-wahat
+				duchy = title:d_alexandria
+			}
+		}
+	}
+}
+
+ouhc_RICE_monguor = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_tibetan }
+			scope:culture = culture:tuyuhun
+		}
+		AND = {
+			root.culture = culture:tuyuhun
+			scope:culture = { has_cultural_pillar = heritage_tibetan }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+	}
+}
+
+ouhc_RICE_wakhi = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_iranian }
+			scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_indo_aryan }
+			scope:culture = { has_cultural_pillar = heritage_iranian }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			OR = {
+				duchy = title:d_badakhshan
+				duchy = title:d_pamir
+			}
+		}
+	}
+}
+
+ouhc_RICE_balti_hybrid = {
+	OR = {
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_tibetan }
+			scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_indo_aryan }
+			scope:culture = { has_cultural_pillar = heritage_tibetan }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_tibetan }
+			scope:culture = { has_cultural_pillar = heritage_iranian }
+		}
+		AND = {
+			root.culture = { has_cultural_pillar = heritage_iranian }
+			scope:culture = { has_cultural_pillar = heritage_tibetan }
+		}
+	}
+	any_sub_realm_county = {
+		OR = {
+			culture = root.culture
+			culture = scope:culture
+		}
+		title_province = {
+			OR = {
+				duchy = title:d_baltiyul
+				duchy = title:d_pamir
+			}
+		}
+	}
+}
+
+# MORE HYBRIDS COMP
+ouhc_austmen = {
+
+    OR = {
+        capital_county = {
+            title:k_ireland = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_goidelic }
+            scope:culture = { has_cultural_pillar = heritage_north_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_north_germanic }
+            scope:culture = { has_cultural_pillar = heritage_goidelic }
+        }
+    }
+
+}
+ouhc_saharan = {
+
+    OR = {
+        capital_county = {
+            title:k_sahara = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_berber }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_berber }
+        }
+    }
+
+}
+ouhc_burgundy = {
+
+    OR = {
+        capital_county = {
+            title:k_burgundy = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = { has_cultural_pillar = heritage_latin }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_frankish }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_latin }
+            scope:culture = { has_cultural_pillar = heritage_frankish }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_piemont = {
+
+    OR = {
+        capital_county = {
+            title:k_burgundy = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_latin }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_latin }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+
+ouhc_alsatian = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_frankish }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            duchy = title:d_alsace
+
+        }
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+
+ouhc_srilankan = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = { has_cultural_pillar = heritage_dravidian }
+                root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            }
+            OR = {
+                scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+                scope:culture = { has_cultural_pillar = heritage_dravidian }
+            }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+        title_province = {
+            OR = {
+                duchy = title:d_sinhala
+                duchy = title:d_dakhina_desa
+                duchy = title:d_ruhunu
+            }
+        }
+    }
+
+}
+
+ouhc_deccan = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = { has_cultural_pillar = heritage_dravidian }
+                root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            }
+            OR = {
+                scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+                scope:culture = { has_cultural_pillar = heritage_dravidian }
+            }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+        title:e_deccan = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+ouhc_andhran = {
+
+    OR = {
+        capital_county = {
+            title:k_andhra = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        capital_county = {
+            title:k_orissa = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            scope:culture = { has_cultural_pillar = heritage_dravidian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_dravidian }
+            scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_vijayanagara = {
+
+    OR = {
+        capital_county = {
+            title:k_karnata = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        capital_county = {
+            title:k_tamilakam = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            scope:culture = { has_cultural_pillar = heritage_dravidian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_dravidian }
+            scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_karnatan = {
+
+    OR = {
+        capital_county = {
+            title:k_karnata = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        capital_county = {
+            title:k_telingana = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            scope:culture = { has_cultural_pillar = heritage_dravidian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_dravidian }
+            scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_gondwanan = {
+
+    OR = {
+        capital_county = {
+            title:k_gondwana = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        capital_county = {
+            title:k_malwa = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            scope:culture = { has_cultural_pillar = heritage_dravidian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_dravidian }
+            scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_biharn = {
+
+    OR = {
+        capital_county = {
+            title:k_bihar = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        capital_county = {
+            title:k_kosala = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_indo_aryan }
+            scope:culture = { has_cultural_pillar = heritage_dravidian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_dravidian }
+            scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_khakassian = {
+
+    OR = {
+        capital_county = {
+            title:k_tuva = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        capital_county = {
+            title:k_khakassia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_mongolic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_mongolic }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_judaea = {
+
+    root.culture = { has_cultural_pillar = heritage_byzantine }
+    scope:culture = { has_cultural_pillar = heritage_arabic }
+    any_sub_realm_county = {
+        title_province = { geographical_region = ghw_region_jerusalem  }
+    }
+
+}
+ouhc_syrian = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_byzantine }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_byzantine }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_byzantine }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_byzantine }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+    }
+    OR = {
+        capital_county = {
+            title:k_syria = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+        primary_title = title:k_syria
+    }
+    any_sub_realm_county = {
+        title:k_syria = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+
+ouhc_rhineish = {
+
+    OR = {
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_west_slavic }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_west_slavic }
+        }
+    }
+    capital_county = {
+        title_province = { geographical_region = custom_rhineland }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+        title_province = {
+            geographical_region = custom_rhineland
+        }
+    }
+
+}
+ouhc_sachsen = {
+
+    OR = {
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_west_slavic }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_west_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_frankish }
+        }
+    }
+    capital_county = {
+        title_province = { geographical_region = ghw_region_saxony }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+        title_province = {
+            geographical_region = ghw_region_saxony
+        }
+    }
+
+}
+ouhc_francisch = {
+
+    OR = {
+
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_germanic }
+            scope:culture = { has_cultural_pillar = heritage_frankish }
+        }
+    }
+    capital_county = {
+        title_province = { geographical_region = ghw_region_germany  }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+        title_province = {
+            geographical_region = ghw_region_germany
+        }
+    }
+
+}
+
+
+ouhc_novgorodian_hybrid = {
+
+
+
+    OR = {
+
+        capital_county = {
+            title:k_novgorod = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_balto_finnic }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_ugro_permian}
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_balto_finnic }
+            scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_muscovite = {
+
+
+
+    OR = {
+
+        capital_county = {
+            title:k_opolye = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_balto_finnic }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_ugro_permian}
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_balto_finnic }
+            scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_ryzani = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_volga_finnic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_volga_finnic }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+    }
+
+}
+ouhc_astrakhan = {
+
+
+
+    OR = {
+        capital_county = {
+            title:k_bjarmaland = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_balto_finnic }
+            scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_balto_finnic }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_east_slavic }
+            scope:culture = { has_cultural_pillar = heritage_ugro_permian}
+        }
+
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+
+ouhc_turko_iranian = { #Just making sure we get a pretty name for Oghuz+Persian regardless of who hybridizes who.
+
+root.culture = culture:turkish
+scope:culture = culture:persian
+
+}
+ouhc_ottoman = {
+
+capital_county = {
+    title_province = { geographical_region = ghw_region_anatolia }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    title_province = {
+        geographical_region = ghw_region_anatolia
+    }
+}
+OR = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+
+}
+ouhc_kenyan = {
+
+OR = {
+    capital_county = {
+        title:k_outer_ajuraan = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:k_damot = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_east_african }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_somalian }
+        scope:culture = { has_cultural_pillar = heritage_east_african }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_somalian }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_uzbeck = {
+
+OR = {
+    capital_county = {
+        title:k_transoxiana = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_soghd = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = culture:tajik
+        scope:culture = culture:karluk
+    }
+    AND = {
+        root.culture = culture:karluk
+        scope:culture = culture:tajik
+
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_soghd
+        duchy = title:d_merv
+        duchy = title:d_badakhshan
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_uzbecks = {
+
+OR = {
+    capital_county = {
+        title:k_syr_darya = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_levkhanate = {
+
+OR = {
+    capital_county = {
+        title:e_arabia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_ilkhanate = {
+
+OR = {
+    capital_county = {
+        title:e_persia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:e_ilkhanate = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_khorasan = {
+
+OR = {
+    capital_county = {
+        title:k_khorasan = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+}
+
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_nishapur
+        duchy = title:d_kohestan
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_turkmeni = {
+
+
+OR = {
+    AND = {
+        root.culture = culture:tajik
+        scope:culture = culture:turkish
+    }
+    AND = {
+        root.culture = culture:turkish
+        scope:culture = culture:tajik
+
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_uzboy
+        duchy = title:d_gurgan
+        duchy = title:d_nasa
+        duchy = title:d_nishapur
+        duchy = title:d_merv
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_irani = {
+
+OR = {
+    capital_county = {
+        title:k_persia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_scotland = {
+
+OR = {
+    capital_county = {
+        title:k_scotland = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_germanic }
+        scope:culture = { has_cultural_pillar = heritage_goidelic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_goidelic }
+        scope:culture = { has_cultural_pillar = heritage_west_germanic }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_ireland = {
+
+OR = {
+    capital_county = {
+        title:k_ireland = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_germanic }
+        scope:culture = { has_cultural_pillar = heritage_goidelic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_goidelic }
+        scope:culture = { has_cultural_pillar = heritage_west_germanic }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_hejazi = {
+
+OR = {
+    capital_county = {
+        title:k_hejaz = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_iranian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_koumanoi = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = culture:cuman
+    }
+    AND = {
+        root.culture = culture:cuman
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+any_sub_realm_county = {
+
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_gothic = {
+
+OR = {
+    capital_county = {
+        title:d_crimea = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+faith = { religion_tag = christianity_religion }
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_crimea
+
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_circassian = {
+
+OR = {
+    capital_county = {
+        title:k_caucasus = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+faith = { religion_tag = christianity_religion }
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_alania
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_cossack = {
+
+OR = {
+    capital_county = {
+        title:d_yedisan = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_levedia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_moldova = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_kiev = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+}
+
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_yedisan
+        duchy = title:d_levedia
+        duchy = title:d_moldova
+        duchy = title:d_kiev
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_ukranian = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_turkic}
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+
+
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_west_slavic}
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_slavic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+}
+
+}
+ouhc_northumberland = {
+
+OR = {
+    capital_county = {
+        title:d_york = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_northumberland = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_germanic }
+        scope:culture = { has_cultural_pillar = heritage_north_germanic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_north_germanic }
+        scope:culture = { has_cultural_pillar = heritage_west_germanic }
+    }
+
+}
+
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_northumberland
+        duchy = title:d_york
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_dagestani = {
+
+OR = {
+    capital_county = {
+        title:k_caucasus = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+faith = { religion_tag = islam_religion }
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_ciscaucasia
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_crimean = {
+
+OR = {
+    capital_county = {
+        title:d_crimea = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+faith = { religion_tag = islam_religion }
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_crimea
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_macedonian = {
+
+OR = {
+    capital_county = {
+        title:d_bulgaria = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_south_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic}
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_bulgaria
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_macedon = {
+
+OR = {
+    capital_county = {
+        title:e_byzantium = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        NOT = {
+            title_province = { geographical_region = ghw_region_anatolia }
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_south_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+any_sub_realm_county = {
+
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_albanian = {
+
+OR = {
+    capital_county = {
+        title:d_dyrrachion = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_south_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_dyrrachion
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_sclaveni = {
+
+OR = {
+    capital_county = {
+        title:d_philippopolis = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_turnovo = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_south_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_turnovo
+        duchy = title:d_philippopolis
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_austrian_hybrid = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_central_germanic }
+        scope:culture = { has_cultural_pillar = heritage_west_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_slavic }
+        scope:culture = { has_cultural_pillar = heritage_central_germanic }
+    }
+}
+OR = {
+    capital_county = {
+        title:d_austria = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_carinthia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_steyermark = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    has_primary_title = title:d_austria
+    has_primary_title = title:d_carinthia
+    has_primary_title = title:d_steyermark
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_austria
+        duchy = title:d_carinthia
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_osterreich = {
+
+OR = {
+    capital_county = {
+        title:d_osterreich = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_central_germanic }
+        scope:culture = { has_cultural_pillar = heritage_south_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_central_germanic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_central_germanic }
+        scope:culture = { has_cultural_pillar = heritage_west_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_slavic }
+        scope:culture = { has_cultural_pillar = heritage_central_germanic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_gottscheerish = {
+
+OR = {
+    capital_county = {
+        title:k_croatia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_central_germanic }
+        scope:culture = { has_cultural_pillar = heritage_south_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_central_germanic }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_slovakian = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_slavic }
+        scope:culture = { has_cultural_pillar = heritage_magyar }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_magyar }
+        scope:culture = { has_cultural_pillar = heritage_west_slavic }
+    }
+}
+OR = {
+    capital_county = {
+        title:k_hungary = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_ungvar = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_nyitra = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+any_sub_realm_county = {
+
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_sudanese = {
+
+OR = {
+    capital_county = {
+        title:k_nubia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_somalian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_somalian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_somalian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_somalian }
+        scope:culture = { has_cultural_pillar = heritage_east_african }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_east_african }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_belarus = {
+
+OR = {
+    capital_county = {
+        title:k_white_rus = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_west_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_slavic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_baltic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_baltic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_lettic = {
+
+OR = {
+    capital_county = {
+        title:k_lithuania = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_west_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_slavic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_baltic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_baltic }
+        scope:culture = { has_cultural_pillar = heritage_east_slavic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_tartar = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_volga_finnic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_volga_finnic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_mongolic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_afrikaner = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_germanic }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_arabic }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_ural = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_ugro_permian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_ural
+        duchy = title:d_perm
+        duchy = title:d_udmurtia
+        duchy = title:d_kazan
+        duchy = title:d_volga_bulgaria
+        duchy = title:d_ostyaki
+        duchy = title:d_jalmat
+        duchy = title:d_bashkiria
+    }
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+ouhc_piedmont_hybrid = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_frankish }
+        scope:culture = { has_cultural_pillar = heritage_latin }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_latin }
+        scope:culture = { has_cultural_pillar = heritage_frankish }
+    }
+}
+OR = {
+    capital_county = {
+        title:d_savoie = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_piedmonte = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    has_primary_title = title:d_savoie
+    has_primary_title = title:d_piedmonte
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_piedmonte
+        duchy = title:d_savoie
+    }
+}
+
+}
+
+ouhc_arpitan_hybrid = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_frankish }
+        scope:culture = { has_cultural_pillar = heritage_latin }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_latin }
+        scope:culture = { has_cultural_pillar = heritage_frankish }
+    }
+}
+OR = {
+    capital_county = {
+        title:d_dauphine = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_savoie = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_provence = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    has_primary_title = title:d_dauphine
+    has_primary_title = title:d_savoie
+    has_primary_title = title:d_provence
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_dauphine
+        duchy = title:d_savoie
+        duchy = title:d_provence
+    }
+}
+
+}
+
+ouhc_neapolitan_hybrid = {
+
+capital_county = {
+    title:k_sicily = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+root.culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_berber
+        has_cultural_pillar = heritage_frankish
+    }
+}
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_berber
+        has_cultural_pillar = heritage_frankish
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_capua
+        duchy = title:d_apulia
+        duchy = title:d_salerno
+    }
+
+}
+
+}
+ouhc_neapolitanisch = {
+
+capital_county = {
+    title:k_sicily = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+root.culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_central_germanic
+    }
+}
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_central_germanic
+
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_capua
+        duchy = title:d_apulia
+        duchy = title:d_salerno
+    }
+
+}
+
+}
+ouhc_siculo_norman = {
+
+capital_county = {
+    title:d_apulia = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+NOT = {
+    title:k_naples = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+root.culture = culture:norman
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_berber
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_sevillan = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_berber }
+        scope:culture = { has_cultural_pillar = heritage_iberian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iberian }
+        scope:culture = { has_cultural_pillar = heritage_berber }
+    }
+}
+OR = {
+    capital_county = {
+        title:k_andalusia = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:k_badajoz = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_sevilla
+        duchy = title:d_badajoz
+
+    }
+}
+
+}
+ouhc_porto = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_berber }
+        scope:culture = { has_cultural_pillar = heritage_iberian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iberian }
+        scope:culture = { has_cultural_pillar = heritage_berber }
+    }
+}
+OR = {
+    capital_county = {
+        title:d_beja = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_coimbra = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_algarve = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_combria
+        duchy = title:d_beja
+        duchy = title:d_algarve
+    }
+}
+
+}
+ouhc_madridian = {
+
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_berber }
+        scope:culture = { has_cultural_pillar = heritage_iberian }
+    }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iberian }
+        scope:culture = { has_cultural_pillar = heritage_berber }
+    }
+}
+OR = {
+    capital_county = {
+        title:d_toledo = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+    capital_county = {
+        title:d_cordoba = {
+            is_de_jure_liege_or_above_target = prev
+        }
+    }
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+    OR = {
+        duchy = title:d_toledo
+        duchy = title:d_cordoba
+    }
+}
+
+}
+ouhc_turko_afghan = { #Just making sure we get a pretty name for Afghan+Oghuz regardless of who hybridizes who.
+
+root.culture = culture:turkish
+scope:culture = culture:afghan
+
+}
+
+ouhc_mughal = {
+
+OR = {
+capital_county = {
+    title:k_kabulistan = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:e_rajastan = {
+        is_de_jure_liege_or_above_target = prev
+    }
+
+}
+}
+OR = {
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iranian }
+    scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_indo_aryan }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+
+AND = {
+    root.culture = { has_cultural_pillar = heritage_indo_aryan }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iranian }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+}
+any_sub_realm_county = {
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+
+ouhc_chagatai = {
+
+OR = {
+capital_county = {
+    title:k_khotan = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:k_zhetysu = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+}
+OR = {
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iranian }
+    scope:culture = { has_cultural_pillar = heritage_tocharian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tocharian }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tocharian }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_tocharian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tocharian }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_tocharian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+}
+any_sub_realm_county = {
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+ouhc_granada = {
+
+OR = {
+capital_county = {
+    title:d_granada = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+}
+OR = {
+AND = {
+    root.culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_iberian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iberian }
+    scope:culture = { has_cultural_pillar = heritage_berber }
+}
+}
+any_sub_realm_county = {
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+
+
+ouhc_srinagar = {
+
+OR = {
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tibetan }
+    scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_indo_aryan }
+    scope:culture = { has_cultural_pillar = heritage_tibetan }
+}
+}
+any_sub_realm_county = {
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+OR = {
+    title:k_maryul = {
+        is_de_jure_liege_or_above_target = prev
+    }
+
+}
+}
+
+}
+
+ouhc_kachee = {
+
+OR = {
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tibetan }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iranian }
+    scope:culture = { has_cultural_pillar = heritage_tibetan }
+}
+}
+any_sub_realm_county = {
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+OR = {
+    title:e_tibet = {
+        is_de_jure_liege_or_above_target = prev
+    }
+
+}
+}
+
+}
+ouhc_amdo = {
+
+OR = {
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tibetan }
+    scope:culture = { has_cultural_pillar = heritage_qiangic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_qiangic }
+    scope:culture = { has_cultural_pillar = heritage_tibetan }
+}
+}
+any_sub_realm_county = {
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+OR = {
+    title:k_amdo= {
+        is_de_jure_liege_or_above_target = prev
+    }
+
+}
+}
+
+}
+
+ouhc_gdanski = { #Just making sure we get a pretty name for Polish+Prussian regardless of who hybridizes who.
+
+root.culture = culture:polish
+scope:culture = culture:prussian
+
+}
+
+ouhc_jagiellon = { #Just making sure we get a pretty name for Polish+lithuanian regardless of who hybridizes who.
+
+root.culture = culture:polish
+scope:culture = culture:lithuanian
+
+}
+
+ouhc_pruessen = { #Just making sure we get a pretty name for Polish+Prussian regardless of who hybridizes who.
+
+OR = {
+AND = {
+OR = {
+root.culture = culture:prussian
+}
+scope:culture = { has_cultural_pillar = heritage_central_germanic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_central_germanic }
+OR = {
+scope:culture = culture:prussian
+}
+}
+}
+OR = {
+capital_county = {
+title:d_prussia = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+capital_county = {
+title:d_masuria = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+capital_county = {
+title:d_ostmark = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+capital_county = {
+title:d_pomerelia = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+primary_title = title:d_prussia
+primary_title = title:d_masuria
+primary_title = title:d_ostmark
+primary_title = title:d_pomerelia
+}
+
+}
+
+ouhc_jomsviking = { #Just making sure we get a pretty name for Polish+Prussian regardless of who hybridizes who.
+
+OR = {
+AND = {
+root.culture = { has_cultural_pillar = heritage_north_germanic }
+scope:culture = { has_cultural_pillar = heritage_west_slavic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_west_slavic }
+scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_north_germanic }
+scope:culture = { has_cultural_pillar = heritage_baltic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_baltic }
+scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+}
+any_sub_realm_county = {
+OR = {
+culture = root.culture
+culture = scope:culture
+}
+}
+
+
+}
+
+ouhc_romanisch = {
+
+capital_county = {
+NOT = {
+title:k_switzerland = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+}
+OR = {
+AND = {
+root.culture = { has_cultural_pillar = heritage_north_germanic }
+scope:culture = { has_cultural_pillar = heritage_latin }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_latin }
+scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_central_germanic }
+scope:culture = { has_cultural_pillar = heritage_latin }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_latin }
+scope:culture = { has_cultural_pillar = heritage_central_germanic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_west_germanic }
+scope:culture = { has_cultural_pillar = heritage_latin }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_latin }
+scope:culture = { has_cultural_pillar = heritage_west_germanic }
+}
+}
+
+
+}
+
+ouhc_kham = {
+
+OR = {
+AND = {
+root.culture = { has_cultural_pillar = heritage_tibetan }
+scope:culture = { has_cultural_pillar = heritage_qiangic }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_qiangic }
+scope:culture = { has_cultural_pillar = heritage_tibetan }
+}
+}
+any_sub_realm_county = {
+OR = {
+capital_county = {
+title:k_kham = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+capital_county = {
+title:k_gyalrong = {
+is_de_jure_liege_or_above_target = prev
+}
+}
+}
+}
+
+}
+
+
+ouhc_kochi = {
+
+OR = {
+AND = {
+root.culture = { has_cultural_pillar = heritage_tibetan }
+scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_indo_aryan }
+scope:culture = { has_cultural_pillar = heritage_tibetan }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_burman }
+scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+AND = {
+root.culture = { has_cultural_pillar = heritage_indo_aryan }
+scope:culture = { has_cultural_pillar = heritage_burman }
+}
+}
+any_sub_realm_county = {
+OR = {
+culture = root.culture
+culture = scope:culture
+}
+OR = {
+duchy = title:d_vanga
+duchy = title:d_kacharia
+duchy = title:d_paro
+duchy = title:d_bumthang
+duchy = title:d_kamarupanagara
+duchy = title:d_gauda
+duchy = title:d_arakan
+duchy = title:d_nadia
+duchy = title:d_monyul
+duchy = title:d_tagaung
+duchy = title:d_lhoyul
+duchy = title:d_suhma
+}
+}
+
+}
+ouhc_mamluk = {
+
+    OR = {
+        capital_county = {
+            title:k_egypt = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_berber }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_berber }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_mamluks = {
+
+    OR = {
+        capital_county = {
+            title:k_jerusalem = {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_tajikistani = {
+
+    OR = {
+        capital_county = {
+            title:k_transoxiana= {
+                is_de_jure_liege_or_above_target = prev
+            }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_iraq = {
+
+    OR = {
+            capital_county = {
+                title:k_mesopotamia = {
+                    is_de_jure_liege_or_above_target = prev
+                }
+        }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_yazidis = {
+
+    OR = {
+        capital_county = {
+            title:k_jazira = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+    }
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_turkic }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_byzantine }
+            scope:culture = { has_cultural_pillar = heritage_iranian }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_iranian }
+            scope:culture = { has_cultural_pillar = heritage_byzantine }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_byzantine }
+            scope:culture = { has_cultural_pillar = heritage_arabic }
+        }
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_arabic }
+            scope:culture = { has_cultural_pillar = heritage_byzantine }
+        }
+    }
+    any_sub_realm_county = {
+        OR = {
+            culture = root.culture
+            culture = scope:culture
+        }
+    }
+
+}
+ouhc_khuzestani = {
+
+    OR = {
+        capital_county = {
+            title:k_persia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_arabic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iranian }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_vandal = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_byzantine }
+            scope:culture = { has_cultural_pillar = heritage_north_germanic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_north_germanic }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_north_germanic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_germanic }
+    scope:culture = { has_cultural_pillar = heritage_byzantine }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_byzantine }
+    scope:culture = { has_cultural_pillar = heritage_central_germanic }
+}
+}
+
+}
+ouhc_massalian = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_byzantine }
+            scope:culture = { has_cultural_pillar = heritage_frankish }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_frankish }
+        scope:culture = { has_cultural_pillar = heritage_byzantine }
+    }
+}
+
+}
+ouhc_tuareg = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_central_african}
+            scope:culture = { has_cultural_pillar = heritage_berber }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_berber }
+        scope:culture = { has_cultural_pillar = heritage_central_african }
+    }
+}
+
+}
+
+ouhc_shetlandic = { #Just making sure we get a pretty name for Scottish+Norwigean regardless of who hybridizes who.
+
+    root.culture = culture:scottish
+    scope:culture = culture:norwegian
+
+}
+ouhc_highlander = { #Just making sure we get a pretty name for Scottish+Norwigean regardless of who hybridizes who.
+
+    root.culture = culture:gaelic
+    scope:culture = culture:norwegian
+
+}
+ouhc_mali = {
+
+    OR = {
+        capital_county = {
+            title:k_mali = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+capital_county = {
+    title:k_ghana = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+
+
+ouhc_pyrenees = {
+
+    OR = {
+        capital_county = {
+            title:k_aquitaine = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_frankish }
+        scope:culture = { has_cultural_pillar = heritage_iberian }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iberian }
+    scope:culture = { has_cultural_pillar = heritage_frankish }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_germanic }
+    scope:culture = { has_cultural_pillar = heritage_iberian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iberian }
+    scope:culture = { has_cultural_pillar = heritage_central_germanic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_frankish }
+    scope:culture = { has_cultural_pillar = heritage_central_germanic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_germanic }
+    scope:culture = { has_cultural_pillar = heritage_frankish }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_romantic = {
+
+    capital_county = {
+        NOT = {
+            title:k_switzerland = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_frankish }
+        scope:culture = { has_cultural_pillar = heritage_iberian }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iberian }
+    scope:culture = { has_cultural_pillar = heritage_frankish }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iberian }
+    scope:culture = { has_cultural_pillar = heritage_latin }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_latin }
+    scope:culture = { has_cultural_pillar = heritage_iberian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_frankish }
+    scope:culture = culture:italian
+}
+AND = {
+    root.culture = culture:italian
+    scope:culture = { has_cultural_pillar = heritage_frankish }
+}
+
+}
+
+
+}
+ouhc_hemshinli = {
+
+    OR = {
+        AND = {
+            root.culture = culture:turkish
+            scope:culture = culture:armenian
+        }
+    AND = {
+        root.culture = culture:armenian
+        scope:culture = culture:turkish
+
+    }
+
+}
+faith = { religion_tag = islam_religion }
+capital_county = {
+    NOT = {
+        title:d_azerbaijan = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+}
+
+}
+ouhc_assyrian = {
+
+    OR = {
+        AND = {
+            root.culture = culture:levantine
+            scope:culture = culture:armenian
+        }
+    AND = {
+        root.culture = culture:armenian
+        scope:culture = culture:levantine
+
+    }
+
+}
+
+capital_county = {
+    NOT = {
+        title:d_azerbaijan = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+}
+
+}
+ouhc_timbuktu = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = { has_cultural_pillar = heritage_sahelian }
+                root.culture = { has_cultural_pillar = heritage_berber }
+            }
+        OR = {
+            scope:culture = { has_cultural_pillar = heritage_berber }
+            scope:culture = { has_cultural_pillar = heritage_sahelian }
+        }
+}
+AND = {
+    OR = {
+        root.culture = { has_cultural_pillar = heritage_sahelian }
+        root.culture = { has_cultural_pillar = heritage_berber }
+    }
+OR = {
+    scope:culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:e_mali = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+
+ouhc_abyssian = {
+
+    OR = {
+        capital_county = {
+            title:k_abyssinia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_berber }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_berber }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_dawaro
+        duchy = title:d_showa
+        duchy = title:d_damot
+        duchy = title:d_shabelle
+        duchy = title:d_sennar
+        duchy = title:d_baqlin
+    }
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+ouhc_sokci = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_magyar }
+            scope:culture = { has_cultural_pillar = heritage_south_slavic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_magyar }
+    }
+}
+
+}
+ouhc_halychnians = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_magyar }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_magyar }
+    }
+}
+
+}
+
+ouhc_maltese = {
+
+    OR = {
+        capital_county = {
+            title:c_malta = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_byzantine }
+        scope:culture = { has_cultural_pillar = heritage_latin }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_latin }
+    scope:culture = { has_cultural_pillar = heritage_byzantine }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_latin }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_latin }
+    scope:culture = { has_cultural_pillar = heritage_berber }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_latin }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_latin }
+    scope:culture = { has_cultural_pillar = heritage_arabic }
+}
+}
+
+
+}
+ouhc_darfur = {
+
+    OR = {
+        capital_county = {
+            title:k_darfur = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_berber }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_berber }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_berber }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_wadai
+        duchy = title:d_west_darfur
+        duchy = title:d_darfur
+        duchy = title:d_kordofan
+    }
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+
+ouhc_adal = {
+
+    OR = {
+        capital_county = {
+            title:k_adal = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian}
+    scope:culture = { has_cultural_pillar = heritage_arabic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_adal
+        duchy = title:d_zaila
+        duchy = title:d_sanaag
+    }
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+ouhc_kong = {
+
+    OR = {
+        capital_county = {
+            title:k_kong = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_ghanan = {
+
+    OR = {
+        capital_county = {
+            title:k_gur = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_nigerian = {
+
+    OR = {
+        capital_county = {
+            title:k_hausaland = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+capital_county = {
+    title:k_igbo-benue = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_yoruba }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_yoruba }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_yoruba }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_yoruba }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_yoruba }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_yoruba }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_yoruba }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_yoruba }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_oyo = {
+
+    OR = {
+        capital_county = {
+            title:e_guinea = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_gurma = {
+
+    OR = {
+        capital_county = {
+            title:k_gurma = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+has_primary_title = title:k_gurma
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_songhay = {
+
+    OR = {
+        capital_county = {
+            title:k_songhay = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+has_primary_title = title:k_songhay
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+        scope:culture = { has_cultural_pillar = heritage_west_african }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian_ibl }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian_ibl }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_west_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_african }
+    scope:culture = { has_cultural_pillar = heritage_sahelian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_sahelian }
+    scope:culture = { has_cultural_pillar = heritage_central_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_xinjiang = { #Just making sure we get a pretty name for tangut and uyghur regardless of who hybridizes who.
+
+    root.culture = culture:tocharian
+    scope:culture = culture:uyghur
+
+}
+
+ouhc_carolingian = {
+
+    OR = {
+
+
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = { has_cultural_pillar = heritage_central_germanic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_central_germanic }
+        scope:culture = { has_cultural_pillar = heritage_frankish }
+    }
+}
+capital_county = {
+    title_province = { geographical_region = world_europe_west_francia }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title_province = {
+    geographical_region = world_europe_west_francia
+}
+}
+
+}
+ouhc_tingray = {
+
+    OR = {
+        capital_county = {
+            title:k_blemmyia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_somalian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_arabic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_adal = {
+
+    OR = {
+        capital_county = {
+            title:k_adal = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_somalian }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_arabic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_romanian = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_vlach }
+            scope:culture = { has_cultural_pillar = heritage_south_slavic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_south_slavic }
+        scope:culture = { has_cultural_pillar = heritage_vlach }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_icelandish = {
+
+    OR = {
+        capital_county = {
+            title:d_iceland = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_north_germanic }
+        scope:culture = { has_cultural_pillar = heritage_west_germanic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_west_germanic }
+    scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_north_germanic }
+    scope:culture = { has_cultural_pillar = heritage_brythonic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_north_germanic }
+    scope:culture = { has_cultural_pillar = heritage_goidelic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_goidelic }
+    scope:culture = { has_cultural_pillar = heritage_north_germanic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_iceland
+    }
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+ouhc_bangladeshi = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_dravidian }
+            scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_indo_aryan }
+        scope:culture = { has_cultural_pillar = heritage_dravidian }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_burman }
+    scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_indo_aryan }
+    scope:culture = { has_cultural_pillar = heritage_burman }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+OR = {
+    duchy = title:d_tosali
+    duchy = title:d_kalinga
+    duchy = title:d_suhma
+    duchy = title:d_nadia
+    duchy = title:d_vanga
+    duchy = title:d_varendra
+    duchy = title:d_arakan
+    duchy = title:d_tagaung
+    duchy = title:d_pagan
+    duchy = title:d_gauda
+    duchy = title:d_kamarupanaga
+    duchy = title:d_suhma
+}
+}
+
+}
+ouhc_yakatrin = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_ugro_permian }
+            scope:culture = { has_cultural_pillar = heritage_east_slavic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_slavic }
+        scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_east_slavic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_slavic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_ural
+        duchy = title:d_perm
+        duchy = title:d_udmurtia
+        duchy = title:d_kazan
+        duchy = title:d_volga_bulgaria
+        duchy = title:d_ostyaki
+        duchy = title:d_jalmat
+        duchy = title:d_bashkiria
+    }
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+ouhc_sibern = {
+
+    OR = {
+        capital_county = {
+            title:e_siberia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+capital_county = {
+    title:k_cuman = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_ugro_permian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_ugro_permian }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_tuva = {
+
+    OR = {
+        capital_county = {
+            title:e_mongolia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_ugro_permian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_ugro_permian }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_uyghurs = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_chinese }
+            scope:culture = { has_cultural_pillar = heritage_turkic }
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_turkic }
+        scope:culture = { has_cultural_pillar = heritage_chinese }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_tocharian }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_tocharian }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_xia = {
+
+    OR = {
+        capital_county = {
+            title:k_xia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+has_primary_title = title:k_xia
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_chinese }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_chinese }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_chinese }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_chinese }
+}
+}
+
+}
+ouhc_dzungaria = {
+
+    OR = {
+        capital_county = {
+            title:k_dzungaria = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+has_primary_title = title:k_dzungaria
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_chinese }
+        scope:culture = { has_cultural_pillar = heritage_mongolic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_chinese }
+}
+}
+
+}
+ouhc_gwyneddish = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = culture:anglo_saxon
+                root.culture = culture:english
+            }
+        scope:culture = { has_cultural_pillar = heritage_brythonic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    OR = {
+        scope:culture = culture:anglo_saxon
+        scope:culture = culture:english
+    }
+}
+}
+OR = {
+    capital_county = {
+        title:k_wales = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+primary_title = title:k_wales
+}
+
+}
+ouhc_shantly = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = culture:anglo_saxon
+                root.culture = culture:english
+            }
+        scope:culture = { has_cultural_pillar = heritage_brythonic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    OR = {
+        scope:culture = culture:anglo_saxon
+        scope:culture = culture:english
+    }
+}
+}
+OR = {
+    capital_county = {
+        title:d_cornwall = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+primary_title = title:k_wales
+}
+
+}
+ouhc_royalist = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = culture:anglo_saxon
+                root.culture = culture:english
+            }
+        scope:culture = { has_cultural_pillar = heritage_goidelic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_goidelic }
+    OR = {
+        scope:culture = culture:anglo_saxon
+        scope:culture = culture:english
+    }
+}
+}
+OR = {
+    capital_county = {
+        title:k_ireland = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+primary_title = title:k_ireland
+}
+
+}
+ouhc_gualish = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = culture:anglo_saxon
+                root.culture = culture:english
+            }
+        scope:culture = { has_cultural_pillar = heritage_goidelic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_goidelic }
+    OR = {
+        scope:culture = culture:anglo_saxon
+        scope:culture = culture:english
+    }
+}
+AND = {
+    OR = {
+        root.culture = culture:anglo_saxon
+        root.culture = culture:english
+    }
+scope:culture = { has_cultural_pillar = heritage_brythonic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    OR = {
+        scope:culture = culture:anglo_saxon
+        scope:culture = culture:english
+    }
+}
+}
+OR = {
+    capital_county = {
+        title:k_england = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+capital_county = {
+    title:d_hereford = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:d_lancaster = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:d_somerset = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:d_gloucester = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:d_bedford = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:d_northumberland = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+}
+
+}
+ouhc_trinacria_hybrid = {
+
+    capital_county = {
+        title:k_trinacria = {
+            is_de_jure_liege_or_above_target = prev
+        }
+
+}
+root.culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_berber
+        has_cultural_pillar = heritage_frankish
+    }
+}
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_berber
+        has_cultural_pillar = heritage_frankish
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:d_sicily = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+ouhc_romaioi = {
+
+    capital_county = {
+        title:e_roman_empire = {
+            is_de_jure_liege_or_above_target = prev
+        }
+
+}
+root.culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_turkic
+        has_cultural_pillar = heritage_frankish
+    }
+}
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_turkic
+        has_cultural_pillar = heritage_frankish
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:e_roman_empire = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+ouhc_turkcesi = {
+
+    capital_county = {
+        title:e_byzantium = {
+            is_de_jure_liege_or_above_target = prev
+        }
+
+}
+root.culture = {
+    OR = {
+
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_turkic
+
+    }
+}
+scope:culture = {
+    OR = {
+
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_turkic
+
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:e_byzantium = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+ouhc_paki = {
+
+    capital_county = {
+        title:k_makran = {
+            is_de_jure_liege_or_above_target = prev
+        }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_indo_aryan }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+
+AND = {
+    root.culture = { has_cultural_pillar = heritage_indo_aryan }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_indo_aryan }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:k_makran = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+ouhc_hispania = {
+
+    capital_county = {
+        title:k_valencia= {
+            is_de_jure_liege_or_above_target = prev
+        }
+
+}
+root.culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_iberian
+    }
+}
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_latin
+        has_cultural_pillar = heritage_byzantine
+        has_cultural_pillar = heritage_iberian
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:k_valencia = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+ouhc_scandinavian = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_north_germanic }
+            scope:culture = { has_cultural_pillar = heritage_balto_finnic}
+        }
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_balto_finnic }
+        scope:culture = { has_cultural_pillar = heritage_north_germanic }
+    }
+}
+
+}
+ouhc_bohemian = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = culture:czech
+
+            }
+        scope:culture = { has_cultural_pillar = heritage_central_germanic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_central_germanic }
+    OR = {
+        scope:culture = culture:czech
+
+    }
+}
+}
+
+}
+ouhc_tchequie = {
+
+    OR = {
+        AND = {
+            OR = {
+                root.culture = culture:czech
+
+            }
+        scope:culture = { has_cultural_pillar = heritage_frankish }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_frankish }
+    OR = {
+        scope:culture = culture:czech
+
+    }
+}
+}
+
+}
+ouhc_wallon_hybrid = {
+
+    capital_county = {
+        title:d_flanders = {
+            is_de_jure_liege_or_above_target = prev
+        }
+
+}
+root.culture = {
+    OR = {
+        has_cultural_pillar = heritage_frankish
+        has_cultural_pillar = heritage_central_germanic
+        has_cultural_pillar = heritage_west_germanic
+    }
+}
+scope:culture = {
+    OR = {
+        has_cultural_pillar = heritage_west_germanic
+        has_cultural_pillar = heritage_central_germanic
+        has_cultural_pillar = heritage_frankish
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+title:d_flanders = {
+    is_de_jure_liege_or_above_target = prev
+}
+}
+
+}
+ouhc_vlaemsch = {
+
+    OR = {
+        AND = {
+            root.culture = { has_cultural_pillar = heritage_frankish }
+            scope:culture = culture:dutch
+        }
+    AND = {
+        root.culture = culture:dutch
+        scope:culture = { has_cultural_pillar = heritage_frankish }
+    }
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+capital_county = {
+    NOT = {
+        title:d_flanders = {
+            is_de_jure_liege_or_above_target = prev
+        }
+}
+}
+}
+
+}
+ouhc_nogai = {
+
+    OR = {
+        capital_county = {
+            title:k_oghuz_il = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+capital_county = {
+    title:k_kimek = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:k_cuman = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_kazani = {
+
+    OR = {
+        capital_county = {
+            title:k_mordvinia = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+capital_county = {
+    title:e_volga-ural = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_volga_finnic }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_volga_finnic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_ugro_permian }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_volga_finnic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_ugro_permian }
+    scope:culture = { has_cultural_pillar = heritage_volga_finnic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_volga_finnic }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_volga_finnic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_mongolic }
+    scope:culture = { has_cultural_pillar = heritage_ugro_permian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_ugro_permian }
+    scope:culture = { has_cultural_pillar = heritage_mongolic }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_mogadishu = {
+
+    OR = {
+        capital_county = {
+            title:k_ajuraan = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_east_african }
+        scope:culture = { has_cultural_pillar = heritage_arabic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_arabic }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_somalian }
+    scope:culture = { has_cultural_pillar = heritage_east_african }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_east_african }
+    scope:culture = { has_cultural_pillar = heritage_somalian }
+}
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_bretonish = {
+
+    OR = {
+        capital_county = {
+            title:k_brittany = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_west_germanic }
+        scope:culture = { has_cultural_pillar = heritage_brythonic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    scope:culture = { has_cultural_pillar = heritage_west_germanic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    scope:culture = { has_cultural_pillar = heritage_goidelic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_goidelic }
+    scope:culture = { has_cultural_pillar = heritage_brythonic }
+}
+
+}
+any_sub_realm_county = {
+    OR = {
+        culture = root.culture
+        culture = scope:culture
+    }
+}
+
+}
+ouhc_azerbaijan = {
+
+    OR = {
+        capital_county = {
+            title:d_azerbaijan = {
+                is_de_jure_liege_or_above_target = prev
+            }
+    }
+capital_county = {
+    title:d_greater_armenia = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+capital_county = {
+    title:d_shirvan = {
+        is_de_jure_liege_or_above_target = prev
+    }
+}
+
+}
+OR = {
+    AND = {
+        root.culture = { has_cultural_pillar = heritage_iranian }
+        scope:culture = { has_cultural_pillar = heritage_turkic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_turkic }
+    scope:culture = { has_cultural_pillar = heritage_byzantine }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_byzantine }
+    scope:culture = { has_cultural_pillar = heritage_turkic }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iranian }
+    scope:culture = { has_cultural_pillar = heritage_byzantine }
+}
+AND = {
+    root.culture = { has_cultural_pillar = heritage_byzantine }
+    scope:culture = { has_cultural_pillar = heritage_iranian }
+}
+}
+any_sub_realm_county = {
+    OR = {
+        duchy = title:d_greater_armenia
+        duchy = title:d_azerbaijan
+        duchy = title:d_shirvan
+    }
+OR = {
+    culture = root.culture
+    culture = scope:culture
+}
+}
+
+}
+ouhc_cushite = {
+
+    OR = {
+        AND = {
+            root.culture = culture:egyptian
+            scope:culture = culture:nubian
+        }
+    AND = {
+        root.culture = culture:nubian
+        scope:culture = culture:egyptian
+    }
+}
+
+
+}
+ouhc_judios = {
+
+    OR = {
+        AND = {
+            OR = {
+
+                root.culture = culture:sephardi
+            }
+        scope:culture = { has_cultural_pillar = heritage_iberian }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_iberian }
+    OR = {
+        scope:culture = culture:sephardi
+
+    }
+}
+}
+
+}
+ouhc_viking = {
+
+    OR = {
+        AND = {
+            OR = {
+
+                root.culture = culture:norse
+            }
+        scope:culture = { has_cultural_pillar = heritage_brythonic }
+    }
+AND = {
+    root.culture = { has_cultural_pillar = heritage_brythonic }
+    OR = {
+        scope:culture = culture:norse
+
+    }
+}
+}
+
+}
+
+ouhc_ME_bari = { # Emirate of Bari
+	
+		capital_county = {
+			title:c_bari = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		OR = {
+			AND = {
+				OR = {
+					scope:culture = { has_cultural_pillar = heritage_arabic }
+					scope:culture = { has_cultural_pillar = language_arabic }
+					scope:culture = { has_cultural_pillar = heritage_berber }
+				}
+				OR = {
+					scope:other_culture = { has_cultural_pillar = heritage_latin }
+					scope:other_culture = { has_cultural_pillar = heritage_frankish }
+				}
+			}
+			AND = {
+				OR = {
+					scope:culture = { has_cultural_pillar = heritage_latin }
+					scope:culture = { has_cultural_pillar = heritage_frankish }
+				}
+				OR = {
+					scope:other_culture = { has_cultural_pillar = heritage_arabic }
+					scope:other_culture = { has_cultural_pillar = language_arabic }
+					scope:other_culture = { has_cultural_pillar = heritage_berber }
+				}
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+		}
+	
+}
+
+ouhc_ME_neapolitan_hybrid = {
+	
+		capital_county = {
+			title:k_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			NOT = {
+				title:d_sicily = {
+					is_de_jure_liege_or_above_target = prev
+				}
+			}
+		}
+		scope:culture = {
+			OR = {
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = heritage_byzantine
+				has_cultural_pillar = heritage_berber
+			}
+		}
+		scope:other_culture = {
+			OR = {
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = heritage_byzantine
+				has_cultural_pillar = heritage_berber
+				has_cultural_pillar = heritage_arabic
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+			title:d_capua = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+	
+}
+
+ouhc_ME_siculo_norman = {
+	
+		capital_county = {
+			title:k_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		scope:culture = culture:norman
+		scope:other_culture = {
+			OR = {
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = heritage_byzantine
+				has_cultural_pillar = heritage_arabic
+				has_cultural_pillar = language_arabic
+				has_cultural_pillar = heritage_berber
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+		}
+	
+}
+
+## Additions
+
+ouhc_ME_siculo_barbari = {
+	
+		capital_county = {
+			title:k_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		scope:culture = { has_cultural_pillar = heritage_berber }
+		scope:other_culture = {
+			OR = {
+				this = culture:norman
+				any_parent_culture_or_above = { this = culture:norman }
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = heritage_arabic
+				has_cultural_pillar = heritage_byzantine
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+		}
+	
+}
+
+ouhc_ME_siculo_greek_hybrid = {
+	
+		capital_county = {
+			title:d_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		scope:culture = {
+			AND = {
+				has_cultural_pillar = language_greek
+				has_cultural_pillar = heritage_byzantine
+			}
+		}
+		scope:other_culture = {
+			OR = {
+				this = culture:norman
+				any_parent_culture_or_above = { this = culture:norman }
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = heritage_arabic
+				has_cultural_pillar = heritage_berber
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+		}
+	
+}
+
+ouhc_ME_qalawri_hybrid = { # South Italy was sometines refered to as Qalawriyya by Arabic sources
+	
+		capital_county = {
+			title:k_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			NOT = {
+				title:d_sicily = {
+					is_de_jure_liege_or_above_target = prev
+				}
+			}
+		}
+		scope:culture = {
+			OR = {
+				has_cultural_pillar = heritage_arabic
+				has_cultural_pillar = language_arabic
+			}
+		}
+		scope:other_culture = {
+			OR = {
+				has_cultural_pillar = heritage_latin
+				has_cultural_pillar = heritage_byzantine
+				has_cultural_pillar = heritage_berber
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+			title:d_capua = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+	
+}
+
+ouhc_ME_italo_greek = {
+	
+		faith.religious_head_title = title:k_papal_state
+		capital_county = {
+			title:k_sicily = {
+				is_de_jure_liege_or_above_target = prev
+			}
+			NOT = {
+				OR = {
+					title:d_sicily = {
+						is_de_jure_liege_or_above_target = prev
+					}
+					title:d_calabria = {
+						is_de_jure_liege_or_above_target = prev
+					}
+				}
+			}
+		}
+		scope:culture = {
+			OR = {
+				AND = {
+					has_cultural_pillar = language_greek
+					has_cultural_pillar = heritage_byzantine
+				}
+				has_cultural_pillar = heritage_latin
+			}
+		}
+		scope:other_culture = {
+			OR = {
+				AND = {
+					has_cultural_pillar = language_greek
+					has_cultural_pillar = heritage_byzantine
+				}
+				has_cultural_pillar = heritage_latin
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+		}
+	
+}
+
+ouhc_ME_italo_greek_calabria = {
+	
+		faith.religious_head_title = title:k_papal_state
+		capital_county = {
+			title:d_calabria = {
+				is_de_jure_liege_or_above_target = prev
+			}
+		}
+		scope:culture = {
+			OR = {
+				AND = {
+					has_cultural_pillar = language_greek
+					has_cultural_pillar = heritage_byzantine
+				}
+				has_cultural_pillar = heritage_latin
+			}
+		}
+		scope:other_culture = {
+			OR = {
+				AND = {
+					has_cultural_pillar = language_greek
+					has_cultural_pillar = heritage_byzantine
+				}
+				has_cultural_pillar = heritage_latin
+			}
+		}
+		any_sub_realm_county = {
+			OR = {
+				culture = scope:culture
+				culture = scope:other_culture
+			}
+		}
+	
+}
+
+ouhc_ME_iqritshi_hybrid = { # Arabic-Kretan culture
+	
+		OR = {
+			AND = {
+				OR = {
+					scope:culture = { has_cultural_pillar = heritage_arabic }
+					scope:culture = { has_cultural_pillar = language_arabic }
+				}
+				scope:other_culture = { has_cultural_pillar = heritage_byzantine }
+			}
+			AND = {
+				scope:culture = { has_cultural_pillar = heritage_byzantine }
+				OR = {
+					scope:other_culture = { has_cultural_pillar = heritage_arabic }
+					scope:other_culture = { has_cultural_pillar = language_arabic }
+				}
+			}
+		}
+		OR = {
+			capital_county = {
+				title:k_krete = {
+					is_de_jure_liege_or_above_target = prev
+				}
+			}
+			primary_title = title:k_krete
+			primary_title = title:d_krete
+		}
+	
+}
+
+ouhc_ME_qubrusi_hybrid = { # Arabic-Cypriot culture
+	
+		OR = {
+			AND = {
+				OR = {
+					scope:culture = { has_cultural_pillar = heritage_arabic }
+					scope:culture = { has_cultural_pillar = language_arabic }
+				}
+				scope:other_culture = { has_cultural_pillar = heritage_byzantine }
+			}
+			AND = {
+				scope:culture = { has_cultural_pillar = heritage_byzantine }
+				OR = {
+					scope:other_culture = { has_cultural_pillar = heritage_arabic }
+					scope:other_culture = { has_cultural_pillar = language_arabic }
+				}
+			}
+		}
+		OR = {
+			capital_county = {
+				title:k_cyprus = {
+					is_de_jure_liege_or_above_target = prev
+				}
+			}
+			primary_title = title:k_cyprus
+			primary_title = title:d_cyprus
+		}
+	
+}
+
+ouhc_ME_ahwazi_hybrid = { # Arabs of Ahvaz/al-Ahwaz
+	
+		OR = {
+			AND = {
+				OR = {
+					scope:culture = { has_cultural_pillar = heritage_arabic }
+					scope:culture = { has_cultural_pillar = language_arabic }
+				}
+				scope:other_culture = { has_cultural_pillar = heritage_iranian }
+			}
+			AND = {
+				scope:culture = { has_cultural_pillar = heritage_iranian }
+				OR = {
+					scope:other_culture = { has_cultural_pillar = heritage_arabic }
+					scope:other_culture = { has_cultural_pillar = language_arabic }
+				}
+			}
+		}
+		OR = {
+			capital_county = {
+				title:d_khuzestan = {
+					is_de_jure_liege_or_above_target = prev
+				}
+			}
+			primary_title = title:d_khuzestan
+		}
+	
+}
+
+ouhc_ME_khache = { # Tibetian Muslims, name came from the Kashmiri Muslims who settled in Tibet and took Tibetian wives
+	
+		faith = { religion_tag = islam_religion }
+		OR = {
+			AND = {
+				scope:culture = { has_cultural_pillar = language_kashmiri }
+				scope:other_culture = { has_cultural_pillar = heritage_tibetan }
+			}
+			AND = {
+				scope:culture = { has_cultural_pillar = heritage_tibetan }
+				scope:other_culture = { has_cultural_pillar = language_kashmiri }
+			}
+		}
+		any_sub_realm_county = {
+			faith = { religion_tag = islam_religion }
+		}
+	
+}
+
+ouhc_has_a_cool_flavor = {
+	OR = {
+		has_game_rule = only_unique_hybrid_cultures_disabled
+		ouhc_azeri_hybrid = yes
+		ouhc_anatolian_turkish = yes
+		AND = {
+			NOT = {
+				has_game_rule = only_unique_hybrid_cultures_strict
+				has_game_rule = only_unique_hybrid_cultures_ultra_strict
+			}
+			ouhc_norse_gael = yes
+		}
+		ouhc_danelander = yes
+		ouhc_engelsk = yes
+		AND = {
+			NOT = {
+				has_game_rule = only_unique_hybrid_cultures_strict
+				has_game_rule = only_unique_hybrid_cultures_ultra_strict
+			}
+			ouhc_anglo_norse = yes
+		}
+		ouhc_hindustani_proper = yes
+		ouhc_rhinelander = yes
+		ouhc_turko_iranian = yes
+		ouhc_turko_afghan = yes
+		ouhc_ulster_scots = yes
+		ouhc_romansh_hybrid = yes
+		ouhc_swiss = yes
+		ouhc_transylvanian = yes
+		ouhc_alsatian = yes
+		ouhc_vlaemsch = yes
+		ouhc_khalkha = yes
+		ouhc_himalayan = yes
+		ouhc_angevin_hybrid = yes
+		ouhc_kazakh = yes
+		ouhc_kurlander = yes
+		ouhc_livonian = yes
+		ouhc_moroccan_hybrid = yes
+		ouhc_algerian_hybrid = yes
+		ouhc_tripolitanian_hybrid = yes
+		ouhc_tunisian_hybrid = yes
+		ouhc_kuzarim = yes
+		ouhc_siddi = yes
+		ouhc_bari = yes
+		ouhc_gyalrong = yes
+		ouhc_lebanese_hybrid = yes
+		ouhc_outremer = yes
+		ouhc_oltremare = yes
+		ouhc_ultramar = yes
+		ouhc_jerusalemer = yes
+		ouhc_jeruzaleman = yes
+		ouhc_kulfoldi = yes
+		ouhc_dramor = yes
+		ouhc_coigriche = yes
+		ouhc_arpitan_hybrid = yes
+		ouhc_new_english_hybrid = yes
+		ouhc_upper_saxon_hybrid = yes
+		ouhc_dobrujan = yes
+		ouhc_aromanian = yes
+		ouhc_dalmatian_hybrid = yes
+		ouhc_neapolitan_hybrid = yes
+		AND = {
+			NOT = {
+				has_game_rule = only_unique_hybrid_cultures_strict
+				has_game_rule = only_unique_hybrid_cultures_ultra_strict
+			}
+			ouhc_siculo_norman = yes
+		}
+		ouhc_arvorigeg = yes
+		ouhc_gallo = yes
+		ouhc_scota = yes
+		ouhc_parsi_hybrid = yes
+		ouhc_arvanite_hybrid = yes
+		ouhc_wendish_hybrid = yes
+		ouhc_bohemian_hybrid = yes
+		ouhc_gasmouloi_hybrid = yes
+		ouhc_aquitanian_hybrid = yes
+		ouhc_griko_hybrid = yes
+		ouhc_egyptiote_hybrid = yes
+		ouhc_shirazi = yes
+		ouhc_goryeo_hybrid = yes
+		ouhc_samhan_hybrid = yes
+
+		# RICE COMP
+		trigger_if = {
+			limit = { is_RICE_loaded = yes }
+			ouhc_RICE_wahati_hybrid = yes
+			ouhc_RICE_monguor = yes
+			ouhc_RICE_wakhi = yes
+			ouhc_RICE_balti_hybrid = yes
+		}
+
+		# MORE HYBRID COMP
+		#ouhc_austmen = yes
+		#ouhc_saharan = yes
+		#ouhc_burgundy = yes
+		#ouhc_piemont = yes
+		#ouhc_alsatian = yes
+		#ouhc_srilankan = yes
+		#ouhc_deccan = yes
+		#ouhc_andhran = yes
+		#ouhc_vijayanagara = yes
+		#ouhc_karnatan = yes
+		#ouhc_gondwanan = yes
+		#ouhc_biharn = yes
+		#ouhc_khakassian = yes
+		#ouhc_judaea = yes
+		#ouhc_syrian = yes
+		#ouhc_rhineish = yes
+		#ouhc_sachsen = yes
+		#ouhc_francisch = yes
+		#ouhc_novgorodian_hybrid = yes
+		#ouhc_muscovite = yes
+		#ouhc_ryzani = yes
+		#ouhc_astrakhan = yes
+		#ouhc_turko_iranian = yes
+		#ouhc_uzbeck = yes
+		#ouhc_uzbecks = yes
+		#ouhc_levkhanate = yes
+		#ouhc_ilkhanate = yes
+		#ouhc_khorasan = yes
+		#ouhc_turkmeni = yes
+		#ouhc_irani = yes
+		#ouhc_scotland = yes
+		#ouhc_ireland = yes
+		#ouhc_hejazi = yes
+		#ouhc_koumanoi = yes
+		#ouhc_gothic = yes
+		#ouhc_circassian = yes
+		#ouhc_cossack = yes
+		#ouhc_ukranian = yes
+		#ouhc_northumberland = yes
+		#ouhc_dagestani = yes
+		#ouhc_crimean = yes
+		#ouhc_macedonian = yes
+		#ouhc_macedon = yes
+		#ouhc_albanian = yes
+		#ouhc_sclaveni = yes
+		#ouhc_austrian_hybrid = yes
+		#ouhc_osterreich = yes
+		#ouhc_gottscheerish = yes
+		#ouhc_slovakian = yes
+		#ouhc_sudanese = yes
+		#ouhc_belarus = yes
+		#ouhc_lettic = yes
+		#ouhc_tartar = yes
+		#ouhc_afrikaner = yes
+		#ouhc_ural = yes
+		#ouhc_piedmont_hybrid = yes
+		#ouhc_arpitan_hybrid = yes
+		#ouhc_neapolitan_hybrid = yes
+		#ouhc_neapolitanisch = yes
+		#ouhc_siculo_norman = yes
+		#ouhc_sevillan = yes
+		#ouhc_porto = yes
+		#ouhc_madridian = yes
+		#ouhc_turko_afghan = yes
+		#ouhc_chagatai = yes
+		#ouhc_granada = yes
+		#ouhc_srinagar = yes
+		#ouhc_kachee = yes
+		#ouhc_amdo = yes
+		#ouhc_gdanski = yes
+		#ouhc_jagiellon = yes
+		#ouhc_pruessen = yes
+		#ouhc_jomsviking = yes
+		#ouhc_romanisch = yes
+		#ouhc_kham = yes
+		#ouhc_kochi = yes
+		#ouhc_mamluk = yes
+		#ouhc_mamluks = yes
+		#ouhc_tajikistani = yes
+		#ouhc_iraq = yes
+		#ouhc_yazidis = yes
+		#ouhc_khuzestani = yes
+		#ouhc_vandal = yes
+		#ouhc_massalian = yes
+		#ouhc_tuareg = yes
+		#ouhc_highlander = yes
+		#ouhc_mali = yes
+		#ouhc_romantic = yes
+		#ouhc_hemshinli = yes
+		#ouhc_assyrian = yes
+		#ouhc_timbuktu = yes
+		#ouhc_sokci = yes
+		#ouhc_halychnians = yes
+		#ouhc_darfur = yes
+		#ouhc_kong = yes
+		#ouhc_ghanan = yes
+		#ouhc_nigerian = yes
+		#ouhc_oyo = yes
+		#ouhc_gurma = yes
+		#ouhc_songhay = yes
+		#ouhc_xinjiang = yes
+		#ouhc_tingray = yes
+		#ouhc_adal = yes
+		#ouhc_romanian = yes
+		#ouhc_icelandish = yes
+		#ouhc_bangladeshi = yes
+		#ouhc_yakatrin = yes
+		#ouhc_sibern = yes
+		#ouhc_tuva = yes
+		#ouhc_uyghurs = yes
+		#ouhc_xia = yes
+		#ouhc_dzungaria = yes
+		#ouhc_gwyneddish = yes
+		#ouhc_shantly = yes
+		#ouhc_royalist = yes
+		#ouhc_gualish = yes
+		#ouhc_trinacria_hybrid = yes
+		#ouhc_romaioi = yes
+		#ouhc_turkcesi = yes
+		#ouhc_paki = yes
+		#ouhc_hispania = yes
+		#ouhc_scandinavian = yes
+		#ouhc_bohemian = yes
+		#ouhc_tchequie = yes
+		#ouhc_wallon_hybrid = yes
+		#ouhc_vlaemsch = yes
+		#ouhc_nogai = yes
+		#ouhc_kazani = yes
+		#ouhc_mogadishu = yes
+		#ouhc_bretonish = yes
+		#ouhc_azerbaijan = yes
+		#ouhc_cushite = yes
+		#ouhc_judios = yes
+		#ouhc_viking = yes
+
+		# ME COMP
+		trigger_if = {
+			limit = { ME_is_loaded = yes }
+			ouhc_ME_bari = yes
+			ouhc_ME_neapolitan_hybrid = yes
+			ouhc_ME_siculo_norman = yes
+			ouhc_ME_siculo_barbari = yes
+			ouhc_ME_siculo_greek_hybrid = yes
+			ouhc_ME_qalawri_hybrid = yes
+			ouhc_ME_italo_greek = yes
+			ouhc_ME_italo_greek_calabria = yes
+			ouhc_ME_iqritshi_hybrid = yes
+			ouhc_ME_qubrusi_hybrid = yes
+			ouhc_ME_ahwazi_hybrid = yes
+			ouhc_ME_khache = yes
+		}
+	}
+}
