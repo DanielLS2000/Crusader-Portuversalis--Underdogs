@@ -1,0 +1,8 @@
+﻿CE_dynn_dudleby = {
+	name = "dynn_dudleby"
+	culture = "dudlebian"
+}
+CE_dynn_besprem = {
+	name = "dynn_besprem"
+	culture = "blatno_slavic"
+}

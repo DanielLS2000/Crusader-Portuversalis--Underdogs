@@ -1,0 +1,48 @@
+﻿#namespace = british_flavour
+#
+#
+# Dynamic Flavour events for the region
+# british_flavour.0001-0009									
+#
+#Actual Renaming Event
+#
+#british_flavour.0001 = {
+#	type = character_event
+#	title = british_flavour.0001.t
+#	desc = british_flavour.0001.desc
+#	theme = battle
+#	left_portrait = {
+#		character = root
+#		animation = fear
+#	}
+#
+#	immediate = {
+#		play_music_cue = "mx_cue_combat_2"
+#		set_global_variable = {
+#			name = fall_of_dumbarton_rock
+#			value = yes
+#		}
+#	}
+#	
+#	option = {
+#		name = british_flavour.0001.a
+#		
+#		hidden_effect = {
+#			root = {
+#				every_held_title = { 
+#					update_dynamic_coa = yes 
+#				}
+#			}
+#			title:d_galloway = {
+#				set_title_name = d_galloway_original
+#			}
+#			title:c_lennox = {
+#				set_title_name = c_lennox_gwvan
+#			}
+#			title:b_dumbarton = {
+#				set_title_name = b_dumbarton_gwvan
+#			}
+#		}
+#	}
+#
+#}

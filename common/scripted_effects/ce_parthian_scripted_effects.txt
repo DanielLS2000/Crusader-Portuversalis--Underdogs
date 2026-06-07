@@ -1,0 +1,52 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# PARTHIAN CULTURE - HISTORICAL FIXES
+#
+##############################################
+ce_parthian_setup_effect = {	
+
+	# Historical Character Culture Shifts
+	character:159546 = {
+		set_culture = culture:parthian
+	}
+	character:159547 = {
+		set_culture = culture:parthian
+	}
+	character:159548 = {
+		set_culture = culture:parthian
+	}
+	character:159549 = {
+		set_culture = culture:parthian
+	}
+	character:159550 = {
+		set_culture = culture:parthian
+	}
+	character:159551 = {
+		set_culture = culture:parthian
+	}
+	character:159552 = {
+		set_culture = culture:parthian
+	}
+	character:159553 = {
+		set_culture = culture:parthian
+	}
+	character:159554 = {
+		set_culture = culture:parthian
+	}
+	character:159555 = {
+		set_culture = culture:parthian
+	}
+	character:159556 = {
+		set_culture = culture:parthian
+	}
+	character:159557 = {
+		set_culture = culture:parthian
+	}
+}	

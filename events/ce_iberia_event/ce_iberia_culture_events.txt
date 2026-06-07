@@ -1,0 +1,23 @@
+﻿namespace = iberian_culture
+
+
+# Assimilation of Navarro-Aragonés
+# iberian_culture.0001-0009													
+
+iberian_culture.0001 = {
+	scope = none
+	hidden = yes
+
+	immediate = {
+		
+		culture:aragonese = {
+			set_culture_name = {
+				noun = "aragonese"
+				collective_noun = "aragonese_collective_noun"
+				prefix = "aragonese_prefix"
+			}
+		}
+
+	}
+
+}

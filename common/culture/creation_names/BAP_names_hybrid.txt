@@ -1,0 +1,95 @@
+﻿hadiyya = {
+	trigger = {
+		OR = {
+			AND = {
+				scope:culture = culture:harla
+				scope:other_culture = culture:sidama
+			}
+			AND = {
+				scope:culture = culture:sidama
+				scope:other_culture = culture:harla
+			}
+		}
+	}
+	hybrid = yes
+}
+
+harari = {
+	trigger = {
+		OR = {
+			AND = {
+				OR = {
+					scope:culture = culture:ethiopian
+					scope:culture = culture:tigray
+					scope:culture = culture:argobba
+				}
+				scope:other_culture = culture:harla
+			}
+			AND = {
+				scope:culture = culture:harla
+				OR = {
+					scope:other_culture = culture:ethiopian
+					scope:other_culture = culture:tigray
+					scope:culture = culture:argobba 
+				}
+			}
+		}
+	}
+	hybrid = yes
+}
+
+gurage = {
+	trigger = {
+		OR = {
+			AND = {
+				OR = {
+					scope:culture = culture:ethiopian
+					scope:culture = culture:tigray
+					scope:culture = culture:argobba
+				}
+				scope:other_culture = culture:sidama
+			}
+			AND = {
+				scope:culture = culture:sidama
+				OR = {
+					scope:other_culture = culture:ethiopian
+					scope:other_culture = culture:tigray
+					scope:culture = culture:argobba
+				}
+			}
+		}
+	}
+	hybrid = yes
+}
+
+songhai = {
+	trigger = {
+		OR = {
+			AND = {
+				scope:culture = culture:gaw
+				scope:other_culture = culture:sorko
+			}
+			AND = {
+				scope:culture = culture:sorko
+				scope:other_culture = culture:gaw
+			}
+		}
+	}
+	hybrid = yes
+}
+
+abakwariga = {
+	trigger = {
+		OR = {
+			AND = {
+				scope:culture = culture:jukun
+				scope:other_culture = culture:hausa
+			}
+			AND = {
+				scope:culture = culture:hausa
+				scope:other_culture = culture:jukun
+			}
+		}
+	}
+	hybrid = yes
+}

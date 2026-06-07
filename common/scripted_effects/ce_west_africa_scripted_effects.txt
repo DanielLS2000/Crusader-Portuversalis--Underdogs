@@ -1,0 +1,994 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# WEST AFRICA CULTURES - FIXES
+#
+##############################################
+ce_west_africa_867_setup_effect = {	
+
+	# Scopes
+	culture:akan = { save_scope_as = akan }
+
+	# Innovations
+    culture:kibsi = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:lilse = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:senufo = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:konkomba = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:gur = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kurumba = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kulango = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kulango = {
+        get_all_innovations_from = scope:akan
+    }
+
+	title:c_upper_gurma = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_gondo = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_kurumba = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_bandiagara = {
+		set_county_culture = culture:kurumba
+	}
+
+	title:c_lobi = {
+		set_county_culture = culture:lilse
+	}
+
+	title:c_nyene = {
+		set_county_culture = culture:senufo
+	}
+
+	title:c_arawan = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_djanet = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_tessalit = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_tadmekka = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_air = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_takkeda = {
+		set_county_culture = culture:tuareg
+	}
+
+	title:c_worodugu = {
+		set_county_culture = culture:gur
+	}
+	title:c_loropeni = {
+		set_county_culture = culture:gur
+	}
+	title:c_boron = {
+		set_county_culture = culture:gur
+	}
+	title:c_leraba = {
+		set_county_culture = culture:gur
+	}
+	title:c_kong = {
+		set_county_culture = culture:gur
+	}
+	title:c_wa = {
+		set_county_culture = culture:gur
+	}
+	title:c_ilo = {
+		set_county_culture = culture:gur
+	}
+	title:c_gurma = {
+		set_county_culture = culture:gur
+	}
+	title:c_biun = {
+		set_county_culture = culture:gur
+	}
+	title:c_kuisugu = {
+		set_county_culture = culture:gur
+	}
+	title:c_dendi = {
+		set_county_culture = culture:gur
+	}
+	title:c_pendjari = {
+		set_county_culture = culture:gur
+	}
+
+	title:c_afram = {
+		set_county_culture = culture:guan
+	}
+	title:c_kwahu-akyem = {
+		set_county_culture = culture:guan
+	}
+	title:c_nanumba = {
+		set_county_culture = culture:guan
+	}
+	title:c_dagomba = {
+		set_county_culture = culture:guan
+	}
+	title:c_gonja = {
+		set_county_culture = culture:guan
+	}
+	
+	title:c_attie = {
+		set_county_culture = culture:kru
+	}		
+	title:c_dabou = {
+		set_county_culture = culture:kru
+	}
+	title:c_dibri = {
+		set_county_culture = culture:kru
+	}
+	title:c_nzi = {
+		set_county_culture = culture:kru
+	}
+
+	title:c_allaqi = {
+		set_county_culture = culture:beja
+	}
+
+	title:c_kyadya = {
+		set_county_culture = culture:yoruba
+	}
+	title:c_ifonyin = {
+		set_county_culture = culture:yoruba
+	}
+
+	title:c_nikki = {
+		set_county_culture = culture:baatonu
+	}		
+	title:c_bussa = {
+		set_county_culture = culture:baatonu
+	}		
+	title:c_ilesa = {
+		set_county_culture = culture:baatonu
+	}		
+	title:c_djugu = {
+		set_county_culture = culture:baatonu
+	}
+
+	title:c_kurmina = {
+		set_county_culture = culture:zarma
+	}
+	title:c_kouga = {
+		set_county_culture = culture:zarma
+	}
+	title:c_tirakka = {
+		set_county_culture = culture:zarma
+	}
+
+	title:c_daboya = {
+		set_county_culture = culture:konkomba
+	}
+	title:c_po = {
+		set_county_culture = culture:konkomba
+	}
+	title:c_mamprusi = {
+		set_county_culture = culture:konkomba
+	}
+
+	title:c_dyamare = {
+		set_county_culture = culture:sorko
+	}
+
+	title:c_zarma = {
+		set_county_culture = culture:gaw
+	}
+
+	title:c_worodugu = {
+		set_county_culture = culture:senufo
+	}
+	title:c_boron = {
+		set_county_culture = culture:senufo
+	}
+	title:c_leraba = {
+		set_county_culture = culture:senufo
+	}
+
+	title:c_wa = {
+		set_county_culture = culture:kulango
+	}
+	title:c_loropeni = {
+		set_county_culture = culture:kulango
+	}
+	title:c_kong = {
+		set_county_culture = culture:kulango
+	}
+
+	title:c_todo = {
+		set_county_culture = culture:ewe
+	}
+	title:c_savalu = {
+		set_county_culture = culture:ewe
+	}
+	title:c_sokode = {
+		set_county_culture = culture:ewe
+	}
+	title:c_abomey = {
+		set_county_culture = culture:ewe
+	}
+	title:c_ewe = {
+		set_county_culture = culture:ewe
+	}
+
+	title:c_jowol = {
+		set_county_culture = culture:serer
+	}
+	title:c_silla = {
+		set_county_culture = culture:serer
+	}
+	title:c_galam = {
+		set_county_culture = culture:serer
+	}
+
+	title:c_fellata = {
+		set_county_culture = culture:sao
+	}
+	title:c_yau = {
+		set_county_culture = culture:sao
+	}
+	title:c_kagha = {
+		set_county_culture = culture:sao
+	}
+
+	title:c_fitri = {
+		set_county_culture = culture:zaghawa
+	}		
+	title:c_ghazzal = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_kadam = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_wadai = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_dar_sila = {
+		set_county_culture = culture:zaghawa
+	}
+
+	title:c_wagadugu = {
+		set_county_culture = culture:kibsi
+	}		
+	title:c_yatenga = {
+		set_county_culture = culture:kibsi
+	}
+	title:c_seno = {
+		set_county_culture = culture:kibsi
+	}
+
+	title:c_igala = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_kwararafa = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_keffi = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_opanda = {
+		set_county_culture = culture:akpoto
+	}
+
+	title:c_ijaw = {
+		set_county_culture = culture:ijaw
+	}
+
+	title:c_fika = {
+		set_county_culture = culture:jukun
+	}
+
+	title:c_gojjam = {
+		set_county_faith = faith:waaqism_pagan
+	}
+
+	if = {
+		limit = {
+			current_date > 916.1.1
+		}
+		title:c_lasta = {
+			set_county_culture = culture:agaw
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1060.1.1
+		}
+		title:c_kwararafa = {
+			set_county_culture = culture:jukun
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1070.1.1
+		}
+		title:c_bilma = {
+			set_county_culture = culture:kanuri
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1080.1.1
+		}
+		title:c_yau = {
+			set_county_culture = culture:kanuri
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1065.1.1
+		}
+		title:c_hayq = {
+			set_county_culture = culture:ethiopian
+		}
+		title:c_kumasi = {
+			set_county_culture = culture:akan
+		}
+	}
+}
+
+ce_west_africa_1066_setup_effect = {	
+
+	# Scopes
+	culture:akan = { save_scope_as = akan }
+
+	# Innovations
+    culture:kibsi = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:lilse = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:senufo = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:konkomba = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:gur = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kurumba = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kulango = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kulango = {
+        get_all_innovations_from = scope:akan
+    }
+
+	title:c_upper_gurma = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_gondo = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_kurumba = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_bandiagara = {
+		set_county_culture = culture:kurumba
+	}
+
+	title:c_lobi = {
+		set_county_culture = culture:lilse
+	}
+
+	title:c_nyene = {
+		set_county_culture = culture:senufo
+	}
+
+	title:c_arawan = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_djanet = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_tessalit = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_tadmekka = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_air = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_takkeda = {
+		set_county_culture = culture:tuareg
+	}
+
+	title:c_worodugu = {
+		set_county_culture = culture:gur
+	}
+	title:c_loropeni = {
+		set_county_culture = culture:gur
+	}
+	title:c_boron = {
+		set_county_culture = culture:gur
+	}
+	title:c_leraba = {
+		set_county_culture = culture:gur
+	}
+	title:c_kong = {
+		set_county_culture = culture:gur
+	}
+	title:c_wa = {
+		set_county_culture = culture:gur
+	}
+	title:c_gurma = {
+		set_county_culture = culture:gur
+	}
+	title:c_biun = {
+		set_county_culture = culture:gur
+	}
+	title:c_kuisugu = {
+		set_county_culture = culture:gur
+	}
+	title:c_ilo = {
+		set_county_culture = culture:gur
+	}
+	title:c_dendi = {
+		set_county_culture = culture:gur
+	}
+	title:c_pendjari = {
+		set_county_culture = culture:gur
+	}
+
+	title:c_afram = {
+		set_county_culture = culture:guan
+	}		
+	title:c_kwahu-akyem = {
+		set_county_culture = culture:guan
+	}		
+	title:c_nanumba = {
+		set_county_culture = culture:guan
+	}
+	title:c_dagomba = {
+		set_county_culture = culture:guan
+	}
+	title:c_gonja = {
+		set_county_culture = culture:guan
+	}
+		
+	title:c_attie = {
+		set_county_culture = culture:kru
+	}		
+	title:c_dabou = {
+		set_county_culture = culture:kru
+	}
+	title:c_dibri = {
+		set_county_culture = culture:kru
+	}
+	title:c_nzi = {
+		set_county_culture = culture:kru
+	}
+
+	title:c_allaqi = {
+		set_county_culture = culture:beja
+	}
+
+	title:c_kyadya = {
+		set_county_culture = culture:yoruba
+	}
+	title:c_ifonyin = {
+		set_county_culture = culture:yoruba
+	}
+	
+	title:c_nikki = {
+		set_county_culture = culture:baatonu
+	}
+	title:c_bussa = {
+		set_county_culture = culture:baatonu
+	}
+	title:c_ilesa = {
+		set_county_culture = culture:baatonu
+	}
+	title:c_djugu = {
+		set_county_culture = culture:baatonu
+	}
+
+	title:c_kurmina = {
+		set_county_culture = culture:zarma
+	}
+	title:c_kouga = {
+		set_county_culture = culture:zarma
+	}
+	title:c_tirakka = {
+		set_county_culture = culture:zarma
+	}
+
+	title:c_daboya = {
+		set_county_culture = culture:konkomba
+	}
+	title:c_po = {
+		set_county_culture = culture:konkomba
+	}
+	title:c_mamprusi = {
+		set_county_culture = culture:konkomba
+	}
+
+	title:c_dyamare= {
+		set_county_culture = culture:sorko
+	}
+
+	title:c_zarma = {
+		set_county_culture = culture:gaw
+	}
+
+	title:c_worodugu = {
+		set_county_culture = culture:senufo
+	}
+	title:c_boron = {
+		set_county_culture = culture:senufo
+	}
+	title:c_leraba = {
+		set_county_culture = culture:senufo
+	}
+
+	title:c_wa = {
+		set_county_culture = culture:kulango
+	}
+	title:c_loropeni = {
+		set_county_culture = culture:kulango
+	}
+	title:c_kong = {
+		set_county_culture = culture:kulango
+	}
+
+	title:c_todo = {
+		set_county_culture = culture:ewe
+	}
+	title:c_savalu = {
+		set_county_culture = culture:ewe
+	}
+	title:c_sokode = {
+		set_county_culture = culture:ewe
+	}
+	title:c_abomey = {
+		set_county_culture = culture:ewe
+	}
+	title:c_ewe = {
+		set_county_culture = culture:ewe
+	}
+
+	title:c_jowol = {
+		set_county_culture = culture:serer
+	}
+	title:c_silla = {
+		set_county_culture = culture:serer
+	}
+	title:c_galam = {
+		set_county_culture = culture:serer
+	}
+	
+	title:c_fitri = {
+		set_county_culture = culture:zaghawa
+	}		
+	title:c_ghazzal = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_kadam = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_wadai = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_dar_sila = {
+		set_county_culture = culture:zaghawa
+	}
+
+	title:c_fellata = {
+		set_county_culture = culture:sao
+	}	
+	title:c_yau = {
+		set_county_culture = culture:sao
+	}
+	title:c_kagha = {
+		set_county_culture = culture:sao
+	}
+
+	title:c_wagadugu = {
+		set_county_culture = culture:kibsi
+	}
+	title:c_yatenga = {
+		set_county_culture = culture:kibsi
+	}
+	title:c_seno = {
+		set_county_culture = culture:kibsi
+	}
+
+	title:c_ijaw = {
+		set_county_culture = culture:ijaw
+	}
+
+	title:c_igala = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_kwararafa = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_keffi = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_opanda = {
+		set_county_culture = culture:akpoto
+	}
+
+	title:c_fika = {
+		set_county_culture = culture:jukun
+	}
+
+	title:c_gojjam = {
+		set_county_faith = faith:waaqism_pagan
+	}
+	if = {
+		limit = {
+			current_date > 1060.1.1
+		}
+		title:c_kwararafa = {
+			set_county_culture = culture:jukun
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1070.1.1
+		}
+		title:c_bilma = {
+			set_county_culture = culture:kanuri
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1080.1.1
+		}
+		title:c_yau = {
+			set_county_culture = culture:kanuri
+		}
+	}
+}
+
+ce_west_africa_1178_setup_effect = {	
+
+	# Scopes
+	culture:akan = { save_scope_as = akan }
+
+	# Innovations
+    culture:kibsi = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:lilse = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:senufo = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:konkomba = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:gur = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kurumba = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kulango = {
+        get_all_innovations_from = scope:akan
+    }
+	culture:kulango = {
+        get_all_innovations_from = scope:akan
+    }
+
+	title:c_upper_gurma = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_gondo = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_kurumba = {
+		set_county_culture = culture:kurumba
+	}
+	title:c_bandiagara = {
+		set_county_culture = culture:kurumba
+	}
+
+	title:c_lobi = {
+		set_county_culture = culture:lilse
+	}
+
+	title:c_nyene = {
+		set_county_culture = culture:senufo
+	}
+
+	title:c_arawan = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_djanet = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_tessalit = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_tadmekka = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_air = {
+		set_county_culture = culture:tuareg
+	}
+	title:c_takkeda = {
+		set_county_culture = culture:tuareg
+	}
+
+	title:c_worodugu = {
+		set_county_culture = culture:gur
+	}
+	title:c_loropeni = {
+		set_county_culture = culture:gur
+	}
+	title:c_boron = {
+		set_county_culture = culture:gur
+	}
+	title:c_leraba = {
+		set_county_culture = culture:gur
+	}
+	title:c_kong = {
+		set_county_culture = culture:gur
+	}
+	title:c_wa = {
+		set_county_culture = culture:gur
+	}
+	title:c_gurma = {
+		set_county_culture = culture:gur
+	}
+	title:c_biun = {
+		set_county_culture = culture:gur
+	}
+	title:c_kuisugu = {
+		set_county_culture = culture:gur
+	}
+	title:c_ilo = {
+		set_county_culture = culture:gur
+	}
+	title:c_dendi = {
+		set_county_culture = culture:gur
+	}
+	title:c_pendjari = {
+		set_county_culture = culture:gur
+	}
+
+	title:c_afram = {
+		set_county_culture = culture:guan
+	}		
+	title:c_kwahu-akyem = {
+		set_county_culture = culture:guan
+	}		
+	title:c_nanumba = {
+		set_county_culture = culture:guan
+	}
+	title:c_dagomba = {
+		set_county_culture = culture:guan
+	}
+	title:c_gonja = {
+		set_county_culture = culture:guan
+	}
+		
+	title:c_attie = {
+		set_county_culture = culture:kru
+	}		
+	title:c_dabou = {
+		set_county_culture = culture:kru
+	}
+	title:c_dibri = {
+		set_county_culture = culture:kru
+	}
+	title:c_nzi = {
+		set_county_culture = culture:kru
+	}
+
+	title:c_allaqi = {
+		set_county_culture = culture:beja
+	}
+
+	title:c_kyadya = {
+		set_county_culture = culture:yoruba
+	}
+	title:c_ifonyin = {
+		set_county_culture = culture:yoruba
+	}
+	
+	title:c_nikki = {
+		set_county_culture = culture:baatonu
+	}
+	title:c_bussa = {
+		set_county_culture = culture:baatonu
+	}
+	title:c_ilesa = {
+		set_county_culture = culture:baatonu
+	}
+	title:c_djugu = {
+		set_county_culture = culture:baatonu
+	}
+
+	title:c_kurmina = {
+		set_county_culture = culture:zarma
+	}
+	title:c_kouga = {
+		set_county_culture = culture:zarma
+	}
+	title:c_tirakka = {
+		set_county_culture = culture:zarma
+	}
+
+	title:c_daboya = {
+		set_county_culture = culture:konkomba
+	}
+	title:c_po = {
+		set_county_culture = culture:konkomba
+	}
+	title:c_mamprusi = {
+		set_county_culture = culture:konkomba
+	}
+
+	title:c_dyamare= {
+		set_county_culture = culture:sorko
+	}
+
+	title:c_zarma = {
+		set_county_culture = culture:gaw
+	}
+
+	title:c_worodugu = {
+		set_county_culture = culture:senufo
+	}
+	title:c_boron = {
+		set_county_culture = culture:senufo
+	}
+	title:c_leraba = {
+		set_county_culture = culture:senufo
+	}
+
+	title:c_wa = {
+		set_county_culture = culture:kulango
+	}
+	title:c_loropeni = {
+		set_county_culture = culture:kulango
+	}
+	title:c_kong = {
+		set_county_culture = culture:kulango
+	}
+
+	title:c_todo = {
+		set_county_culture = culture:ewe
+	}
+	title:c_savalu = {
+		set_county_culture = culture:ewe
+	}
+	title:c_sokode = {
+		set_county_culture = culture:ewe
+	}
+	title:c_abomey = {
+		set_county_culture = culture:ewe
+	}
+	title:c_ewe = {
+		set_county_culture = culture:ewe
+	}
+
+	title:c_jowol = {
+		set_county_culture = culture:serer
+	}
+	title:c_silla = {
+		set_county_culture = culture:serer
+	}
+	title:c_galam = {
+		set_county_culture = culture:serer
+	}
+	
+	title:c_fitri = {
+		set_county_culture = culture:zaghawa
+	}		
+	title:c_ghazzal = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_kadam = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_wadai = {
+		set_county_culture = culture:zaghawa
+	}
+	title:c_dar_sila = {
+		set_county_culture = culture:zaghawa
+	}
+
+	title:c_fellata = {
+		set_county_culture = culture:sao
+	}	
+	title:c_yau = {
+		set_county_culture = culture:sao
+	}
+	title:c_kagha = {
+		set_county_culture = culture:sao
+	}
+
+	title:c_wagadugu = {
+		set_county_culture = culture:kibsi
+	}
+	title:c_yatenga = {
+		set_county_culture = culture:kibsi
+	}
+	title:c_seno = {
+		set_county_culture = culture:kibsi
+	}
+
+	title:c_ijaw = {
+		set_county_culture = culture:ijaw
+	}
+
+	title:c_igala = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_kwararafa = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_keffi = {
+		set_county_culture = culture:akpoto
+	}
+	title:c_opanda = {
+		set_county_culture = culture:akpoto
+	}
+
+	title:c_fika = {
+		set_county_culture = culture:jukun
+	}
+
+	title:c_gojjam = {
+		set_county_faith = faith:waaqism_pagan
+	}
+	if = {
+		limit = {
+			current_date > 1060.1.1
+		}
+		title:c_kwararafa = {
+			set_county_culture = culture:jukun
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1070.1.1
+		}
+		title:c_bilma = {
+			set_county_culture = culture:kanuri
+		}
+	}
+	if = {
+		limit = {
+			current_date > 1080.1.1
+		}
+		title:c_yau = {
+			set_county_culture = culture:kanuri
+		}
+	}
+}

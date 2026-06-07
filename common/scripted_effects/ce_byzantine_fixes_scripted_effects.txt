@@ -1,0 +1,672 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# BYZANTINE GROUP - NEW CULTURES
+#
+##############################################
+ce_byzantine_867_setup_effect = {	
+
+	# Scopes
+	culture:alan = { save_scope_as = alan }
+	culture:georgian = { save_scope_as = georgian }
+	culture:vlach = { save_scope_as = vlach }
+	culture:avar = { save_scope_as = avar }
+	culture:circassian = { save_scope_as = circassian }
+
+	# Innovations
+	culture:greek = {
+		if = { # If user has AUH, provide the Romans with their appropriate Innovations
+			limit = {
+				has_tgp_dlc_trigger = yes
+			}
+			add_innovation = innovation_sericulture # The silk worm was smuggled into the ERE during the time of Justinian
+			add_innovation = innovation_waterworks # Roman Aquaducts/Cisterns
+			add_innovation = innovation_pharmacopoeia # The Romans had a wealth of medical texts from the ancients like Galen, Hippocrates, Alexander of Tralles, etc.
+		}
+	}
+	culture:circassian = {
+		get_all_innovations_from = scope:alan
+	}
+	culture:abkhaz = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:lazi = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:ce_svan = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:crimean_gothic = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:udi = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:dagestani = {
+		get_all_innovations_from = scope:alan
+	}
+	culture:nabati = {
+		get_all_innovations_from = scope:georgian
+	}
+
+
+	# Heritage
+	culture:georgian = {
+		set_heritage_from = culture:circassian
+	}
+	# culture:assyrian = {
+	# 	set_culture_pillar = heritage_aramean
+	# }
+	culture:armenian = {
+		set_culture_pillar = heritage_armenian
+	}
+
+	#Removal of Wrong Traditions
+	culture:armenian = {
+		remove_culture_tradition = tradition_zealous_people
+	}
+	
+	#Addition of Correct Traditions
+
+	#Armenians
+	culture:armenian = {
+		add_culture_tradition = tradition_armenian_resilience
+	}
+
+	#History Character Changes
+	character:160021 = {
+		set_culture = culture:abkhaz
+	}
+	character:160022 = {
+		set_culture = culture:abkhaz
+	}
+	character:160023 = {
+		set_culture = culture:abkhaz
+	}
+	character:160024 = {
+		set_culture = culture:abkhaz
+	}
+	character:160025 = {
+		set_culture = culture:abkhaz
+	}
+	character:160026 = {
+		set_culture = culture:abkhaz
+	}
+	character:160027= {
+		set_culture = culture:abkhaz
+	}
+	character:160028 = {
+		set_culture = culture:abkhaz
+	}
+	character:160029 = {
+		set_culture = culture:abkhaz
+	}
+	character:160030 = {
+		set_culture = culture:abkhaz
+	}
+	character:160031 = {
+		set_culture = culture:abkhaz
+	}
+	character:70472 = {
+		set_culture = culture:abkhaz
+	}
+	character:70473 = {
+		set_culture = culture:abkhaz
+	}
+	character:70471 = {
+		set_culture = culture:abkhaz
+	}
+	character:70476 = {
+		set_culture = culture:abkhaz
+	}
+	character:70474 = {
+		set_culture = culture:abkhaz
+	}
+	character:70475 = {
+		set_culture = culture:abkhaz
+	}
+	character:70470 = {
+		set_culture = culture:abkhaz
+	}
+	character:70469 = {
+		set_culture = culture:abkhaz
+	}
+	# character:70468 = {
+	# 	set_culture = culture:abkhaz
+	# }
+	# character:70465 = {
+	# 	set_culture = culture:abkhaz
+	# }
+	# character:70466 = {
+	# 	set_culture = culture:abkhaz
+	# }
+	# character:70467 = {
+	# 	set_culture = culture:abkhaz
+	# }
+	# character:12998 = {
+	# 	set_culture = culture:abkhaz
+	# }
+
+
+	# County Culture Shifts
+	title:c_abkhazia = {
+		set_county_culture = culture:abkhaz
+	}
+	title:c_odishi = {
+		set_county_culture = culture:lazi
+	}
+	title:c_acampse = {
+		set_county_culture = culture:lazi
+	}
+	title:c_kerch = {
+		set_county_culture = culture:crimean_gothic
+	}	
+	title:c_tmutarakan = {
+		set_county_culture = culture:circassian
+		set_county_faith = faith:orthodox
+	}
+	title:c_zichia = {
+		set_county_culture = culture:circassian
+		set_county_faith = faith:orthodox
+	}	
+	title:c_metzovo = {
+		set_county_culture = culture:vlach
+	}
+	title:c_thessaliotis = {
+		set_county_culture = culture:vlach
+	}
+	title:c_thessalia = {
+		set_county_culture = culture:vlach
+	}
+	title:c_avlonas = {
+		set_county_culture = culture:vlach
+	}
+	title:c_antipatreia = {
+		set_county_culture = culture:vlach
+	}
+	title:c_dyrrachion = {
+		set_county_culture = culture:greek 
+	}
+	title:c_shaki = {
+		set_county_culture = culture:udi
+	}
+	title:c_aran = {
+		set_county_culture = culture:udi
+	}
+	title:c_hereti = {
+		set_county_culture = culture:georgian
+	}
+	title:c_tbilisi = {
+		set_county_culture = culture:georgian
+	}
+	title:c_derbent = {
+		set_county_culture = culture:dagestani
+	}
+	title:c_samander = {
+		set_county_culture = culture:dagestani
+		set_county_faith = faith:orthodox
+	}
+	title:c_samiran = {
+		set_county_culture = culture:dagestani
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_svaneti = {
+		set_county_culture = culture:ce_svan
+	}
+	title:c_rusafa = {
+		set_county_culture = culture:nabati
+	}
+	title:c_batiha = {
+		set_county_culture = culture:nabati
+	}
+	title:c_akhadid = {
+		set_county_culture = culture:nabati
+	}
+	
+}
+
+ce_byzantine_1066_setup_effect = {	
+
+	# Scopes
+	culture:alan = { save_scope_as = alan }
+	culture:georgian = { save_scope_as = georgian }
+	culture:vlach = { save_scope_as = vlach }
+
+	# Innovations
+	culture:greek = {
+		if = { # If user has AUH, provide the Romans with their appropriate Innovations
+			limit = {
+				has_tgp_dlc_trigger = yes
+			}
+			add_innovation = innovation_sericulture # The silk worm was smuggled into the ERE during the time of Justinian
+			add_innovation = innovation_waterworks # Roman Aquaducts/Cisterns
+			add_innovation = innovation_pharmacopoeia # The Romans had a wealth of medical texts from the ancients like Galen, Hippocrates, Alexander of Tralles, etc.
+		}
+	}
+	culture:circassian = {
+		get_all_innovations_from = scope:alan
+	}
+	culture:abkhaz = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:lazi = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:ce_svan = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:crimean_gothic = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:udi = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:dagestani = {
+		get_all_innovations_from = scope:alan
+	}
+	culture:nabati = {
+		get_all_innovations_from = scope:georgian
+	}
+
+	#Heritages
+	culture:georgian = {
+		set_heritage_from = culture:circassian
+	}
+	# culture:assyrian = {
+	# 	set_culture_pillar = heritage_aramean
+	# }
+	culture:armenian = {
+		set_culture_pillar = heritage_armenian
+	}
+	# culture:alan = {
+	# 	set_culture_pillar = heritage_sarmatian
+	# }
+
+	#Armenians
+	culture:armenian = {
+		add_culture_tradition = tradition_armenian_resilience
+	}
+
+	# #History Character Changes
+	character:160021 = {
+		set_culture = culture:abkhaz
+	}
+	character:160022 = {
+		set_culture = culture:abkhaz
+	}
+	character:160023 = {
+		set_culture = culture:abkhaz
+	}
+	character:160024 = {
+		set_culture = culture:abkhaz
+	}
+	character:160025 = {
+		set_culture = culture:abkhaz
+	}
+	character:160026 = {
+		set_culture = culture:abkhaz
+	}
+	character:160027= {
+		set_culture = culture:abkhaz
+	}
+	character:160028 = {
+		set_culture = culture:abkhaz
+	}
+	character:160029 = {
+		set_culture = culture:abkhaz
+	}
+	character:160030 = {
+		set_culture = culture:abkhaz
+	}
+	character:160031 = {
+		set_culture = culture:abkhaz
+	}
+	character:70472 = {
+		set_culture = culture:abkhaz
+	}
+	character:70473 = {
+		set_culture = culture:abkhaz
+	}
+	character:70471 = {
+		set_culture = culture:abkhaz
+	}
+	character:70476 = {
+		set_culture = culture:abkhaz
+	}
+	character:70474 = {
+		set_culture = culture:abkhaz
+	}
+	character:70475 = {
+		set_culture = culture:abkhaz
+	}
+	character:70470 = {
+		set_culture = culture:abkhaz
+	}
+	character:70469 = {
+		set_culture = culture:abkhaz
+	}
+	character:70468 = {
+		set_culture = culture:abkhaz
+	}
+	character:70465 = {
+		set_culture = culture:abkhaz
+	}
+	character:70466 = {
+		set_culture = culture:abkhaz
+	}
+	character:70467 = {
+		set_culture = culture:abkhaz
+	}
+	
+	# character:12998 = {
+	# 	set_culture = culture:abkhaz
+	# }
+
+
+	# # Culture Name Changes
+	# culture:greek = {
+	# 	set_culture_name = {
+    #         noun = "romaioi"
+    #         collective_noun = "romaioi_collective_noun"
+    #         prefix = "romaioi_prefix"
+	# 	}
+	# }
+
+    # County Culture Shifts
+	title:c_abkhazia = {
+		set_county_culture = culture:abkhaz
+	}
+	title:c_odishi = {
+		set_county_culture = culture:lazi
+	}
+	title:c_acampse = {
+		set_county_culture = culture:lazi
+	}
+	title:c_zichia = {
+		set_county_culture = culture:circassian
+	}
+	title:c_tmutarakan = {
+		set_county_culture = culture:circassian
+		set_county_faith = faith:orthodox
+	}			
+	title:c_kerch = {
+		set_county_culture = culture:crimean_gothic
+	}
+
+	title:c_metzovo = {
+		set_county_culture = culture:vlach
+	}
+	title:c_aran = {
+		set_county_culture = culture:udi
+	}
+	title:c_hereti = {
+		set_county_culture = culture:udi
+	}
+	title:c_derbent = {
+		set_county_culture = culture:dagestani
+	}
+	title:c_samander = {
+		set_county_culture = culture:dagestani
+		set_county_faith = faith:orthodox
+	}
+	title:c_samiran = {
+		set_county_culture = culture:dagestani
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_shaki = {
+		set_county_culture = culture:persian
+	}
+	title:c_philippopolis = {
+		set_county_faith = faith:paulician
+	}	
+	title:c_svaneti = {
+		set_county_culture = culture:ce_svan
+	}
+	title:c_batiha = {
+		set_county_culture = culture:nabati
+	}
+}
+
+ce_byzantine_1178_setup_effect = {	
+
+	# Scopes
+	culture:alan = { save_scope_as = alan }
+	culture:georgian = { save_scope_as = georgian }
+	culture:vlach = { save_scope_as = vlach }
+
+	# Innovations
+	culture:greek = {
+		if = { # If user has AUH, provide the Romans with their appropriate Innovations
+			limit = {
+				has_tgp_dlc_trigger = yes
+			}
+			add_innovation = innovation_sericulture # The silk worm was smuggled into the ERE during the time of Justinian
+			add_innovation = innovation_waterworks # Roman Aquaducts/Cisterns
+			add_innovation = innovation_pharmacopoeia # The Romans had a wealth of medical texts from the ancients like Galen, Hippocrates, Alexander of Tralles, etc.
+		}
+	}
+	culture:circassian = {
+		get_all_innovations_from = scope:alan
+	}
+	culture:abkhaz = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:lazi = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:ce_svan = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:crimean_gothic = {
+		get_all_innovations_from = scope:georgian
+	}
+#	culture:arberian = {
+#		get_all_innovations_from = scope:vlach
+#	}
+	culture:udi = {
+		get_all_innovations_from = scope:georgian
+	}
+	culture:dagestani = {
+		get_all_innovations_from = scope:alan
+	}
+	culture:nabati = {
+		get_all_innovations_from = scope:georgian
+	}
+
+	#Name List Changes
+	# culture:georgian = {
+	# 	set_name_list = name_list_georgian1
+	# }
+
+	#Heritages
+	culture:georgian = {
+		set_heritage_from = culture:circassian
+	}
+	# culture:assyrian = {
+	# 	set_culture_pillar = heritage_aramean
+	# }
+	culture:armenian = {
+		set_culture_pillar = heritage_armenian
+	}
+	# culture:alan = {
+	# 	set_culture_pillar = heritage_sarmatian
+	# }
+	
+	# I have no idea what traditions the culture should have since the dlc dropped so this is wip # out
+	#Removal of Wrong Traditions
+	#culture:armenian = {
+	#	remove_culture_tradition = tradition_roman_legacy
+	#}
+	#culture:armenian = {
+	#	remove_culture_tradition = tradition_zealous_people
+	#}
+
+	#Armenians
+	culture:armenian = {
+		add_culture_tradition = tradition_armenian_resilience
+	}
+
+	# #History Character Changes
+	character:160021 = {
+		set_culture = culture:abkhaz
+	}
+	character:160022 = {
+		set_culture = culture:abkhaz
+	}
+	character:160023 = {
+		set_culture = culture:abkhaz
+	}
+	character:160024 = {
+		set_culture = culture:abkhaz
+	}
+	character:160025 = {
+		set_culture = culture:abkhaz
+	}
+	character:160026 = {
+		set_culture = culture:abkhaz
+	}
+	character:160027= {
+		set_culture = culture:abkhaz
+	}
+	character:160028 = {
+		set_culture = culture:abkhaz
+	}
+	character:160029 = {
+		set_culture = culture:abkhaz
+	}
+	character:160030 = {
+		set_culture = culture:abkhaz
+	}
+	character:160031 = {
+		set_culture = culture:abkhaz
+	}
+	character:70472 = {
+		set_culture = culture:abkhaz
+	}
+	character:70473 = {
+		set_culture = culture:abkhaz
+	}
+	character:70471 = {
+		set_culture = culture:abkhaz
+	}
+	character:70476 = {
+		set_culture = culture:abkhaz
+	}
+	character:70474 = {
+		set_culture = culture:abkhaz
+	}
+	character:70475 = {
+		set_culture = culture:abkhaz
+	}
+	character:70470 = {
+		set_culture = culture:abkhaz
+	}
+	character:70469 = {
+		set_culture = culture:abkhaz
+	}
+	character:70468 = {
+		set_culture = culture:abkhaz
+	}
+	character:70465 = {
+		set_culture = culture:abkhaz
+	}
+	character:70466 = {
+		set_culture = culture:abkhaz
+	}
+	character:70467 = {
+		set_culture = culture:abkhaz
+	}
+	
+	# character:12998 = {
+	# 	set_culture = culture:abkhaz
+	# }
+
+
+	# # Culture Name Changes
+	# culture:greek = {
+	# 	set_culture_name = {
+    #         noun = "romaioi"
+    #         collective_noun = "romaioi_collective_noun"
+    #         prefix = "romaioi_prefix"
+	# 	}
+	# }
+
+    # County Culture Shifts
+	title:c_abkhazia = {
+		set_county_culture = culture:abkhaz
+	}
+	title:c_odishi = {
+		set_county_culture = culture:lazi
+	}
+	title:c_acampse = {
+		set_county_culture = culture:lazi
+	}
+	title:c_zichia = {
+		set_county_culture = culture:circassian
+	}
+	title:c_tmutarakan = {
+		set_county_culture = culture:circassian
+		set_county_faith = faith:orthodox
+	}			
+
+	title:c_aran = {
+		set_county_culture = culture:tat
+	}
+	title:c_hereti = {
+		set_county_culture = culture:udi
+	}
+	title:c_derbent = {
+		set_county_culture = culture:dagestani
+	}
+	title:c_samander = {
+		set_county_culture = culture:dagestani
+		set_county_faith = faith:orthodox
+	}
+	title:c_samiran = {
+		set_county_culture = culture:dagestani
+	}	
+	title:c_svaneti = {
+		set_county_culture = culture:ce_svan
+	}
+	
+	#Greeks
+	title:c_kaisereia = {
+		set_county_culture = culture:greek
+		set_county_faith = faith:orthodox
+	}
+	title:c_kyzistra = {
+		set_county_culture = culture:greek
+		set_county_faith = faith:orthodox
+	}
+	title:c_cappadocia = {
+		set_county_culture = culture:greek
+		set_county_faith = faith:orthodox
+	}
+	title:c_lycaonia = {
+		set_county_culture = culture:greek
+	}
+	
+	#Anatolian Turkomans
+	title:c_zela = {
+		set_county_culture = culture:turkmen
+		set_county_faith = faith:maturidi
+	}
+	title:c_euchaita = {
+		set_county_culture = culture:turkmen
+		set_county_faith = faith:maturidi
+	}
+	title:c_galatia = {
+		set_county_culture = culture:turkmen
+		set_county_faith = faith:maturidi
+	}
+	title:c_pisidia = {
+		set_county_culture = culture:turkmen
+		set_county_faith = faith:maturidi
+	}
+}

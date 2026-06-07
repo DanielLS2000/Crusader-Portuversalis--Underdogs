@@ -1,0 +1,7 @@
+﻿#Experimental Modifer
+
+# ce_byzantine_emperor_scripted_effect = {
+#     title:e_byzantium.holder = {
+#         add_character_modifier = ce_byzantine_emperor_modifier 
+#     }
+# }

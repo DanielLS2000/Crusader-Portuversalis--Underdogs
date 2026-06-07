@@ -1,0 +1,7 @@
+﻿
+##################################################
+# Decisions
+
+restore_the_faith_of_zoroaster_decision_zoroastrian_virtues_tally_value = 2
+
+restore_the_faith_of_zoroaster_decision_counties_to_control_value = 30

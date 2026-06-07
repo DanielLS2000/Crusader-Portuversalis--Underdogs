@@ -1,0 +1,12 @@
+﻿#############################################
+# CHARACTER NICKNAMES
+#############################################
+
+nick_batonian = {}
+nick_unitor = {}
+nick_goth = {}
+nick_northman = {}
+nick_swede = {}
+nick_dane = {}
+nick_jute = {}
+nick_the_heathen_ce = {}

@@ -1,0 +1,132 @@
+﻿##NEW BAP CULTURES
+
+ijaw = {
+	color = { 0.2 0.4 0.1 }
+	
+	ethos = ethos_communal
+	heritage = heritage_yoruba
+	language = language_yoruba
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_bush_hunting
+		tradition_wetlanders
+	}
+	
+	name_list = name_list_ijaw
+	
+	coa_gfx = { central_african_group_coa_gfx }
+	building_gfx = { african_building_gfx mena_building_gfx }
+	clothing_gfx = { african_clothing_gfx }
+	unit_gfx = { central_african_unit_gfx sub_sahran_unit_gfx }
+	house_coa_frame = house_frame_29
+	house_coa_mask_offset = { 0.0 0.0 }
+	house_coa_mask_scale = { 0.95 0.95 }
+	
+	ethnicities = {
+		5 = west_african_1
+		5 = west_african_2 
+		5 = west_african_3
+		5 = west_african_4
+		5 = west_african_5
+		5 = west_african_6 
+		2 = west_african_senegambian_1
+		2 = west_african_senegambian_2
+		2 = west_african_senegambian_3
+		2 = west_african_senegambian_4
+		2 = west_african_senegambian_5
+		2 = west_african_senegambian_6
+		2 = west_african_senegambian_7
+		2 = west_african_senegambian_8
+		2 = west_african_senegambian_9
+		2 = west_african_senegambian_10
+	}
+}
+	
+akpoto = {
+	color = { 0.4 0.65 0.20 }
+	
+	ethos = ethos_communal
+	heritage = heritage_yoruba
+	language = language_yoruba
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_bush_hunting
+		tradition_isolationist
+		tradition_collective_lands
+	}
+	
+	name_list = name_list_akpoto
+	
+	coa_gfx = { central_african_group_coa_gfx }
+	building_gfx = { african_building_gfx mena_building_gfx }
+	clothing_gfx = { african_clothing_gfx }
+	unit_gfx = { central_african_unit_gfx sub_sahran_unit_gfx }
+	house_coa_frame = house_frame_29
+	house_coa_mask_offset = { 0.0 0.0 }
+	house_coa_mask_scale = { 0.95 0.95 }
+	
+	ethnicities = {
+		5 = west_african_1
+		5 = west_african_2 
+		5 = west_african_3
+		5 = west_african_4
+		5 = west_african_5
+		5 = west_african_6 
+		2 = west_african_senegambian_1
+		2 = west_african_senegambian_2
+		2 = west_african_senegambian_3
+		2 = west_african_senegambian_4
+		2 = west_african_senegambian_5
+		2 = west_african_senegambian_6
+		2 = west_african_senegambian_7
+		2 = west_african_senegambian_8
+		2 = west_african_senegambian_9
+		2 = west_african_senegambian_10
+	}
+}
+	
+baatonu = {
+	color = hsv{ 45 135 220 }
+	
+	ethos = ethos_communal
+	heritage = heritage_yoruba
+	language = language_yoruba
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_horse_breeder
+		tradition_ruling_caste
+		tradition_dryland_dwellers
+	}
+	
+	name_list = name_list_baatonu
+	
+	coa_gfx = { central_african_group_coa_gfx }
+	building_gfx = { african_building_gfx mena_building_gfx }
+	clothing_gfx = { african_clothing_gfx }
+	unit_gfx = { central_african_unit_gfx sub_sahran_unit_gfx }
+	house_coa_frame = house_frame_29
+	house_coa_mask_offset = { 0.0 0.0 }
+	house_coa_mask_scale = { 0.95 0.95 }
+	
+	ethnicities = {
+		5 = west_african_1
+		5 = west_african_2 
+		5 = west_african_3
+		5 = west_african_4
+		5 = west_african_5
+		5 = west_african_6 
+		2 = west_african_senegambian_1
+		2 = west_african_senegambian_2
+		2 = west_african_senegambian_3
+		2 = west_african_senegambian_4
+		2 = west_african_senegambian_5
+		2 = west_african_senegambian_6
+		2 = west_african_senegambian_7
+		2 = west_african_senegambian_8
+		2 = west_african_senegambian_9
+		2 = west_african_senegambian_10
+	}
+}

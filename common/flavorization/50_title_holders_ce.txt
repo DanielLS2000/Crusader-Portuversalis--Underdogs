@@ -1,0 +1,166 @@
+﻿### Norse ###
+# Feudal / Tribal
+baron_feudal_male_norse = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { feudal_government tribal_government }
+	name_lists = { name_list_norse name_list_svear name_list_dane name_list_jute name_list_geatish name_list_got }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+baron_feudal_female_norse = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { feudal_government tribal_government }
+	name_lists = { name_list_norse name_list_svear name_list_dane name_list_jute name_list_geatish name_list_got }
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+	}
+}
+count_feudal_male_norse = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 30
+	governments = { feudal_government tribal_government }
+	name_lists = { name_list_norse name_list_svear name_list_dane name_list_jute name_list_geatish name_list_got }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+count_feudal_female_norse = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 30
+	governments = { feudal_government tribal_government }
+	name_lists = { name_list_norse name_list_svear name_list_dane name_list_jute name_list_geatish name_list_got }
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+	}
+}
+county_feudal_norse = {
+	type = title
+	tier = duchy
+	priority = 30
+	governments = { feudal_government tribal_government }
+	name_lists = { name_list_norse name_list_svear name_list_dane name_list_jute name_list_geatish name_list_got }
+}
+
+### Principalities ###
+duke_feudal_male_prince_independent = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_welsh name_list_lombard name_list_georgian name_list_circassian }
+	flavourization_rules = {
+		only_independent = yes
+	}
+}
+duke_feudal_female_prince_independent = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_welsh name_list_lombard name_list_georgian name_list_circassian }
+	flavourization_rules = {
+		only_independent = yes
+	}
+}
+duchy_feudal_prince_independent = {
+	type = title
+	tier = duchy
+	priority = 28
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_welsh name_list_lombard name_list_georgian name_list_circassian }
+	flavourization_rules = {
+		only_independent = yes
+	}
+}
+#And the non-independent princes!
+duke_feudal_male_prince_always = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_armenian name_list_mogyer }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+duke_feudal_female_prince_always = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_armenian name_list_mogyer }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+duchy_feudal_prince_always = {
+	type = title
+	tier = duchy
+	priority = 28
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_armenian name_list_mogyer }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+### Grand Principalities ###
+king_feudal_male_grand_prince_independent = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_mogyer }
+	flavourization_rules = {
+		only_independent = yes
+	}
+}
+king_feudal_female_grand_prince_independent = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_mogyer }
+	flavourization_rules = {
+		only_independent = yes
+	}
+}
+kingdom_feudal_grand_prince_independent = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { tribal_government feudal_government }
+	name_lists = { name_list_mogyer }
+	flavourization_rules = {
+		only_independent = yes
+	}
+}

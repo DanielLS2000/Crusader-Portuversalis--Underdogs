@@ -1,0 +1,186 @@
+﻿hfc_frisians_exist = {
+	title:c_westfriesland = {
+		set_county_culture = culture:frisian
+	}				
+	title:c_dokkum = {
+		set_county_culture = culture:frisian
+	}		
+	title:c_ostfriesland = {
+		set_county_culture = culture:frisian
+	}		
+	title:c_frisia = {
+		set_county_culture = culture:frisian
+	}
+	title:c_holland = {
+		set_county_culture = culture:frisian
+	}
+	title:c_zeeland = {
+		set_county_culture = culture:frisian
+	}
+	title:c_lille = {
+		set_county_culture = culture:dutch
+	}
+	title:c_hainaut = {
+		set_county_culture = culture:dutch
+	}
+	title:c_guines = {
+		set_county_culture = culture:dutch
+	}
+	title:c_maastricht = {
+		set_county_culture = culture:dutch
+	}
+	title:c_liege = {
+		set_county_culture = culture:dutch
+	}
+	title:c_aachen = {
+		set_county_culture = culture:dutch
+	}
+	title:c_cleves = {
+		set_county_culture = culture:dutch
+	}
+	title:c_zutphen = {
+		set_county_culture = culture:dutch
+	}
+	title:c_dortmund = {
+		set_county_culture = culture:dutch
+	}
+	title:c_oversticht = {
+		set_county_culture = culture:saxon
+	}
+	title:c_groningen = {
+		set_county_culture = culture:saxon
+	}
+
+	# Tradition and Language Edits
+	culture:frisian = {
+		set_culture_pillar = language_frisian
+	}
+	culture:frisian = {
+		set_culture_pillar = heritage_west_germanic
+	}
+	culture:dutch = {
+		remove_culture_tradition = tradition_maritime_mercantilism
+	}
+	culture:dutch = {
+		add_culture_tradition = tradition_hard_working
+	}
+
+	# Culture Name Changes
+	culture:dutch = {
+		set_culture_name = {
+            noun = "nederfrankish"
+            collective_noun = "nederfrankish_collective_noun"
+            prefix = "nederfrankish_prefix"
+		}
+	}
+}
+
+hfc_frisians_exist_1066 = {
+	title:c_westfriesland = {
+		set_county_culture = culture:frisian
+	}			
+	title:c_dokkum = {
+		set_county_culture = culture:frisian
+	}		
+	title:c_ostfriesland = {
+		set_county_culture = culture:frisian
+	}		
+	title:c_frisia = {
+		set_county_culture = culture:frisian
+	}
+	title:c_lille = {
+		set_county_culture = culture:dutch
+	}
+	title:c_hainaut = {
+		set_county_culture = culture:dutch
+	}
+	title:c_guines = {
+		set_county_culture = culture:dutch
+	}
+	title:c_maastricht = {
+		set_county_culture = culture:dutch
+	}
+	title:c_liege = {
+		set_county_culture = culture:dutch
+	}
+	title:c_cleves = {
+		set_county_culture = culture:dutch
+	}
+	title:c_zutphen = {
+		set_county_culture = culture:dutch
+	}
+	title:c_dortmund = {
+		set_county_culture = culture:dutch
+	}
+	title:c_aachen = {
+		set_county_culture = culture:dutch
+	}
+	title:c_oversticht = {
+		set_county_culture = culture:saxon
+	}
+	title:c_groningen = {
+		set_county_culture = culture:saxon
+	}
+
+	# Tradition Edits
+	culture:frisian = {
+		set_culture_pillar = heritage_west_germanic
+	}
+	culture:frisian = {
+		set_culture_pillar = language_frisian
+	}
+	culture:dutch = {
+		remove_culture_tradition = tradition_maritime_mercantilism
+	}
+	culture:dutch = {
+		add_culture_tradition = tradition_hard_working
+	}
+
+	# Culture Name Changes
+	culture:dutch = {
+		set_culture_name = {
+            noun = "nederfrankish"
+            collective_noun = "nederfrankish_collective_noun"
+            prefix = "nederfrankish_prefix"
+		}
+	}
+}
+
+hfc_frisians_exist_1178 = {
+	title:c_cleves = {
+		set_county_culture = culture:dutch
+	}
+	title:c_dortmund = {
+		set_county_culture = culture:dutch
+	}
+	title:c_maastricht = {
+		set_county_culture = culture:dutch
+	}
+	title:c_oversticht = {
+		set_county_culture = culture:saxon
+	}
+	title:c_groningen = {
+		set_county_culture = culture:saxon
+	}
+
+	# Tradition Edits
+	culture:frisian = {
+		set_culture_pillar = heritage_west_germanic
+	}
+	culture:frisian = {
+		set_culture_pillar = language_frisian
+	}
+	culture:dutch = {
+		add_culture_tradition = tradition_hard_working
+	}
+
+	# Culture Name Changes
+	culture:dutch = {
+		set_culture_name = {
+            noun = "nederfrankish"
+            collective_noun = "nederfrankish_collective_noun"
+            prefix = "nederfrankish_prefix"
+		}
+	}
+}
+

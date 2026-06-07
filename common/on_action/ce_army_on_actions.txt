@@ -1,0 +1,22 @@
+﻿#on_raid_action_completion = {
+#    on_actions = { on_raid_action_completion_ce }
+#}
+#
+#on_raid_action_completion_ce = {
+#	events = {
+#		british_flavour.0001 #Fall of Dumbarton Rock
+#	}
+#	effect = {
+#		if = {
+#			limit = { 
+#				NOT = { has_global_variable = fall_of_dumbarton_rock }
+#				title:b_dumbarton = {
+#					county = { has_county_modifier = recently_looted_modifier }
+#				}
+#			}
+#		}
+#		title:b_dumbarton.holder = {
+#			trigger_event = british_flavour.0001
+#		}
+#	}
+#}

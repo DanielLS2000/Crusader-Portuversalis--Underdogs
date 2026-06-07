@@ -1,0 +1,22 @@
+﻿namespace = troop_spawn
+
+troop_spawn.0100 = {
+	hidden = yes
+	immediate = {
+		spawn_hafsid_troops_effect = yes
+	}
+}
+
+troop_spawn.0200 = {
+	hidden = yes
+	immediate = {
+		spawn_norman_merc_troops_effect = yes
+	}
+}
+
+troop_spawn.0250 = {
+	hidden = yes
+	immediate = {
+		spawn_norman_merc_troops_v2_effect = yes
+	}
+}

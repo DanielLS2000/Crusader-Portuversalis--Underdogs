@@ -1,0 +1,14 @@
+﻿# ce_byzantium_title_name = {
+# 	default = ce_byzantine_empire_rule
+# 	ce_byzantine_empire_rule = {}
+# 	ce_eastern_roman_empire_rule = {}
+# 	ce_true_roman_empire_rule = {}
+# 	ce_romania_roman_empire_rule = {}
+# }
+
+ce_greek_culture_name = {
+	default = ce_greek_culture_name_default_rule
+	ce_greek_culture_name_default_rule = {}
+	ce_greek_culture_name_romaios_rule = {}
+}
+

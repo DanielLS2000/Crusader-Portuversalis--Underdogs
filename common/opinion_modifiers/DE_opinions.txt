@@ -1,0 +1,4 @@
+﻿de_imperial_pretender_opinions = {
+	opinion = -100
+	years = 100
+}

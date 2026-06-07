@@ -1,0 +1,44 @@
+﻿on_game_start = {
+    on_actions = {
+		ce_east_iranian_setup_effect_setup
+		ce_east_iranian_setup_1066_effect_setup
+		ce_pamiri_867_setup_effect_setup
+		ce_pamiri_1066_setup_1066_effect_setup
+    }
+}
+
+ce_east_iranian_setup_effect_setup = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        ce_east_iranian_867_setup_effect = yes
+    }
+}
+
+ce_east_iranian_setup_1066_effect_setup = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+    effect = {
+        ce_east_iranian_1066_setup_effect = yes
+    }
+}
+
+ce_pamiri_867_setup_effect_setup = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        ce_pamiri_867_setup_effect = yes
+    }
+}
+
+ce_pamiri_1066_setup_1066_effect_setup = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+    effect = {
+        ce_pamiri_1066_setup_effect = yes
+    }
+}

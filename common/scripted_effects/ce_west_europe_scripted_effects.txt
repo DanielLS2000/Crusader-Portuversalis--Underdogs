@@ -1,0 +1,125 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# WESTERN EUROPE FIXES
+#
+##############################################
+ce_west_europe_867_setup_effect = {	
+
+	# County Culture Shifts
+	title:c_luxembourg = {
+		set_county_culture = culture:franconian
+	}
+
+	title:c_rennes = {
+		set_county_culture = culture:french
+	}
+	title:c_metz = {
+		set_county_culture = culture:french
+	}
+	title:c_nantes = {
+		set_county_culture = culture:french
+	}
+
+	title:c_bearn = {
+		set_county_culture = culture:basque
+	}
+	title:c_labourd = {
+		set_county_culture = culture:basque
+	}
+
+	
+	#Language Fixes
+	culture:dutch = {
+		set_culture_pillar = language_low_german
+	}
+	culture:saxon = {
+		set_culture_pillar = language_low_german
+	}
+
+	#Addition of Correct Traditions
+	culture:norman = {
+		add_culture_tradition = tradition_norman_traditions
+	}
+
+}	
+
+ce_west_europe_1066_setup_effect = {	
+
+	# County Culture Shifts
+	title:c_rennes = {
+		set_county_culture = culture:french
+	}
+	title:c_nantes = {
+		set_county_culture = culture:french
+	}
+	
+	#Language Fixes
+	culture:dutch = {
+		set_culture_pillar = language_low_german
+	}
+	culture:saxon = {
+		set_culture_pillar = language_low_german
+	}
+
+	#Addition of Correct Traditions
+	culture:norman = {
+		add_culture_tradition = tradition_norman_traditions
+	}
+
+}	
+
+ce_west_europe_1178_setup_effect = {	
+
+	# County Culture Shifts
+	title:c_rennes = {
+		set_county_culture = culture:french
+	}
+	title:c_nantes = {
+		set_county_culture = culture:french
+	}
+	title:c_devon = {
+		set_county_culture = culture:english
+	}
+	title:c_hereford = {
+		set_county_culture = culture:welsh
+	}
+	
+	#Language Fixes
+	culture:dutch = {
+		set_culture_pillar = language_low_german
+	}
+	culture:saxon = {
+		set_culture_pillar = language_low_german
+	}
+	culture:pictish = {
+		set_culture_pillar = language_pictish
+	}
+	culture:welsh = {
+		set_culture_pillar = language_kymraeg
+	}
+	culture:cumbrian = {
+		set_culture_pillar = language_kymraeg
+	}
+	culture:wylish = {
+		set_culture_pillar = language_kymraeg
+	}
+	culture:cornish = {
+		set_culture_pillar = language_brythonek
+	}
+	culture:breton = {
+		set_culture_pillar = language_brythonek
+	}
+
+	#Addition of Correct Traditions
+	culture:norman = {
+		add_culture_tradition = tradition_norman_traditions
+	}
+
+}	

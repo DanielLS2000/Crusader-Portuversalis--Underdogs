@@ -1,0 +1,20 @@
+﻿three_year_playable_pulse = {
+	random_events = {
+		50 = 0
+		950 = rus_culture.0003
+		950 = wendia_culture.0001
+		950 = balkan_culture.0005
+		950 = balkan_culture.0008
+		950 = balkan_culture.0009
+		950 = balkan_culture.0010
+		950 = balkan_culture.0011
+		950 = balkan_culture.0012
+	}
+}
+
+five_year_playable_pulse = {
+	random_events = {
+		50 = 0
+		50 = balkan_flavour.0004
+	}
+}

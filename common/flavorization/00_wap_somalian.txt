@@ -1,0 +1,347 @@
+﻿#Special
+# emperor_golden_horn_muslim_male = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 155
+# 	titles = { e_horn }
+# 	top_liege = no
+# 	governments = { clan_government tribal_government }
+# 	religions = { islam_religion }
+# }
+# emperor_golden_horn_muslim_female = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 155
+# 	titles = { e_horn }
+# 	top_liege = no
+# 	governments = { clan_government tribal_government }
+# 	religions = { islam_religion }
+# }
+# empire_golden_horn_muslim = {
+# 	type = title
+# 	tier = empire
+# 	priority = 110
+# 	governments = { clan_government tribal_government }
+# 	religions = { islam_religion }
+# }
+
+### Adalite cultures ###
+# Feudal / Clan
+# count_feudal_muslim_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 114
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# count_feudal_muslim_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 114
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# county_feudal_muslim_adalite = {
+# 	type = title
+# 	tier = county
+# 	priority = 115
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# count_feudal_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# count_feudal_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# county_feudal_adalite = {
+# 	type = title
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# duke_feudal_muslim_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 124
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# 	religions = { islam_religion }
+# }
+# duke_feudal_muslim_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 124
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# 	religions = { islam_religion }
+# }
+# duchy_feudal_muslim_adalite = {
+# 	type = title
+# 	tier = duchy
+# 	priority = 124
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# 	religions = { islam_religion }
+# }
+# duke_feudal_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# duke_feudal_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# duchy_feudal_adalite = {
+# 	type = title
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# king_feudal_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# king_feudal_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# kingdom_feudal_adalite = {
+# 	type = title
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# king_feudal_muslim_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 144
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# king_feudal_muslim_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 144
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# kingdom_feudal_muslim_adalite = {
+# 	type = title
+# 	tier = kingdom
+# 	priority = 144
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# emperor_feudal_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# emperor_feudal_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# empire_feudal_adalite = {
+# 	type = title
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# emperor_feudal_muslim_male_adalite = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 154
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# emperor_feudal_muslim_female_adalite = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 154
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+# empire_feudal_muslim_adalite = {
+# 	type = title
+# 	tier = empire
+# 	priority = 154
+# 	governments = { feudal_government clan_government tribal_government }
+# 	religions = { islam_religion }
+# 	name_lists = { name_list_harla name_list_argobba }
+# }
+
+# ####Oromo
+# baron_feudal_male_oromo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# baron_feudal_female_oromo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# count_feudal_male_oromo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# count_feudal_female_oromo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# duke_feudal_male_oromo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# duke_feudal_female_oromo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# king_feudal_male_oromo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# king_feudal_female_oromo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# emperor_feudal_male_oromo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }
+# emperor_feudal_female_oromo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_oromo }
+# 	top_liege = no
+# }

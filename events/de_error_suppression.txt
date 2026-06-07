@@ -1,0 +1,73 @@
+﻿namespace = DE_decision_error_supression
+
+
+DE_decision_error_supression.0001 = { #Found the Kingdom of Oman
+	hidden = yes
+	orphan = yes
+
+	immediate = {
+		fix_variable_error = {ERROR = lag_founded_kingdom_of_oman}
+		fix_variable_error = {ERROR = unite_the_illyrian_slavs_decision}
+		fix_variable_error = {ERROR = unite_the_illyrian_slavs_decision_title}
+		fix_variable_error = {ERROR = flag_founded_kingdom_of_oman}
+		fix_variable_error = {ERROR = flag_restored_saxony}
+		fix_variable_error = {ERROR = flag_formed_grand_duchy_saxony}
+		fix_variable_error = {ERROR = flag_formed_grand_duchy_franconia}
+		fix_variable_error = {ERROR = flag_formed_grand_duchy_swabia}
+		fix_variable_error = {ERROR = flag_integrated_aquitaine}
+		fix_variable_error = {ERROR = flag_restored_frisia}
+		fix_variable_error = {ERROR = anglo_saxon_unification}
+		fix_variable_error = {ERROR = flag_fulfilled_conquest_hadith}
+		fix_variable_error = {ERROR = flag_founded_cairo}
+		fix_variable_error = {ERROR = flag_promulgated_the_assizes_of_ariano }
+		fix_variable_error = {ERROR = french }
+		fix_variable_error = {ERROR = is_RICE_loaded_global_variable }
+		#If you have a variable error, simply uncomment a line below and replace "ImprisonedByHenry" with a variable error appearing the log, the it goes kablooey 
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+		# fix_variable_error = {ERROR = ImprisonedByHenry}
+
+
+
+
+
+
+
+
+
+
+	}
+}
+

@@ -1,0 +1,239 @@
+texticon = {
+	icon = berdiche_axemen_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/berdiche_axemen.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = bulgarian_konnik_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/bulgarian_konnik.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = byzantine_archontopoulai_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/byzantine_archontopoulai.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = byzantine_klibanophoroi_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/byzantine_klibanophoroi.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = byzantine_kontophoros_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/byzantine_kontophoros.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = byzantine_latinkon_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/byzantine_latinkon.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = byzantine_menaulatoi_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/byzantine_menaulatoi.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = byzantine_skoutatoi_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/byzantine_skoutatoi.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = egyptian_khassaki_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/egyptian_khassaki.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = french_caballarii_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/french_caballarii.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = ghilman_nubians_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/ghilman_nubians.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = hungarian_banderium_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/hungarian_banderium.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = hungarian_tizlandzsasok_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/hungarian_tizlandzsasok.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = irish_galloglaigh_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/irish_galloglaigh.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = islamic_hasham_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/islamic_hasham.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = lanze_spezzate_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/lanze_spezzate.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = mamluk_cavalry_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/mamluk_cavalry.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = milan_famiglia_ducale_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/milan_famiglia_ducale.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = muslim_jinete_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/muslim_jinete.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = norman_knights_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/norman_knights.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = persian_cataphract_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/persian_cataphract.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = sipahi_lancers_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/sipahi_lancers.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = turkish_qapukulu_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/turkish_qapukulu.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}
+
+texticon = {
+	icon = welsh_teulu_icon
+	iconsize = {
+		texture = "gfx/interface/icons/regimenttypes/welsh_teulu.dds"
+		size = { 25 25 }
+		offset = { 0 6 }
+		fontsize = 16
+	}
+}

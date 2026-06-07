@@ -1,0 +1,444 @@
+﻿##############################################
+### Hausan ###
+# king_feudal_male_hausan = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_hausa }
+# }
+# king_feudal_female_hausan = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_hausa }
+# }
+# kingdom_feudal_hausa = {
+# 	type = title
+# 	tier = kingdom
+# 	priority = 18
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_hausa }
+# }
+# emperor_feudal_female_hausan = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_hausa }
+# }
+# title_prince_male_hausa = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_hausa }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_hausa = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_hausa }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_hausa_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_hausa }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_hausa_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_hausa }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+
+# ### Nupe ###
+# #Feudal / Clan / Tribal
+
+# baron_feudal_male_nupe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# baron_feudal_female_nupe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+
+# count_feudal_male_nupe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# count_feudal_female_nupe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# duke_feudal_male_nupe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# duke_feudal_female_nupe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# duke_feudal_male_nupe_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# duke_feudal_female_nupe_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+#     only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# king_feudal_male_nupe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# king_feudal_female_nupe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# emperor_feudal_male_nupe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+# emperor_feudal_female_nupe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_nupe }
+# }
+
+# ### Jukun ###
+# # Feudal / Clan / Tribal
+# count_feudal_male_jukun = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# count_feudal_female_jukun = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# duke_feudal_male_jukun = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# duke_feudal_female_jukun = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# duke_feudal_male_jukun_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+#     only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# duke_feudal_female_jukun_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+#     only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# king_feudal_male_jukun = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# king_feudal_female_jukun = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# emperor_feudal_male_jukun = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# emperor_feudal_female_jukun = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# queen_mother_jukun = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+# empress_mother_jukun = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_jukun }
+# }
+
+# ### Kanuri and Sao ###
+
+# baron_feudal_male_kanuri = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# baron_feudal_female_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# duke_feudal_female_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	only_holder = yes
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# duke_feudal_female_kanuri_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# king_feudal_female_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	only_holder = yes
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# king_feudal_female_kanuri_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# emperor_feudal_female_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	only_holder = yes
+# 	tier = duchy
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# emperor_feudal_female_kanuri_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# queen_mother_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# empress_mother_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_kanuri name_list_sao }
+# }
+# title_prince_male_kanuri = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_kanuri name_list_sao }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_kanuri = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_kanuri name_list_sao }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_kanuri_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_kanuri name_list_sao }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_kanuri_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_kanuri name_list_sao }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }

@@ -1,0 +1,44 @@
+﻿jukun = {
+	color = hsv{ 0.95 0.8 0.3 }
+	
+	ethos = ethos_stoic
+	heritage = heritage_central_african
+	language = language_chadic
+	martial_custom = martial_custom_male_only
+	head_determination = head_determination_domain
+	traditions = {
+		tradition_tribe_unity
+		tradition_hunters
+		tradition_family_entrepreneurship
+	}
+	
+	name_list = name_list_jukun
+	
+	coa_gfx = { central_african_group_coa_gfx }
+	building_gfx = { african_building_gfx mena_building_gfx }
+	clothing_gfx = { african_clothing_gfx }
+	unit_gfx = { central_african_unit_gfx sub_sahran_unit_gfx }
+	house_coa_frame = house_frame_20
+	house_coa_mask_offset = { 0.0 0.025 }
+	house_coa_mask_scale = { 0.95 0.95 }
+	
+	ethnicities = {
+		5 = west_african_1
+		5 = west_african_2 
+		5 = west_african_3
+		5 = west_african_4
+		5 = west_african_5
+		5 = west_african_6 
+		2 = west_african_senegambian_1
+		2 = west_african_senegambian_2
+		2 = west_african_senegambian_3
+		2 = west_african_senegambian_4
+		2 = west_african_senegambian_5
+		2 = west_african_senegambian_6
+		2 = west_african_senegambian_7
+		2 = west_african_senegambian_8
+		2 = west_african_senegambian_9
+		2 = west_african_senegambian_10
+	}
+}
+

@@ -1,0 +1,3335 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# SIBERIAN CULTURES
+#
+##############################################
+ce_siberia_867_setup_effect = {
+	#Tradition Edits
+	culture:khanty = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:khanty = {
+		add_culture_tradition = tradition_winter_warriors
+	}
+	culture:komi = {
+		add_culture_tradition = tradition_isolationist
+	}
+	culture:mari = {
+		add_culture_tradition = tradition_zealous_people
+	}
+	culture:mari = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:merya = {
+		add_culture_tradition = tradition_sacred_hunts
+	}
+	culture:merya = {
+		add_culture_tradition = tradition_pastoralists
+	}
+	culture:meshchera = {
+		remove_culture_tradition = tradition_culture_blending
+	}
+	culture:meshchera = {
+		add_culture_tradition = tradition_staunch_traditionalists
+	}
+	culture:meshchera = {
+		add_culture_tradition = tradition_hunters
+	}
+	culture:mordvin = {
+		add_culture_tradition = tradition_pastoralists
+	}
+	culture:muroma = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:samoyed = {
+		remove_culture_tradition = tradition_welcoming
+	}
+	culture:samoyed = {
+		remove_culture_tradition = tradition_xenophilic
+	}
+	culture:samoyed = {
+		add_culture_tradition = tradition_tribe_unity
+	}
+	culture:samoyed = {
+		add_culture_tradition = tradition_winter_warriors
+	}
+	culture:vepsian = {
+		add_culture_tradition = tradition_stalwart_defenders
+	}
+	culture:vepsian = {
+		add_culture_tradition = tradition_forest_folk
+	}
+
+	#Language fixes
+	culture:samoyed = {
+        set_culture_pillar = language_samoyed
+    }
+	if = {
+		limit = { exists = culture:udmurt }
+		culture:udmurt = { set_culture_pillar = language_udmurt }
+	}
+	if = {
+		limit = { exists = culture:erzya }
+		culture:erzya = { set_culture_pillar = language_mordvin }
+	}
+	if = {
+		limit = { exists = culture:moksha }
+		culture:moksha = { set_culture_pillar = language_mordvin }
+	}
+	culture:mordvin = {
+        set_culture_pillar = language_mordvin
+    }
+	culture:komi = {
+        set_culture_pillar = language_komi
+    }
+	culture:khanty = {
+        set_culture_pillar = language_khanty
+    }
+	culture:muroma = {
+        set_culture_pillar = language_muroma
+    }
+	culture:meshchera = {
+        set_culture_pillar = language_meshchera
+    }
+	culture:merya = {
+        set_culture_pillar = language_merya
+    }
+	culture:mari = {
+        set_culture_pillar = language_mari
+    }
+	culture:vepsian = {
+        set_culture_pillar = language_vepsian
+    }
+	culture:estonian = {
+        set_culture_pillar = language_estonian
+    }
+	culture:karelian = {
+        set_culture_pillar = language_karelian
+    }
+	culture:finnish = {
+        set_culture_pillar = language_finnish
+    }
+	
+	#Heritage fixes
+	culture:samoyed = {
+        set_culture_pillar = heritage_siberian
+    }
+
+	# Vanilla Culture Fixes - Buryat
+	title:c_chikoy = {
+		set_county_culture = culture:buryat
+	}
+	title:c_selenga = {
+		set_county_culture = culture:buryat
+	}
+	title:c_tunka = {
+		set_county_culture = culture:buryat
+	}
+	title:c_ulan_ude = {
+		set_county_culture = culture:buryat
+	}
+	
+	# Vanilla Culture Fixes - Evenki
+	title:c_bargajan = {
+		set_county_culture = culture:evenk
+	}
+	title:c_bargajan = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_bratsk = {
+		set_county_culture = culture:evenk
+	}
+	title:c_chuya = {
+		set_county_culture = culture:evenk
+	}
+	title:c_gatsuurgazar = {
+		set_county_culture = culture:evenk
+	}
+	title:c_kada = {
+		set_county_culture = culture:evenk
+	}
+	title:c_karabaigal = {
+		set_county_culture = culture:evenk
+	}
+	title:c_kotera = {
+		set_county_culture = culture:evenk
+	}
+	title:c_muya = {
+		set_county_culture = culture:evenk
+	}
+	title:c_muya = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_okangara = {
+		set_county_culture = culture:evenk
+	}
+	title:c_vitim = {
+		set_county_culture = culture:evenk
+	}
+
+	# Vanilla Culture Fixes - Karelian
+	title:c_olavinlinna = {
+		set_county_culture = culture:karelian
+	}
+	title:c_povenets = {
+		set_county_culture = culture:karelian
+	}
+
+	# Vanilla Culture Fixes - Laktan
+	title:c_kachu = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kachu = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kolyvan = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kolyvan = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kuchuk = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kuchuk = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kulunda = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kulunda = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_sartlan = {
+		set_county_culture = culture:laktan
+	}
+	title:c_sartlan = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_ubins = {
+		set_county_culture = culture:laktan
+	}
+	title:c_ubins = {
+		set_county_faith = faith:tengri_pagan
+	}
+
+	# Vanilla Culture Fixes - Mansi
+	title:c_kartauzh = {
+		set_county_culture = culture:mansi
+	}
+	title:c_kharam-vosh = {
+		set_county_culture = culture:mansi
+	}
+	title:c_koshuki = {
+		set_county_culture = culture:mansi
+	}
+	title:c_laia = {
+		set_county_culture = culture:mansi
+	}
+	title:c_neramkary = {
+		set_county_culture = culture:mansi
+	}
+	title:c_pelym = {
+		set_county_culture = culture:mansi
+	}
+	title:c_sosva = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tabary = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tselym_dalyn = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tyumen = {
+		set_county_culture = culture:mansi
+	}
+
+	# Vanilla Culture Fixes - Sami
+	title:c_kainuu = {
+		set_county_culture = culture:sami
+	}
+	title:c_kholmogory = {
+		set_county_culture = culture:sami
+	}
+	title:c_koutajoki = {
+		set_county_culture = culture:sami
+	}
+	title:c_mustasaari = {
+		set_county_culture = culture:sami
+	}
+	title:c_oulu = {
+		set_county_culture = culture:sami
+	}
+	title:c_pedersore = {
+		set_county_culture = culture:sami
+	}
+	title:c_pielinen = {
+		set_county_culture = culture:sami
+	}
+	title:c_viena = {
+		set_county_culture = culture:sami
+	}
+
+	# Vanilla Culture Fixes - Samoyed
+	title:c_anja = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_anja = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_azas = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_azas = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_barnaul = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_biia = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_biia = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_igaran = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_jerjul = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_jerjul = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_julym = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_julym = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_karauda = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_karauda = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_kiia = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kiia = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_konda_ob = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kropot = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kropot = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_mana = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_monkh_saridag = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_monkh_saridag = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_narim = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_narim = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_ob = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_ob = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_shityy = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_shityy = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_sochur = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_sochur = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_tapsa = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_tapsa = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_tomsk = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_tomsk = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_torema = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_torema = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_vasyugan = {
+		set_county_culture = culture:samoyed
+	}
+
+	# Vanilla Culture Fixes - Tavastian
+	title:c_sysma = {
+		set_county_culture = culture:tavastian
+	}
+	title:c_tavasts = {
+		set_county_culture = culture:tavastian
+	}
+
+	# Vanilla Culture Fixes - Uriankhai
+	title:c_arzhan = {
+		set_county_culture = culture:uriankhai
+	}
+
+	# Vanilla Culture Fixes - Vepsian
+	title:c_onega_BJA = {
+		set_county_culture = culture:vepsian
+	}
+	title:c_pudozh = {
+		set_county_culture = culture:vepsian
+	}
+
+	#Vanilla Culture Fixes - Yakut
+	title:c_baigaluuls = {
+		set_county_culture = culture:yakut
+	}
+	title:c_ilga = {
+		set_county_culture = culture:yakut
+	}
+	title:c_lena = {
+		set_county_culture = culture:yakut
+	}
+	title:c_olkhon = {
+		set_county_culture = culture:yakut
+	}
+	title:c_ryty = {
+		set_county_culture = culture:yakut
+	}
+	title:c_uulynkhol = {
+		set_county_culture = culture:yakut
+	}
+
+	#Vanilla Culture Fixes - Yeniseian
+	title:c_chuna = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_kansk = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_krasnoyarsk = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_kymyl_tey = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_kymyl_tey = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_shishina = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_tagul = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_tulun = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_tulun = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_yenisei = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_yenisei = {
+		set_county_faith = faith:siberian_pagan
+	}
+
+	#Character and Family Culture Change Effect
+	if = {
+		limit = {
+			title:c_arzhan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_arzhan.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_barnaul.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_barnaul.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_chuya.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_chuya.holder = { make_yakut_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kansk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kansk.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_karauda.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_karauda.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kholmogory.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kholmogory.holder = { make_sami_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kolyvan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kolyvan.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kotera.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kotera.holder = { make_evenk_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_krasnoyarsk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_krasnoyarsk.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kropot.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kropot.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kulunda.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kulunda.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_lena.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_lena.holder = { make_yakut_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_narim.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_narim.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_nyland.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_nyland.holder = { make_tavastian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ob.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_ob.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_olavinlinna.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_olavinlinna.holder = { make_karelian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_onega_BJA.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_onega_BJA.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_oulu.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_oulu.holder = { make_sami_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pelym.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_pelym.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_sosva.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_sosva.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tabary.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tabary.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tomsk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_tomsk.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tselym_dalyn.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tselym_dalyn.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tulun.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_tulun.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tyumen.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tyumen.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ubins.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_ubins.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ulan_ude.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_ulan_ude.holder = { make_buryat_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_vasyugan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_vasyugan.holder = { make_samoyed_culture_effect = yes }
+	}
+}
+
+ce_siberia_1066_setup_effect = {
+	#Tradition Edits
+	culture:khanty = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:khanty = {
+		add_culture_tradition = tradition_winter_warriors
+	}
+	culture:komi = {
+		add_culture_tradition = tradition_isolationist
+	}
+	culture:mari = {
+		add_culture_tradition = tradition_zealous_people
+	}
+	culture:mari = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:merya = {
+		add_culture_tradition = tradition_sacred_hunts
+	}
+	culture:merya = {
+		add_culture_tradition = tradition_pastoralists
+	}
+	culture:meshchera = {
+		remove_culture_tradition = tradition_culture_blending
+	}
+	culture:meshchera = {
+		add_culture_tradition = tradition_staunch_traditionalists
+	}
+	culture:meshchera = {
+		add_culture_tradition = tradition_hunters
+	}
+	culture:mordvin = {
+		add_culture_tradition = tradition_pastoralists
+	}
+	culture:muroma = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:samoyed = {
+		remove_culture_tradition = tradition_welcoming
+	}
+	culture:samoyed = {
+		remove_culture_tradition = tradition_xenophilic
+	}
+	culture:samoyed = {
+		add_culture_tradition = tradition_tribe_unity
+	}
+	culture:samoyed = {
+		add_culture_tradition = tradition_winter_warriors
+	}
+	culture:vepsian = {
+		add_culture_tradition = tradition_stalwart_defenders
+	}
+	culture:vepsian = {
+		add_culture_tradition = tradition_forest_folk
+	}
+
+	#Language fixes
+	culture:samoyed = {
+        set_culture_pillar = language_samoyed
+    }
+	if = {
+		limit = { exists = culture:udmurt }
+		culture:udmurt = { set_culture_pillar = language_udmurt }
+	}
+	if = {
+		limit = { exists = culture:erzya }
+		culture:erzya = { set_culture_pillar = language_mordvin }
+	}
+	if = {
+		limit = { exists = culture:moksha }
+		culture:moksha = { set_culture_pillar = language_mordvin }
+	}
+	culture:mordvin = {
+        set_culture_pillar = language_mordvin
+    }
+	culture:komi = {
+        set_culture_pillar = language_komi
+    }
+	culture:khanty = {
+        set_culture_pillar = language_khanty
+    }
+	culture:muroma = {
+        set_culture_pillar = language_muroma
+    }
+	culture:meshchera = {
+        set_culture_pillar = language_meshchera
+    }
+	culture:merya = {
+        set_culture_pillar = language_merya
+    }
+	culture:mari = {
+        set_culture_pillar = language_mari
+    }
+	culture:vepsian = {
+        set_culture_pillar = language_vepsian
+    }
+	culture:estonian = {
+        set_culture_pillar = language_estonian
+    }
+	culture:karelian = {
+        set_culture_pillar = language_karelian
+    }
+	culture:finnish = {
+        set_culture_pillar = language_finnish
+    }
+	
+	#Heritage fixes
+	culture:samoyed = {
+        set_culture_pillar = heritage_siberian
+    }
+
+	# Vanilla Culture Fixes - Buryat
+	title:c_selenga = {
+		set_county_culture = culture:buryat
+	}
+	title:c_tunka = {
+		set_county_culture = culture:buryat
+	}
+
+	# Vanilla Culture Fixes - Evenki
+	title:c_bratsk = {
+		set_county_culture = culture:evenk
+	}
+	title:c_gatsuurgazar = {
+		set_county_culture = culture:evenk
+	}
+	title:c_karabaigal = {
+		set_county_culture = culture:evenk
+	}
+	title:c_kotera = {
+		set_county_culture = culture:evenk
+	}
+	title:c_vitim = {
+		set_county_culture = culture:evenk
+	}
+
+	# Vanilla Culture Fixes - Karelian
+	title:c_olavinlinna = {
+		set_county_culture = culture:karelian
+	}
+	title:c_povenets = {
+		set_county_culture = culture:karelian
+	}
+
+
+	# Vanilla Culture Fixes - Kirghiz
+	title:c_semey = {
+		set_county_culture = culture:kirghiz
+	}
+
+	# Vanilla Culture Fixes - Laktan
+	title:c_kachu = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kachu = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kolyvan = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kolyvan = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kuchuk = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kuchuk = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kulunda = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kulunda = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_sartlan = {
+		set_county_culture = culture:laktan
+	}
+	title:c_sartlan = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_ubins = {
+		set_county_culture = culture:laktan
+	}
+	title:c_ubins = {
+		set_county_faith = faith:tengri_pagan
+	}
+
+	# Vanilla Culture Fixes - Mansi
+	title:c_kartauzh = {
+		set_county_culture = culture:mansi
+	}
+	title:c_kharam-vosh = {
+		set_county_culture = culture:mansi
+	}
+	title:c_koshuki = {
+		set_county_culture = culture:mansi
+	}
+	title:c_laia = {
+		set_county_culture = culture:mansi
+	}
+	title:c_neramkary = {
+		set_county_culture = culture:mansi
+	}
+	title:c_pelym = {
+		set_county_culture = culture:mansi
+	}
+	title:c_sosva = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tabary = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tselym_dalyn = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tyumen = {
+		set_county_culture = culture:mansi
+	}
+
+	# Vanilla Culture Fixes - Mari
+	title:c_yoshkar-ola = {
+		set_county_culture = culture:mari
+	}
+	title:c_yoshkar-ola = {
+		set_county_faith = faith:finnish_pagan
+	}
+
+	# Vanilla Culture Fixes - Oirat
+	title:c_arzhan = {
+		set_county_culture = culture:oirat
+	}
+	title:c_azas = {
+		set_county_culture = culture:oirat
+	}
+	title:c_tapsa = {
+		set_county_culture = culture:oirat
+	}
+
+	# Vanilla Culture Fixes - Sami
+	title:c_kainuu = {
+		set_county_culture = culture:sami
+	}
+	title:c_kholmogory = {
+		set_county_culture = culture:sami
+	}
+	title:c_koutajoki = {
+		set_county_culture = culture:sami
+	}
+	title:c_mustasaari = {
+		set_county_culture = culture:sami
+	}
+	title:c_oulu = {
+		set_county_culture = culture:sami
+	}
+	title:c_pedersore = {
+		set_county_culture = culture:sami
+	}
+
+	# Vanilla Culture Fixes - Samoyed
+	title:c_barnaul = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_biia = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_biia = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_igaran = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kiia = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kiia = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_konda_ob = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kropot = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kropot = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_mana = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_monkh_saridag = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_monkh_saridag = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_narim = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_narim = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_ob = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_shityy = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_shityy = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_sochur = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_sochur = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_tomsk = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_tomsk = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_torema = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_torema = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_vasyugan = {
+		set_county_culture = culture:samoyed
+	}
+
+	# Vanilla Culture Fixes - Tavastian
+	title:c_pielinen = {
+		set_county_culture = culture:tavastian
+	}
+	title:c_sysma = {
+		set_county_culture = culture:tavastian
+	}
+	title:c_tavasts = {
+		set_county_culture = culture:tavastian
+	}
+
+	# Vanilla Culture Fixes - Uriankhai
+	title:c_karauda = {
+		set_county_culture = culture:uriankhai
+	}
+
+	# Vanilla Culture Fixes - Vepsian
+	title:c_onega_BJA = {
+		set_county_culture = culture:vepsian
+	}
+	title:c_pudozh = {
+		set_county_culture = culture:vepsian
+	}
+	
+	# Vanilla Culture Fixes - Yakut
+	title:c_baigaluuls = {
+		set_county_culture = culture:yakut
+	}
+	title:c_chuya = {
+		set_county_culture = culture:yakut
+	}
+	title:c_lena = {
+		set_county_culture = culture:yakut
+	}
+	title:c_olkhon = {
+		set_county_culture = culture:yakut
+	}
+	title:c_ryty = {
+		set_county_culture = culture:yakut
+	}
+	title:c_uulynkhol = {
+		set_county_culture = culture:yakut
+	}
+
+	# Vanilla Culture Fixes - Yeniseian
+	title:c_chuna = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_kansk = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_krasnoyarsk = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_shishina = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_tagul = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_yenisei = {
+		set_county_culture = culture:yeniseian
+	}
+
+	#Character and Family Culture Change Effect
+	if = {
+		limit = {
+			title:c_barnaul.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_barnaul.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_chuya.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_chuya.holder = { make_yakut_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kansk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kansk.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kevrola.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kevrola.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kholmogory.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kholmogory.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kolyvan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kolyvan.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kotera.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kotera.holder = { make_evenk_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_krasnoyarsk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_krasnoyarsk.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kulunda.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kulunda.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_lena.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_lena.holder = { make_yakut_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_narim.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_narim.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_nyland.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_nyland.holder = { make_tavastian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ob.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_ob.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_olavinlinna.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_olavinlinna.holder = { make_karelian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_oulu.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_oulu.holder = { make_sami_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pedersore.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_pedersore.holder = { make_sami_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pelym.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_pelym.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pudozh.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_pudozh.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_shityy.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_shityy.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_sosva.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_sosva.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tabary.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tabary.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tomsk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_tomsk.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tselym_dalyn.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tselym_dalyn.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tyumen.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tyumen.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ubins.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_ubins.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_vasyugan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_vasyugan.holder = { make_samoyed_culture_effect = yes }
+	}
+}
+
+ce_siberia_1178_setup_effect = {
+	#Tradition Edits
+	culture:khanty = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:khanty = {
+		add_culture_tradition = tradition_winter_warriors
+	}
+	culture:komi = {
+		add_culture_tradition = tradition_isolationist
+	}
+	culture:mari = {
+		add_culture_tradition = tradition_zealous_people
+	}
+	culture:mari = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:merya = {
+		add_culture_tradition = tradition_sacred_hunts
+	}
+	culture:merya = {
+		add_culture_tradition = tradition_pastoralists
+	}
+	culture:meshchera = {
+		remove_culture_tradition = tradition_culture_blending
+	}
+	culture:meshchera = {
+		add_culture_tradition = tradition_staunch_traditionalists
+	}
+	culture:meshchera = {
+		add_culture_tradition = tradition_hunters
+	}
+	culture:mordvin = {
+		add_culture_tradition = tradition_pastoralists
+	}
+	culture:muroma = {
+		add_culture_tradition = tradition_forest_folk
+	}
+	culture:samoyed = {
+		remove_culture_tradition = tradition_welcoming
+	}
+	culture:samoyed = {
+		remove_culture_tradition = tradition_xenophilic
+	}
+	culture:samoyed = {
+		add_culture_tradition = tradition_tribe_unity
+	}
+	culture:samoyed = {
+		add_culture_tradition = tradition_winter_warriors
+	}
+	culture:vepsian = {
+		add_culture_tradition = tradition_stalwart_defenders
+	}
+	culture:vepsian = {
+		add_culture_tradition = tradition_forest_folk
+	}
+
+	#Language fixes
+	culture:samoyed = {
+        set_culture_pillar = language_samoyed
+    }
+	if = {
+		limit = { exists = culture:udmurt }
+		culture:udmurt = { set_culture_pillar = language_udmurt }
+	}
+	if = {
+		limit = { exists = culture:erzya }
+		culture:erzya = { set_culture_pillar = language_mordvin }
+	}
+	if = {
+		limit = { exists = culture:moksha }
+		culture:moksha = { set_culture_pillar = language_mordvin }
+	}
+	culture:mordvin = {
+        set_culture_pillar = language_mordvin
+    }
+	culture:komi = {
+        set_culture_pillar = language_komi
+    }
+	culture:khanty = {
+        set_culture_pillar = language_khanty
+    }
+	culture:muroma = {
+        set_culture_pillar = language_muroma
+    }
+	culture:meshchera = {
+        set_culture_pillar = language_meshchera
+    }
+	culture:merya = {
+        set_culture_pillar = language_merya
+    }
+	culture:mari = {
+        set_culture_pillar = language_mari
+    }
+	culture:vepsian = {
+        set_culture_pillar = language_vepsian
+    }
+	culture:estonian = {
+        set_culture_pillar = language_estonian
+    }
+	culture:karelian = {
+        set_culture_pillar = language_karelian
+    }
+	culture:finnish = {
+        set_culture_pillar = language_finnish
+    }
+	
+	#Heritage fixes
+	culture:samoyed = {
+        set_culture_pillar = heritage_siberian
+    }
+
+	# Vanilla Culture Fixes - Buryat
+	title:c_selenga = {
+		set_county_culture = culture:buryat
+	}
+	title:c_tunka = {
+		set_county_culture = culture:buryat
+	}
+
+	# Vanilla Culture Fixes - Evenki
+	title:c_bratsk = {
+		set_county_culture = culture:evenk
+	}
+	title:c_gatsuurgazar = {
+		set_county_culture = culture:evenk
+	}
+	title:c_karabaigal = {
+		set_county_culture = culture:evenk
+	}
+	title:c_kotera = {
+		set_county_culture = culture:evenk
+	}
+	title:c_vitim = {
+		set_county_culture = culture:evenk
+	}
+
+	# Vanilla Culture Fixes - Karelian
+	title:c_olavinlinna = {
+		set_county_culture = culture:karelian
+	}
+	title:c_povenets = {
+		set_county_culture = culture:karelian
+	}
+
+
+	# Vanilla Culture Fixes - Kirghiz
+	title:c_semey = {
+		set_county_culture = culture:kirghiz
+	}
+
+	# Vanilla Culture Fixes - Laktan
+	title:c_kachu = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kachu = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kolyvan = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kolyvan = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kuchuk = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kuchuk = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_kulunda = {
+		set_county_culture = culture:laktan
+	}
+	title:c_kulunda = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_sartlan = {
+		set_county_culture = culture:laktan
+	}
+	title:c_sartlan = {
+		set_county_faith = faith:tengri_pagan
+	}
+	title:c_ubins = {
+		set_county_culture = culture:laktan
+	}
+	title:c_ubins = {
+		set_county_faith = faith:tengri_pagan
+	}
+
+	# Vanilla Culture Fixes - Mansi
+	title:c_kartauzh = {
+		set_county_culture = culture:mansi
+	}
+	title:c_kharam-vosh = {
+		set_county_culture = culture:mansi
+	}
+	title:c_koshuki = {
+		set_county_culture = culture:mansi
+	}
+	title:c_laia = {
+		set_county_culture = culture:mansi
+	}
+	title:c_neramkary = {
+		set_county_culture = culture:mansi
+	}
+	title:c_pelym = {
+		set_county_culture = culture:mansi
+	}
+	title:c_sosva = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tabary = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tselym_dalyn = {
+		set_county_culture = culture:mansi
+	}
+	title:c_tyumen = {
+		set_county_culture = culture:mansi
+	}
+
+	# Vanilla Culture Fixes - Mari
+	title:c_yoshkar-ola = {
+		set_county_culture = culture:mari
+	}
+	title:c_yoshkar-ola = {
+		set_county_faith = faith:finnish_pagan
+	}
+
+	# Vanilla Culture Fixes - Oirat
+	title:c_arzhan = {
+		set_county_culture = culture:oirat
+	}
+	title:c_azas = {
+		set_county_culture = culture:oirat
+	}
+	title:c_tapsa = {
+		set_county_culture = culture:oirat
+	}
+
+	# Vanilla Culture Fixes - Sami
+	title:c_kainuu = {
+		set_county_culture = culture:sami
+	}
+	title:c_kholmogory = {
+		set_county_culture = culture:sami
+	}
+	title:c_koutajoki = {
+		set_county_culture = culture:sami
+	}
+	title:c_mustasaari = {
+		set_county_culture = culture:sami
+	}
+	title:c_oulu = {
+		set_county_culture = culture:sami
+	}
+	title:c_pedersore = {
+		set_county_culture = culture:sami
+	}
+
+	# Vanilla Culture Fixes - Samoyed
+	title:c_barnaul = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_biia = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_biia = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_igaran = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kiia = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kiia = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_konda_ob = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kropot = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_kropot = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_mana = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_monkh_saridag = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_monkh_saridag = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_narim = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_narim = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_ob = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_shityy = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_shityy = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_sochur = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_sochur = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_tomsk = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_tomsk = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_torema = {
+		set_county_culture = culture:samoyed
+	}
+	title:c_torema = {
+		set_county_faith = faith:siberian_pagan
+	}
+	title:c_vasyugan = {
+		set_county_culture = culture:samoyed
+	}
+
+	# Vanilla Culture Fixes - Tavastian
+	title:c_pielinen = {
+		set_county_culture = culture:tavastian
+	}
+	title:c_sysma = {
+		set_county_culture = culture:tavastian
+	}
+	title:c_tavasts = {
+		set_county_culture = culture:tavastian
+	}
+
+	# Vanilla Culture Fixes - Uriankhai
+	title:c_karauda = {
+		set_county_culture = culture:uriankhai
+	}
+
+	# Vanilla Culture Fixes - Vepsian
+	title:c_onega_BJA = {
+		set_county_culture = culture:vepsian
+	}
+	title:c_pudozh = {
+		set_county_culture = culture:vepsian
+	}
+	
+	# Vanilla Culture Fixes - Yakut
+	title:c_baigaluuls = {
+		set_county_culture = culture:yakut
+	}
+	title:c_chuya = {
+		set_county_culture = culture:yakut
+	}
+	title:c_lena = {
+		set_county_culture = culture:yakut
+	}
+	title:c_olkhon = {
+		set_county_culture = culture:yakut
+	}
+	title:c_ryty = {
+		set_county_culture = culture:yakut
+	}
+	title:c_uulynkhol = {
+		set_county_culture = culture:yakut
+	}
+
+	# Vanilla Culture Fixes - Yeniseian
+	title:c_chuna = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_kansk = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_krasnoyarsk = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_shishina = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_tagul = {
+		set_county_culture = culture:yeniseian
+	}
+	title:c_yenisei = {
+		set_county_culture = culture:yeniseian
+	}
+
+	#Character and Family Culture Change Effect
+	if = {
+		limit = {
+			title:c_barnaul.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_barnaul.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_chuya.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_chuya.holder = { make_yakut_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kansk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kansk.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kevrola.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kevrola.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kholmogory.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kholmogory.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kolyvan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kolyvan.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kotera.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_kotera.holder = { make_evenk_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_krasnoyarsk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_krasnoyarsk.holder = { make_yeniseian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_kulunda.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_kulunda.holder = { make_laktan_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_lena.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_lena.holder = { make_yakut_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_narim.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_narim.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_nyland.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_nyland.holder = { make_tavastian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ob.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_ob.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_olavinlinna.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_olavinlinna.holder = { make_karelian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_oulu.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_oulu.holder = { make_sami_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pedersore.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_balto_finnic }
+			}
+		}
+		title:c_pedersore.holder = { make_sami_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pelym.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_pelym.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_pudozh.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_pudozh.holder = { make_vepsian_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_shityy.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_mongolic }
+			}
+		}
+		title:c_shityy.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_sosva.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_sosva.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tabary.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tabary.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tomsk.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		title:c_tomsk.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tselym_dalyn.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tselym_dalyn.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_tyumen.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_tyumen.holder = { make_mansi_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_ubins.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_ubins.holder = { make_samoyed_culture_effect = yes }
+	}
+	if = {
+		limit = {
+			title:c_vasyugan.holder = {
+				highest_held_title_tier <= tier_duchy
+				culture = { has_cultural_pillar = heritage_ugro_permian }
+			}
+		}
+		title:c_vasyugan.holder = { make_samoyed_culture_effect = yes }
+	}
+}
+
+make_buryat_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:buryat
+	if = { 
+		limit = { 
+			knows_language = language_mongolic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:buryat
+			if = {
+				limit = {
+					knows_language = language_mongolic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:buryat
+			if = {
+				limit = {
+					knows_language = language_mongolic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:buryat
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:buryat
+						if = { 
+							limit = { 
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:buryat
+						if = { 
+							limit = {
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:buryat
+			if = {
+				limit = {
+					knows_language = language_mongolic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:buryat
+						if = {
+							limit = {
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:buryat
+						if = {
+							limit = {
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_evenk_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:evenk
+	if = { 
+		limit = { 
+			knows_language = language_mongolic
+			knows_language = language_ugro_permian
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:evenk
+			if = {
+				limit = {
+					knows_language = language_mongolic
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:evenk
+			if = {
+				limit = {
+					knows_language = language_mongolic
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:evenk
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:evenk
+						if = { 
+							limit = { 
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:evenk
+						if = { 
+							limit = {
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:evenk
+			if = {
+				limit = {
+					knows_language = language_mongolic
+					knows_language = language_ugro_permian
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:evenk
+						if = {
+							limit = {
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:evenk
+						if = {
+							limit = {
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_karelian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:karelian
+	if = { 
+		limit = { 
+			knows_language = language_finnic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:karelian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:karelian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:karelian
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:karelian
+						if = { 
+							limit = { 
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:karelian
+						if = { 
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:karelian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:karelian
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:karelian
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_laktan_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:laktan
+	if = { 
+		limit = { 
+			knows_language = language_ugro_permian
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:laktan
+			if = {
+				limit = {
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:laktan
+			if = {
+				limit = {
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:laktan
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:laktan
+						if = { 
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:laktan
+						if = { 
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:laktan
+			if = {
+				limit = {
+					knows_language = language_ugro_permian
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:laktan
+						if = {
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:laktan
+						if = {
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_mansi_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:mansi
+	if = { 
+		limit = { 
+			knows_language = language_ugro_permian
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:mansi
+			if = {
+				limit = {
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:mansi
+			if = {
+				limit = {
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:mansi
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:mansi
+						if = { 
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:mansi
+						if = { 
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:mansi
+			if = {
+				limit = {
+					knows_language = language_ugro_permian
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:mansi
+						if = {
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:mansi
+						if = {
+							limit = {
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_sami_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:sami
+	if = { 
+		limit = { 
+			knows_language = language_finnic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:sami
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:sami
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:sami
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:sami
+						if = { 
+							limit = { 
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:sami
+						if = { 
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:sami
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:sami
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:sami
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_samoyed_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:samoyed
+	if = {
+		limit = {
+			knows_language = language_turkic
+			knows_language = language_mongolic
+			knows_language = language_ugro_permian
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:samoyed
+			if = {
+				limit = {
+					knows_language = language_turkic
+					knows_language = language_mongolic
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+	}
+	if = {
+		limit = { any_close_family_member = { is_landed = no } }
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:samoyed
+			if = {
+				limit = {
+					knows_language = language_turkic
+					knows_language = language_mongolic
+					knows_language = language_ugro_permian
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:samoyed
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:samoyed
+						if = {
+							limit = {	
+								knows_language = language_turkic
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:samoyed
+						if = {
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:samoyed
+			if = {
+				limit = {
+					knows_language = language_turkic
+					knows_language = language_mongolic
+					knows_language = language_ugro_permian
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:samoyed
+						if = { 
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:samoyed
+						if = {
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+								knows_language = language_ugro_permian
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_tavastian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:tavastian
+	if = { 
+		limit = { 
+			knows_language = language_finnic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:tavastian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:tavastian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:tavastian
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:tavastian
+						if = { 
+							limit = { 
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:tavastian
+						if = { 
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:tavastian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:tavastian
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:tavastian
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_vepsian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:vepsian
+	if = { 
+		limit = { 
+			knows_language = language_finnic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:vepsian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:vepsian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:vepsian
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:vepsian
+						if = { 
+							limit = { 
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:vepsian
+						if = { 
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:vepsian
+			if = {
+				limit = {
+					knows_language = language_finnic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:vepsian
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:vepsian
+						if = {
+							limit = {
+								knows_language = language_finnic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_yakut_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:yakut
+	if = { 
+		limit = { 
+			knows_language = language_mongolic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:yakut
+			if = {
+				limit = {
+					knows_language = language_mongolic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:yakut
+			if = {
+				limit = {
+					knows_language = language_mongolic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:yakut
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:yakut
+						if = { 
+							limit = { 
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:yakut
+						if = { 
+							limit = {
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:yakut
+			if = {
+				limit = {
+					knows_language = language_mongolic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:yakut
+						if = {
+							limit = {
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:yakut
+						if = {
+							limit = {
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+make_yeniseian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:yeniseian
+	if = { 
+		limit = { 
+			knows_language = language_turkic
+			knows_language = language_mongolic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:yeniseian
+			if = {
+				limit = {
+					knows_language = language_turkic
+					knows_language = language_mongolic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = { is_landed = no }
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = { is_landed = no }
+			set_culture = culture:yeniseian
+			if = {
+				limit = {
+					knows_language = language_turkic
+					knows_language = language_mongolic
+				}
+			}
+		}
+
+	}
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = { is_ai = yes }
+				any_courtier = { is_ai = yes }
+			}
+		}
+		every_vassal = {
+			limit = { is_ai = yes }
+			set_culture = culture:yeniseian
+			hidden_effect = {
+				if = {
+					limit = { 
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:yeniseian
+						if = { 
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+				if = {
+					limit = { 
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:yeniseian
+						if = { 
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier = {
+			limit = { is_ai = yes }
+			set_culture = culture:yeniseian
+			if = {
+				limit = {
+					knows_language = language_turkic
+					knows_language = language_mongolic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						any_spouse = { is_landed = no }
+					}
+					every_spouse = {
+						set_culture = culture:yeniseian
+						if = {
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = { is_landed = no }
+					}
+					every_close_family_member = {
+						limit = { is_landed = no }
+						set_culture = culture:yeniseian
+						if = {
+							limit = {
+								knows_language = language_turkic
+								knows_language = language_mongolic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

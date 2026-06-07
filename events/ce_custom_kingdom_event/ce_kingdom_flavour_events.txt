@@ -1,0 +1,21 @@
+﻿namespace = ce_custom_kingdom_event
+
+
+ce_custom_kingdom_event.0001 = { #Illyrian Kingdom Flavour Event 
+	title = ce_custom_kingdom_event.0001.t
+	desc = ce_custom_kingdom_event.0001.desc
+	theme = new_royal_court
+	left_portrait = {
+		character = this
+	}
+
+	option = { 
+		name = ce_custom_kingdom_event.0001.a
+		
+		ai_chance = {
+			base = 100
+		}
+		
+		give_nickname = nick_batonian
+	}
+}

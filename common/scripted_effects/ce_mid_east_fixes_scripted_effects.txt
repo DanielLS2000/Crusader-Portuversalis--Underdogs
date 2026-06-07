@@ -1,0 +1,647 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# MID EAST VANILLA CULTURES - FIXES
+#
+##############################################
+ce_mid_east_867_setup_effect = {
+
+	# Scopes
+	culture:assyrian= { save_scope_as = assyrian }
+
+	# Innovations
+	culture:syriac = {
+		get_all_innovations_from = scope:assyrian
+	}
+	culture:mandaic = {
+		get_all_innovations_from = scope:assyrian
+	}
+
+	#Color Change
+	title:k_egypt = {
+		set_color_from_title = title:c_bahnasa
+	}	
+	title:e_arabia = {
+		set_color_from_title = title:c_qadisiya
+	}
+	title:k_persia = {
+		set_color_from_title = title:c_baduspan
+	}
+	title:k_makran = {
+		set_color_from_title = title:c_galam
+	}
+	title:e_persia = {
+		set_color_from_title = title:d_conyi
+	}
+
+	# County Culture Shifts
+	title:c_mosul = {
+		set_county_culture = culture:assyrian
+	}		
+	title:c_nasibin = {
+		set_county_culture = culture:assyrian
+	}
+	title:c_tall_basma = {
+		set_county_culture = culture:assyrian
+	}	
+	title:c_upper_khabur = {
+		set_county_culture = culture:assyrian
+	}		
+	title:c_mayyafariqin = {
+		set_county_culture = culture:assyrian
+	}
+	title:c_sinjar = {
+		set_county_culture = culture:assyrian
+	}
+	title:c_khabur = {
+		set_county_culture = culture:assyrian
+	}
+	title:c_ninive = {
+		set_county_culture = culture:assyrian
+	}
+	title:c_amida = {
+		set_county_culture = culture:assyrian
+	}
+
+	title:c_raqqa = {
+		set_county_culture = culture:syriac
+	}
+	title:c_beirut = {
+		set_county_culture = culture:syriac
+	}
+	title:c_homs = {
+		set_county_culture = culture:syriac
+	}
+	title:c_harran = {
+		set_county_culture = culture:syriac
+	}
+	title:c_tripoli = {
+		set_county_culture = culture:syriac
+	}
+	title:c_edessa = {
+		set_county_culture = culture:syriac
+	}
+	title:c_samosata = {
+		set_county_culture = culture:syriac
+	}
+	title:c_shayzar = {
+		set_county_culture = culture:syriac
+	}
+	title:c_aintab = {
+		set_county_culture = culture:syriac
+	}
+	title:c_marash = {
+		set_county_culture = culture:syriac
+	}
+	title:c_baalbek = {
+		set_county_culture = culture:syriac
+	}
+	title:c_qinnasrin = {
+		set_county_culture = culture:syriac
+	}
+	title:c_dausar = {
+		set_county_culture = culture:syriac
+	}
+	title:c_amida = {
+		set_county_culture = culture:syriac
+	}
+
+	title:c_hakkari = {
+		set_county_culture = culture:kurdish
+	}
+	title:c_saimara = {
+		set_county_culture = culture:kurdish
+	}
+
+	title:c_istakhr = {
+		set_county_culture = culture:persian
+	}
+	title:c_darabjerd = {
+		set_county_culture = culture:persian
+	}
+	title:c_dinawar = {
+		set_county_culture = culture:persian
+	}
+	title:c_lar = {
+		set_county_culture = culture:persian
+	}
+
+	title:c_ablastha = {
+		set_county_culture = culture:armenian
+	}
+	title:c_azysia = {
+		set_county_culture = culture:armenian
+	}
+	title:c_lycandus = {
+		set_county_culture = culture:armenian
+	}
+	title:c_satala = {
+		set_county_culture = culture:armenian
+	}
+	title:c_sebasteia = {
+		set_county_culture = culture:armenian
+	}
+	title:c_zela = {
+		set_county_culture = culture:armenian
+	}
+	title:c_colonea = {
+		set_county_culture = culture:armenian
+	}
+
+
+	title:c_juwair = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_qaryatan = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_palmyra = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_sukhna = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_hauran = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_kerak = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_waqisa = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_qadisiya = {
+		set_county_culture = culture:bedouin
+	}
+
+	title:c_kufa = {
+		set_county_culture = culture:levantine
+	}
+	
+	title:c_ubulla = {
+		set_county_culture = culture:madan 
+	}
+
+	title:c_tall_hamid = {
+		set_county_culture = culture:greek
+	}
+	
+	#Mandaics
+	title:c_wasit = {
+		set_county_culture = culture:mandaic
+		set_county_faith = faith:mandeaism
+	}
+	title:c_tib = {
+		set_county_culture = culture:mandaic
+		set_county_faith = faith:mandeaism
+	}
+	
+	#Arabia Religion Fixes
+	character:74041 = {
+		set_character_faith = faith:zayidi
+	}
+	character:160016 = {
+		set_character_faith = faith:zayidi
+	}
+	character:33932 = {
+		set_character_faith = faith:zayidi
+	}
+	character:34041 = {
+		set_character_faith = faith:zayidi
+	}
+}
+
+ce_mid_east_1066_setup_effect = {	
+
+	# Scopes
+	culture:assyrian= { save_scope_as = assyrian }
+
+	# Innovations
+	culture:syriac = {
+		get_all_innovations_from = scope:assyrian
+	}
+	culture:mandaic = {
+		get_all_innovations_from = scope:assyrian
+	}
+
+	#Color Change
+	title:k_egypt = {
+		set_color_from_title = title:c_waqisa
+	}
+	title:e_arabia = {
+		set_color_from_title = title:c_qadisiya
+	}
+	title:k_persia = {
+		set_color_from_title = title:c_baduspan
+	}
+	title:k_makran = {
+		set_color_from_title = title:c_galam
+	}
+	title:e_persia = {
+		set_color_from_title = title:d_conyi
+	}
+
+	title:c_dausar = {
+		set_county_faith = faith:ashari
+	}	
+	title:c_harran = {
+		set_county_faith = faith:ashari
+	}	
+	title:c_amida = {
+		set_county_faith = faith:ashari
+	}
+	title:c_samarra = {
+		set_county_faith = faith:nestorian
+	}
+	title:c_rahba = {
+		set_county_faith = faith:nestorian
+	}
+	
+	# County Faith Shifts
+	character:20900 = {
+		set_character_faith = faith:imami
+	}
+	character:34046 = {
+		set_character_faith = faith:zayidi
+	}
+	character:34047 = {
+		set_character_faith = faith:zayidi
+	}
+	character:daylamite0001 = {
+		set_character_faith = faith:imami
+	}
+	character:1231080 = {
+		set_character_faith = faith:imami
+	}
+	title:c_karbala = {
+		set_county_faith = faith:zayidi
+	}	
+	title:c_anbar = {
+		set_county_faith = faith:zayidi
+	}	
+	title:c_julfar = {
+		set_county_faith = faith:ibadi
+	}	
+	title:c_batina = {
+		set_county_faith = faith:ibadi
+	}	
+	title:c_az-dhahira = {
+		set_county_faith = faith:ibadi
+	}	
+	title:c_muscat = {
+		set_county_faith = faith:ibadi
+	}	
+	title:c_dhafra = {
+		set_county_faith = faith:ibadi
+	}
+	title:c_duqm = {
+		set_county_faith = faith:ibadi
+	}
+	title:c_qatif = {
+		set_county_faith = faith:imami
+	}	
+	title:c_al-hasa = {
+		set_county_faith = faith:qarmatian
+	}	
+	title:c_uqayr = {
+		set_county_faith = faith:imami
+	}
+	title:c_samman = {
+		set_county_faith = faith:imami
+	}
+	title:c_abbadan = {
+		set_county_faith = faith:imami
+	}
+	title:c_ahvaz = {
+		set_county_faith = faith:imami
+	}	
+	title:c_rusafa = {
+		set_county_faith = faith:imami
+	}
+	title:c_wasit = {
+		set_county_faith = faith:imami
+	}	
+	title:c_batiha = {
+		set_county_faith = faith:imami
+	}
+	title:c_badaraya = {
+		set_county_faith = faith:imami
+	}	
+	title:c_iskaf = {
+		set_county_faith = faith:imami
+	}
+	title:c_istakhr = {
+		set_county_faith = faith:imami
+	}
+	title:c_darabjerd = {
+		set_county_faith = faith:imami
+	}	
+	title:c_lar = {
+		set_county_faith = faith:imami
+	}
+	title:c_sibi = {
+		set_county_faith = faith:imami
+	}	
+	title:c_kalat = {
+		set_county_faith = faith:imami
+	}
+	title:c_rajanpur = {
+		set_county_faith = faith:imami
+	}	
+	title:c_kalat = {
+		set_county_faith = faith:imami
+	}
+	title:c_urgun = {
+		set_county_faith = faith:imami
+	}	
+	title:c_bannu = {
+		set_county_faith = faith:imami
+	}
+	title:c_purushapura = {
+		set_county_faith = faith:imami
+	}
+	title:c_zabulistan = {
+		set_county_faith = faith:imami
+	}
+	title:c_rukhaj = {
+		set_county_faith = faith:imami
+	}		
+	title:c_surrah = {
+		set_county_faith = faith:ibadi
+	}
+	title:c_al-arid = {
+		set_county_faith = faith:ibadi
+	}
+	title:c_al-asa = {
+		set_county_faith = faith:ibadi
+	}
+	title:c_dhofar = {
+		set_county_faith = faith:ibadi
+	}							
+
+	# County Culture Shifts									
+	title:c_dinawar = {
+		set_county_culture = culture:persian
+	}
+
+	title:c_ablastha = {
+		set_county_culture = culture:armenian
+	}
+	title:c_azysia = {
+		set_county_culture = culture:armenian
+	}
+	title:c_lycandus = {
+		set_county_culture = culture:armenian
+	}
+	title:c_satala = {
+		set_county_culture = culture:armenian
+	}
+	title:c_marash = {
+		set_county_culture = culture:armenian
+	}
+	title:c_antiocheia = {
+		set_county_culture = culture:armenian
+	}
+	title:c_sebasteia = {
+		set_county_culture = culture:armenian
+	}
+	title:c_ubulla = {
+		set_county_culture = culture:madan 
+	}
+	title:c_rusafa = {
+		set_county_culture = culture:madan
+	}
+	title:c_batiha = {
+		set_county_culture = culture:madan
+	}
+
+	#Assyrians
+	title:c_ninive = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:nestorian
+	}
+	title:c_mosul = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:nestorian
+	}		
+	title:c_nasibin = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:nestorian
+	}	
+	title:c_sinjar = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:nestorian
+	}
+	title:c_khabur = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:nestorian
+	}
+	title:c_upper_khabur = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:orthodox
+	}	
+	
+
+	#Syriacs
+	title:c_aintab = {
+		set_county_culture = culture:syriac
+		set_county_faith = faith:orthodox
+	}
+	title:c_amida = {
+		set_county_culture = culture:syriac
+		set_county_faith = faith:orthodox
+	}
+	title:c_baalbek = {
+		set_county_culture = culture:syriac
+	}
+	title:c_edessa = {
+		set_county_culture = culture:syriac
+		set_county_faith = faith:orthodox
+	}
+	title:c_samosata = {
+		set_county_culture = culture:syriac
+		set_county_faith = faith:orthodox
+	}
+	title:c_tripoli = {
+		set_county_culture = culture:syriac
+	}
+	title:c_shayzar = {
+		set_county_culture = culture:syriac
+	}
+	title:c_qinnasrin = {
+		set_county_culture = culture:syriac
+	}
+	title:c_dausar = {
+		set_county_culture = culture:syriac
+	}
+	title:c_harran = {
+		set_county_culture = culture:syriac
+	}
+	
+	#Mandaics
+	title:c_wasit = {
+		set_county_culture = culture:mandaic
+		set_county_faith = faith:mandeaism
+	}
+	title:c_tib = {
+		set_county_culture = culture:mandaic
+		set_county_faith = faith:mandeaism
+	}
+	
+	#Bedouin
+	title:c_waqisa = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_hauran = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_juwair = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_sukhna = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_palmyra = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_qaryatan = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_qadisiya = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_kufa = {
+		set_county_culture = culture:levantine
+	}
+}
+
+ce_mid_east_1178_setup_effect = {	
+
+	# Scopes
+	culture:assyrian= { save_scope_as = assyrian }
+
+	# Innovations
+	culture:syriac = {
+		get_all_innovations_from = scope:assyrian
+	}
+	culture:mandaic = {
+		get_all_innovations_from = scope:assyrian
+	}
+
+
+	# County Culture Shifts									
+
+	#Armenians
+	title:c_ablastha = {
+		set_county_culture = culture:armenian
+		set_county_faith = faith:orthodox
+	}
+	title:c_azysia = {
+		set_county_culture = culture:armenian
+		set_county_faith = faith:orthodox
+	}
+	title:c_lycandus = {
+		set_county_culture = culture:armenian
+	}
+	title:c_marash = {
+		set_county_culture = culture:armenian
+	}
+	title:c_sebasteia = {
+		set_county_culture = culture:armenian
+		set_county_faith = faith:orthodox
+	}
+
+	#Assyrians
+	title:c_ninive = {
+		set_county_faith = faith:nestorian
+	}
+	title:c_mosul = {
+		set_county_faith = faith:nestorian
+	}			
+	title:c_upper_khabur = {
+		set_county_culture = culture:assyrian
+		set_county_faith = faith:orthodox
+	}	
+	
+
+	#Syriacs
+	title:c_tripoli = {
+		set_county_culture = culture:syriac
+	}
+	title:c_shayzar = {
+		set_county_culture = culture:syriac
+	}
+	title:c_baalbek = {
+		set_county_culture = culture:syriac
+	}
+	title:c_dausar = {
+		set_county_culture = culture:syriac
+	}
+	title:c_aintab = {
+		set_county_culture = culture:syriac
+		set_county_faith = faith:orthodox
+	}
+	title:c_samosata = {
+		set_county_culture = culture:syriac
+		set_county_faith = faith:orthodox
+	}
+	
+	#Conversion
+	title:c_nasibin = {
+		set_county_faith = faith:ashari
+	}
+	title:c_seleucia = {
+		set_county_culture = culture:greek
+		set_county_faith = faith:orthodox
+	}
+	
+	#Mandaics
+	title:c_tib = {
+		set_county_culture = culture:mandaic
+		set_county_faith = faith:mandeaism
+	}
+	
+	#Bedouin
+	title:c_waqisa = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_hauran = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_juwair = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_sukhna = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_palmyra = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_qaryatan = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_qadisiya = {
+		set_county_culture = culture:bedouin
+	}
+	title:c_ubulla = {
+		set_county_culture = culture:madan 
+	}
+	title:c_rusafa = {
+		set_county_culture = culture:madan
+	}
+	title:c_batiha = {
+		set_county_culture = culture:madan
+	}
+	title:c_akhadid = {
+		set_county_culture = culture:madan
+	}
+	title:c_kufa = {
+		set_county_culture = culture:levantine
+	}
+}

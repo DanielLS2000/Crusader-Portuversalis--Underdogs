@@ -1,0 +1,1327 @@
+﻿### Yoruba ###
+# baron_feudal_male_yoruba = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# baron_feudal_female_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# count_feudal_male_yoruba = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# count_feudal_female_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# duke_feudal_male_yoruba = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# duke_feudal_yoruba_oyo = {
+# 	type = character
+# 	special = holder
+#     gender = male
+#     only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     titles = { d_oyo }
+# 	top_liege = no
+# }
+# duke_feudal_yoruba_oyo_female = {
+# 	type = character
+# 	special = holder
+#     only_holder = yes
+# 	gender = female
+# 	tier = duchy
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     titles = { d_oyo }
+# 	top_liege = no
+# }
+
+# duke_feudal_yoruba_ife = {
+# 	type = character
+# 	special = holder
+#     gender = male
+#     only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     titles = { d_ife }
+# 	top_liege = no
+# }
+# duke_feudal_yoruba_ife_female = {
+# 	type = character
+# 	special = holder
+# 	gender = female
+#     only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     titles = { d_ife }
+# 	top_liege = no
+# }
+# duke_feudal_yoruba_ketu = {
+# 	type = character
+# 	special = holder
+#     gender = male
+#     only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     titles = { d_ibadan }
+# 	top_liege = no
+# }
+# duke_feudal_yoruba_ketu_female = {
+# 	type = character
+# 	special = holder
+#     only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	gender = female
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     titles = { d_ibadan }
+# 	top_liege = no
+# }
+# duke_feudal_female_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	only_holder = yes
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# duke_feudal_female_yoruba_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     #only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = yes
+# }
+# duke_feudal_male_yoruba_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 133
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     only_independent = yes
+# }
+# duke_feudal_female_yoruba_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	only_holder = yes
+# 	priority = 133
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+#     only_independent = yes
+# }
+# king_feudal_male_yoruba = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# king_feudal_female_yoruba_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     #only_holder = yes
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = yes
+# }
+# king_feudal_female_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     only_holder = yes
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# emperor_feudal_male_yoruba = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# emperor_feudal_female_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	only_holder = yes
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = no
+# }
+# emperor_feudal_female_yoruba_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	#only_holder = yes
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# 	top_liege = yes
+# }
+# title_prince_male_yoruba = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_yoruba }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_yoruba }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_yoruba_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_yoruba }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_yoruba_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_yoruba }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# queen_mother_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# }
+# empress_mother_yoruba = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_yoruba }
+# }
+
+# ### Igbo ###
+# baron_feudal_male_igbo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# baron_feudal_female_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# count_feudal_male_igbo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# count_feudal_female_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# duke_feudal_male_igbo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# duke_feudal_male_igbo_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# }
+# duke_feudal_female_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# duke_feudal_female_igbo_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# }
+# king_feudal_male_igbo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# king_feudal_female_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# emperor_feudal_male_igbo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# emperor_feudal_female_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# 	top_liege = no
+# }
+# title_prince_male_igbo = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_igbo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_igbo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_igbo_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_igbo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_igbo_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_igbo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+
+# queen_mother_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# }
+# empress_mother_igbo = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_igbo }
+# }
+
+
+# ### Edo ###
+# baron_feudal_male_edo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# baron_feudal_female_edo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# count_feudal_male_edo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# count_feudal_female_edo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# duke_feudal_male_edo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { republic_government feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# duke_feudal_female_edo = { #Duke level Ruler
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	only_holder = yes
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# duke_feudal_female_edo_independent = { #Independent duke level ruler
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# }
+# duke_feudal_female_edo_spouse = { #non-ruling spouse of duke
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     #only_holder = yes
+# 	tier = duchy
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# duke_male_edo_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 133
+# 	only_independent = yes
+# 	governments = { republic_government feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# }
+# king_male_edo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { republic_government feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# king_feudal_female_edo = { #Female ruler
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     only_holder = yes
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# king_feudal_female_edo_spouse = { #Female non-ruler kingdom level
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     #only_holder = yes
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# emperor_feudal_male_edo = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# emperor_feudal_female_edo = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	only_holder = yes
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# emperor_feudal_female_edo_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	#only_holder = yes
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# 	top_liege = no
+# }
+# title_prince_male_edo = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_edo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_edo = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_edo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# prince_male_edo_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 130
+# 	name_lists = { name_list_edo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_edo_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_edo }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# queen_mother_edo = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# }
+# empress_mother_edo = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_edo }
+# }
+
+# ### Ewe ###
+# baron_feudal_male_ewe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# baron_feudal_female_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# count_feudal_male_ewe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# count_feudal_female_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# duke_feudal_male_ewe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# duke_feudal_female_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# duke_feudal_male_ewe_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# }
+# duke_feudal_female_ewe_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	only_independent = yes
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# }
+# king_feudal_male_ewe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# king_feudal_female_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# emperor_feudal_male_ewe = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# emperor_feudal_female_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# 	top_liege = no
+# }
+# title_prince_male_ewe = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_ewe }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_ewe }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_ewe_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_ewe }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_ewe_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_ewe }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# queen_mother_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# }
+# empress_mother_ewe = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ewe }
+# }
+
+# ### Baatonu ###
+# baron_feudal_male_baatonu = {
+# 	type = character
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# 	top_liege = no
+# }
+# count_feudal_male_baatonu = {
+# 	type = character
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# 	top_liege = no
+# }
+# duke_feudal_male_baatonu = {
+# 	type = character
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# 	top_liege = no
+# }
+# duke_feudal_male_baatonu_independent = {
+# 	type = character
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# }
+# king_feudal_male_baatonu = {
+# 	type = character
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# 	top_liege = no
+# }
+# emperor_feudal_male_baatonu = {
+# 	type = character
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# 	top_liege = no
+# }
+# queen_mother_baatonu = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# }
+# empress_mother_baatonu = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_baatonu }
+# }
+
+# ### Akpoto - using Idoma titles as Akpoto represented proto-doma populations which no longer exist###
+# baron_feudal_male_akpoto = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# baron_feudal_female_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# count_feudal_male_akpoto = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# count_feudal_female_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# county_feudal_akpoto = {
+# 	type = title
+# 	tier = county
+# 	priority = 18
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# }
+# duke_feudal_male_akpoto = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# duke_feudal_female_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# king_feudal_male_akpoto = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# king_feudal_female_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# emperor_feudal_male_akpoto = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# emperor_feudal_female_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# 	top_liege = no
+# }
+# title_prince_male_akpoto = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_akpoto }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_akpoto }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_akpoto_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_akpoto }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_akpoto_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_akpoto }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# queen_mother_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 163
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# }
+# empress_mother_akpoto = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 164
+# 	top_liege = no
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_akpoto }
+# }
+
+# ####Ijaw
+
+# baron_feudal_male_ijaw = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# baron_feudal_female_ijaw = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# count_feudal_male_ijaw = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# count_feudal_female_ijaw = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = county
+# 	priority = 113
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# county_feudal_ijaw = {
+# 	type = title
+# 	tier = county
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# }
+# duchy_feudal_ijaw = {
+# 	type = title
+# 	tier = duchy
+# 	priority = 134
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# }
+# kingdom_feudal_ijaw = {
+# 	type = title
+# 	tier = kingdom
+# 	priority = 150
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# }
+
+# duke_feudal_male_ijaw = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# duke_feudal_female_ijaw = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# duke_feudal_female_ijaw_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     #only_holder = yes
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = yes
+# }
+# duke_feudal_male_ijaw_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+#     only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# }
+# duke_feudal_female_ijaw_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+#     only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# }
+# king_feudal_male_ijaw = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# king_feudal_female_ijaw = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# king_feudal_female_ijaw_spouse = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+#     #only_holder = yes
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = yes
+# }
+# emperor_feudal_male_ijaw = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# emperor_feudal_female_ijaw = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = empire
+# 	priority = 153
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_ijaw }
+# 	top_liege = no
+# }
+# title_prince_male_ijaw = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_ijaw }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_ijaw = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	name_lists = { name_list_ijaw }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_male_ijaw_empire = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_ijaw }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+# title_prince_female_ijaw_empire = {
+# 	type = character
+# 	gender = female
+# 	special = ruler_child
+# 	tier = empire
+# 	priority = 150
+# 	name_lists = { name_list_ijaw }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }

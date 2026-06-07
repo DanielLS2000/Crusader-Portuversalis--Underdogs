@@ -1,0 +1,92 @@
+﻿on_game_start = {
+    on_actions = {
+        ce_mahri_867_setup
+		ce_mahri_1066_setup
+		# make_mahri_culture_867
+		# make_south_arabian_culture_867
+		# make_mahri_culture_1066
+		# make_south_arabian_culture_1066
+        ce_mahri_1178_setup
+    }
+}
+
+ce_mahri_867_setup = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        ce_mahri_setup_effect = yes
+    }
+}
+
+ce_mahri_1066_setup = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+    effect = {
+        ce_mahri_setup_effect = yes
+    }
+}
+
+ce_mahri_1178_setup = {
+    trigger = {
+        game_start_date = 1178.10.1
+    }
+    effect = {
+        ce_mahri_setup_effect = yes
+    }
+}
+
+# make_mahri_culture_867 = {
+#     trigger = {
+#         game_start_date = 867.1.1
+#     }
+#     effect = {
+#         make_mahri_culture_effect = yes
+#     }
+# }
+
+make_south_arabian_culture_867 = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        make_south_arabian_culture_effect = yes
+    }
+}
+
+# make_mahri_culture_1066 = {
+#     trigger = {
+#         game_start_date = 1066.9.15
+#     }
+#     effect = {
+#         make_mahri_culture_effect = yes
+#     }
+# }
+
+make_south_arabian_culture_1066 = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+    effect = {
+        make_south_arabian_culture_effect = yes
+    }
+}
+
+ce_himyarite_867_setup = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        ce_himyarite_setup_effect = yes
+    }
+}
+
+make_south_arabian_culture_1178 = {
+    trigger = {
+        game_start_date = 1178.10.1
+    }
+    effect = {
+        make_south_arabian_culture_effect = yes
+    }
+}

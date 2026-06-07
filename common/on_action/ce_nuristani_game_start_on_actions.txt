@@ -1,0 +1,24 @@
+﻿# on_game_start = {
+#     on_actions = {
+# 		ce_nuristani_setup_effect_setup
+# 		ce_nuristani_setup_1066_effect_setup
+#     }
+# }
+
+# ce_nuristani_setup_effect_setup = {
+#     trigger = {
+#         game_start_date = 867.1.1
+#     }
+#     effect = {
+#         ce_nuristani_setup_effect = yes
+#     }
+# }
+
+# ce_nuristani_setup_1066_effect_setup = {
+#     trigger = {
+#         game_start_date = 1066.9.15
+#     }
+#     effect = {
+#         ce_nuristani_1066_setup_effect = yes
+#     }
+# }

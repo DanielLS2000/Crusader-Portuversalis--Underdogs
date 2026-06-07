@@ -1,0 +1,42 @@
+﻿on_game_start = {
+    on_actions = {
+		ce_north_germanic_867_setup_effect_setup
+        ce_north_germanic_set_norse_effect_setup
+        ce_north_germanic_1066_setup_effect_setup
+        ce_north_germanic_1178_setup_effect_setup
+    }
+}
+
+ce_north_germanic_867_setup_effect_setup = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        ce_north_germanic_867_setup_effect = yes
+    }
+}
+ce_north_germanic_set_norse_effect_setup = {
+    effect = {
+        ce_north_germanic_set_norse_effect = yes
+        ce_north_germanic_867_chars = yes
+    }
+}
+
+ce_north_germanic_1066_setup_effect_setup = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+    effect = {
+        ce_north_germanic_1066_setup_effect = yes
+        ce_north_germanic_1066_chars = yes
+    }
+}
+
+ce_north_germanic_1178_setup_effect_setup = {
+    trigger = {
+        game_start_date = 1178.10.1
+    }
+    effect = {
+        ce_north_germanic_1178_effect = yes
+    }
+}

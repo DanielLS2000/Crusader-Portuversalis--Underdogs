@@ -1,0 +1,67 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# PAMIR - NEW CULTURES
+#
+##############################################
+#ce_nuristani_setup_effect = {	
+
+	# # Scopes
+	# culture:afghan = { save_scope_as = afghan }
+
+	# # Innovations
+	# culture:nuristani = {
+	# 	get_all_innovations_from = scope:afghan
+	# }	
+
+	# # County Culture Shifts
+	# title:c_badakhshan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_munjan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_wakhan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_shughnan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_karran = {
+	# 	set_county_culture = culture:nuristani
+	# }
+#}
+
+#ce_nuristani_1066_setup_effect = {	
+
+	# # Scopes
+	# culture:afghan = { save_scope_as = afghan }
+
+	# # Innovations
+	# culture:nuristani = {
+	# 	get_all_innovations_from = scope:afghan
+	# }	
+
+	# # County Culture Shifts
+	# title:c_badakhshan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_munjan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_wakhan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_shughnan = {
+	# 	set_county_culture = culture:nuristani
+	# }		
+	# title:c_karran = {
+	# 	set_county_culture = culture:nuristani
+	# }
+#}

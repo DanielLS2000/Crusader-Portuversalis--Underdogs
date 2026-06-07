@@ -1,0 +1,313 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# COPTIC CULTURES - COPTIC 
+#
+##############################################
+ce_arabic_867_setup_effect = {	
+
+	# Scopes
+	culture:bedouin = { save_scope_as = bedouin }
+	culture:levantine = { save_scope_as = levantine }
+
+	# Culture Name Changes
+	culture:egyptian = {
+		set_culture_name = {
+            noun = "misri"
+            collective_noun = "misri_collective_noun"
+            prefix = "misri_prefix"
+		}
+	}
+	
+	# Tradition Edits
+	culture:egyptian = {
+		remove_culture_tradition = tradition_agrarian
+	}
+	culture:egyptian = {
+		add_culture_tradition = tradition_nile_agriculture
+	}
+	culture:maghrebi = {
+		remove_culture_tradition = tradition_dryland_dwellers
+	}
+	culture:maghrebi = {
+		add_culture_tradition = tradition_african_agriculture
+	}
+
+	#Hedjazi Setup
+	culture:hedjazi = {
+		get_all_innovations_from = scope:bedouin
+	}
+	culture:madan = {
+		get_all_innovations_from = scope:levantine
+	}
+
+	title:c_tihama = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_mecca = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_medina = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_yanbu = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_khaybar = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_wajh = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_tayma = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_tabuk = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_al_aqabah = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_bisha = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_taif = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_harrat_rahat = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	character:bedouin00162 = {
+		set_culture = culture:hedjazi
+		every_courtier_or_guest = {
+			set_culture = culture:hedjazi
+		}
+	}
+
+	character:bedouin00161 = {
+		set_culture = culture:hedjazi
+		every_courtier_or_guest = {
+			set_culture = culture:hedjazi
+		}
+	}
+}
+
+ce_arabic_1066_setup_effect = {	
+
+	# Culture Name Changes
+	culture:egyptian = {
+		set_culture_name = {
+            noun = "misri"
+            collective_noun = "misri_collective_noun"
+            prefix = "misri_prefix"
+		}
+	}
+	
+	# Tradition Edits
+	culture:egyptian = {
+		remove_culture_tradition = tradition_agrarian
+	}
+	culture:egyptian = {
+		add_culture_tradition = tradition_nile_agriculture
+	}
+	culture:maghrebi = {
+		remove_culture_tradition = tradition_dryland_dwellers
+	}
+	culture:maghrebi = {
+		add_culture_tradition = tradition_african_agriculture
+	}
+	culture:madan = {
+		get_all_innovations_from = scope:levantine
+	}
+
+	#Hedjazi Setup
+	culture:hedjazi = {
+		get_all_innovations_from = scope:bedouin
+	}
+
+	title:c_tihama = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_mecca = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_medina = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_yanbu = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_khaybar = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_wajh = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_tayma = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_tabuk = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_al_aqabah = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_bisha = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_taif = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_harrat_rahat = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	character:bedouin00162 = {
+		set_culture = culture:hedjazi
+	}
+
+	character:bedouin00161 = {
+		set_culture = culture:hedjazi
+	}
+	
+	character:34046 = {
+		set_culture = culture:hedjazi
+		every_courtier_or_guest = {
+			set_culture = culture:hedjazi
+		}
+	}
+
+	character:20794 = {
+		set_culture = culture:hedjazi
+		every_courtier_or_guest = {
+			set_culture = culture:hedjazi
+		}
+	}
+}
+
+ce_arabic_1178_setup_effect = {	
+
+	# Culture Name Changes
+	culture:egyptian = {
+		set_culture_name = {
+            noun = "misri"
+            collective_noun = "misri_collective_noun"
+            prefix = "misri_prefix"
+		}
+	}
+	
+	# Tradition Edits
+	culture:egyptian = {
+		remove_culture_tradition = tradition_agrarian
+	}
+	culture:egyptian = {
+		add_culture_tradition = tradition_nile_agriculture
+	}
+	culture:maghrebi = {
+		remove_culture_tradition = tradition_dryland_dwellers
+	}
+	culture:maghrebi = {
+		add_culture_tradition = tradition_african_agriculture
+	}
+	culture:madan = {
+		get_all_innovations_from = scope:levantine
+	}
+
+	#Hedjazi Setup
+	culture:hedjazi = {
+		get_all_innovations_from = scope:bedouin
+	}
+
+	title:c_tihama = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_mecca = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_medina = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_yanbu = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_khaybar = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_wajh = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_tayma = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_tabuk = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_al_aqabah = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_bisha = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_taif = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	title:c_harrat_rahat = {
+		set_county_culture = culture:hedjazi 
+	}
+
+	character:bedouin00162 = {
+		set_culture = culture:hedjazi
+	}
+
+	character:bedouin00161 = {
+		set_culture = culture:hedjazi
+	}
+	
+	character:34046 = {
+		set_culture = culture:hedjazi
+	}
+
+	character:20794 = {
+		set_culture = culture:hedjazi
+	}
+}	

@@ -1,0 +1,15 @@
+﻿capital_in_norway_region_tooltip = {
+    first = capital_in_norway_region
+    third = capital_in_norway_region
+    global = capital_in_norway_region
+}
+capital_in_sweden_region_tooltip = {
+    first = capital_in_sweden_region
+    third = capital_in_sweden_region
+    global = capital_in_sweden_region
+}
+capital_in_denmark_region_tooltip = {
+    first = capital_in_denmark_region
+    third = capital_in_denmark_region
+    global = capital_in_denmark_region
+}

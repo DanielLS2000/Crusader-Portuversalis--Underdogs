@@ -1,0 +1,19 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# RICE CE Compatibility
+#
+##############################################
+rice_ce_compatibility_effect = {	
+
+	culture:norman = {
+		remove_culture_tradition = tradition_norman_traditions
+	}	
+
+}

@@ -1,0 +1,52 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# PAMIR - NEW CULTURE
+#
+##############################################
+
+ce_pamiri_867_setup_effect = {	
+
+	# County Culture Shifts
+	title:c_badakhshan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_munjan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_wakhan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_shughnan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_karran = {
+		set_county_culture = culture:pamiri
+	}
+}
+
+ce_pamiri_1066_setup_effect = {	
+
+	# County Culture Shifts
+	title:c_badakhshan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_munjan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_wakhan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_shughnan = {
+		set_county_culture = culture:pamiri
+	}		
+	title:c_karran = {
+		set_county_culture = culture:pamiri
+	}
+}

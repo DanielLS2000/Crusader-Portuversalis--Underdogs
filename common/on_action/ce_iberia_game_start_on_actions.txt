@@ -1,0 +1,44 @@
+﻿on_game_start = {
+    on_actions = {
+		ce_iberia_867_setup_effect_setup
+		ce_iberia_1066_setup_effect_setup
+		ce_iberia_1178_setup_effect_setup
+        # ce_asturian_split_on_action 
+    }
+}
+
+ce_iberia_867_setup_effect_setup = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+    effect = {
+        ce_iberia_867_setup_effect = yes
+    }
+}
+
+ce_iberia_1066_setup_effect_setup = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+    effect = {
+        ce_iberia_1066_setup_effect = yes
+    }
+}
+
+ce_iberia_1178_setup_effect_setup = {
+    trigger = {
+        game_start_date = 1178.10.1
+    }
+    effect = {
+        ce_iberia_1178_setup_effect = yes
+    }
+}
+
+# ce_asturian_split_on_action = {
+#     trigger_if = {
+#         limit = { title:k_castille = { any_in_de_jure_hierarchy = { tier = tier_county } } } #Has de jure land
+#     }
+#     effect = {
+#         ce_asturian_split_effect = yes
+#     }
+# }

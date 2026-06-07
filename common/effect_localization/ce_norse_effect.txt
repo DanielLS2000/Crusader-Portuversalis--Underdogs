@@ -1,0 +1,20 @@
+﻿unite_swedes_effect = {
+	first = unite_swedes_effect_txt
+	third = unite_swedes_effect_txt
+	global = unite_swedes_effect_txt
+}
+unite_danes_effect = {
+	first = unite_danes_effect_txt
+	third = unite_danes_effect_txt
+	global = unite_danes_effect_txt
+}
+unite_norweg_effect = {
+	first = unite_norweg_effect_txt
+	third = unite_norweg_effect_txt
+	global = unite_norweg_effect_txt
+}
+consolidate_polish_identity_effect = {
+	first = consolidate_polish_identity_effect_txt
+	third = consolidate_polish_identity_effect_txt
+	global = consolidate_polish_identity_effect_txt
+}

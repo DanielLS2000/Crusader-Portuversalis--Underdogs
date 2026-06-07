@@ -1,0 +1,134 @@
+﻿##### BRITON DECISIONS #####
+
+###CUMBRIA###
+
+# restore_hen_ogledd_decision = {
+# 	picture = {
+# 		reference = "gfx/interface/illustrations/decisions/ce_decision_medieval_town.dds"
+# 	}
+#     title = restore_hen_ogledd_decision_title
+#     decision_group_type = major
+#     desc = restore_hen_ogledd_decision_desc
+#     confirm_text = restore_hen_ogledd_decision_confirm
+# 	ai_check_interval = 120
+	
+	
+# 	is_shown = {
+# 		culture = culture:cumbrian
+# 		capital_province = {
+# 			geographical_region = ce_northern_britain
+# 		}
+# 		NOT = {
+# 			is_target_in_global_variable_list = {
+# 				name = unavailable_unique_decisions
+# 				target = flag:restore_hen_ogledd_decision
+# 			}
+# 		}
+#     }
+#     is_valid = {
+# 		is_independent_ruler = yes
+# 		has_title = title:d_galloway
+# 		prestige_level >= high_prestige_level
+# 		completely_controls_region = ce_strathclyde
+#     }
+
+# 	is_valid_showing_failures_only = {
+# 		is_capable_adult = yes
+# 		is_imprisoned = no
+# 		is_at_war = no
+# 	}
+
+#     effect = {
+# 		custom_tooltip = restore_hen_ogledd_decision.preview.tta
+# 		custom_tooltip = restore_hen_ogledd_decision.preview.ttb
+# 		custom_tooltip = restore_hen_ogledd_decision.preview.ttc
+# 		custom_tooltip = restore_hen_ogledd_decision.preview.ttd
+# 		hidden_effect = {
+# 			restore_hen_ogledd_decision_scripted_effect = yes
+# 			add_to_global_variable_list = { 
+# 				name = unavailable_unique_decisions
+# 				target = flag:restore_hen_ogledd_decision
+# 			}
+# 		}
+# 		add_prestige = 250
+#     }
+
+# 	ai_potential = {
+# 		always = yes
+# 	}
+
+# 	ai_will_do = {
+# 		base = 100
+# 	}
+# }
+
+restore_pengwern_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ce_decision_medieval_town_alt.dds"
+	}
+    title = restore_pengwern_decision_title
+    decision_group_type = major
+    desc = restore_pengwern_decision_desc
+    confirm_text = restore_pengwern_decision_confirm
+	ai_check_interval = 120
+	
+	
+	is_shown = {
+		OR = {
+			culture = culture:welsh
+			culture = {
+				has_cultural_pillar = heritage_brythonic
+			}
+		}
+		OR = {
+			has_title = title:d_powys
+			has_title = title:c_maldwyn
+			has_title = title:c_sir_faesyfed
+			has_title = title:c_shropshire
+			has_title = title:c_hereford
+			has_title = title:c_worcestershire
+		}
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:restore_pengwern_decision
+			}
+		}
+    }
+    is_valid = {
+		is_independent_ruler = yes
+		has_title = title:d_powys
+		prestige_level >= high_prestige_level
+		completely_controls_region = ce_pengwern
+    }
+
+	is_valid_showing_failures_only = {
+		is_capable_adult = yes
+		is_imprisoned = no
+		is_at_war = no
+	}
+
+    effect = {
+		custom_tooltip = restore_pengwern_decision.preview.tta
+		custom_tooltip = restore_pengwern_decision.preview.ttb
+		hidden_effect = {
+			trigger_event = {
+				id = british_culture.0003
+			}
+			restore_pengwern_decision_scripted_effect = yes
+			add_to_global_variable_list = { 
+				name = unavailable_unique_decisions
+				target = flag:restore_pengwern_decision
+			}
+		}
+		add_prestige = 150
+    }
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

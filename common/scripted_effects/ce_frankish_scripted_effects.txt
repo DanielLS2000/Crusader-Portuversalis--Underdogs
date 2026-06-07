@@ -1,0 +1,86 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# FRANKISH CULTURES - FIXES
+#
+##############################################
+
+
+ce_frankish_1178_setup_effect = {	
+
+	#Innovation setup for 1178
+	culture:outremer = {
+		get_all_innovations_from = culture:french
+	}
+
+	culture:gascon = {
+		get_all_innovations_from = culture:french
+	}
+
+
+	#Gascon Setup
+	title:c_bordeaux = {
+		set_county_culture = culture:gascon
+	}
+	title:c_albret = {
+		set_county_culture = culture:gascon
+	}
+	title:c_marsan = {
+		set_county_culture = culture:gascon
+	}
+	title:c_armagnac = {
+		set_county_culture = culture:gascon
+	}
+	title:c_bigorre = {
+		set_county_culture = culture:gascon
+	}
+	title:c_comminges = {
+		set_county_culture = culture:gascon
+	}
+	title:c_agenais = {
+		set_county_culture = culture:gascon
+	}
+
+	#Outremer Setup, Crusader Kings baby
+
+	title:c_acre = {
+		set_county_culture = culture:outremer
+	}
+	title:c_acre = {
+		set_county_faith = faith:catholic
+	}
+	title:c_antiocheia = {
+		set_county_culture = culture:outremer
+	}
+	title:c_antiocheia = {
+		set_county_faith = faith:catholic
+	}
+	title:c_tripoli = {
+		set_county_faith = faith:catholic
+	}
+	title:c_jaffa = {
+		set_county_culture = culture:outremer
+	}
+
+	#Crusader nobles
+	character:231015 = {
+		set_culture = culture:outremer
+		every_courtier_or_guest = {
+			set_culture = culture:outremer
+		}
+	}
+	character:31384 = {
+		set_culture = culture:outremer
+		every_courtier_or_guest = {
+			set_culture = culture:outremer
+		}
+	}
+}
+
+

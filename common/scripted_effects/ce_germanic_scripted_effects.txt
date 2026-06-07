@@ -1,0 +1,220 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# EAST GERMANIC CULTURE - HISTORICAL FIXES
+#
+##############################################
+ce_east_germanic_setup_effect = {	
+
+	# Historical Character Culture Shifts - AMALING DYNASTY AND OSTROGOTHS
+	# Scopes
+	culture:german = { save_scope_as = german }
+	culture:frankish = { save_scope_as = frankish }
+
+	# Innovations
+	culture:ostrogothic = {
+		get_all_innovations_from = scope:german
+	}
+	culture:vandalic = {
+		get_all_innovations_from = scope:german
+	}
+	culture:burgundian = {
+		get_all_innovations_from = scope:german
+	}
+
+	character:168760 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168761 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168762 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168763 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168764 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168765 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168766 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168767 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168768 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168769 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168770 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168771 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168772 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168773 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168774 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168775 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168776 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168777 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168809 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168778 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168779 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168780 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168781 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168782 = {
+		set_culture = culture:ostrogothic
+	}
+	character:7761 = {
+		set_culture = culture:ostrogothic
+	}
+	character:214107 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168784 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168785 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168786 = {
+		set_culture = culture:ostrogothic
+	}
+	character:168789 = {
+		set_culture = culture:ostrogothic
+	}
+
+	# Historical Character Culture Shifts - HASDING DYNASTY AND VANDALS
+
+	character:168793 = {
+		set_culture = culture:vandalic
+	}
+	character:168794 = {
+		set_culture = culture:vandalic
+	}
+	character:168795 = {
+		set_culture = culture:vandalic
+	}
+	character:168796 = {
+		set_culture = culture:vandalic
+	}
+	character:168797 = {
+		set_culture = culture:vandalic
+	}
+	character:168798 = {
+		set_culture = culture:vandalic
+	}
+	character:168800 = {
+		set_culture = culture:vandalic
+	}
+	character:168801 = {
+		set_culture = culture:vandalic
+	}
+	character:168803 = {
+		set_culture = culture:vandalic
+	}
+	character:168804 = {
+		set_culture = culture:vandalic
+	}
+	character:168805 = {
+		set_culture = culture:vandalic
+	}
+	character:168806 = {
+		set_culture = culture:vandalic
+	}
+	character:168807 = {
+		set_culture = culture:vandalic
+	}
+	character:168808 = {
+		set_culture = culture:vandalic
+	}
+
+	# Historical Character Culture Shifts - BURGUNDY DYNASTY AND VANDALS
+
+	character:168755 = {
+		set_culture = culture:burgundian
+	}
+	character:168756 = {
+		set_culture = culture:burgundian
+	}
+	character:168757 = {
+		set_culture = culture:burgundian
+	}
+	character:168742 = {
+		set_culture = culture:burgundian
+	}
+	character:168743 = {
+		set_culture = culture:burgundian
+	}
+	character:168759 = {
+		set_culture = culture:burgundian
+	}
+	character:168744 = {
+		set_culture = culture:burgundian
+	}
+	character:168745 = {
+		set_culture = culture:burgundian
+	}
+	character:168746 = {
+		set_culture = culture:burgundian
+	}
+	character:168747 = {
+		set_culture = culture:burgundian
+	}
+	character:168750 = {
+		set_culture = culture:burgundian
+	}
+	character:168751 = {
+		set_culture = culture:burgundian
+	}
+	character:168752 = {
+		set_culture = culture:burgundian
+	}
+	character:168748 = {
+		set_culture = culture:burgundian
+	}
+	character:168749 = {
+		set_culture = culture:burgundian
+	}
+	character:168753 = {
+		set_culture = culture:burgundian
+	}
+	character:168754 = {
+		set_culture = culture:burgundian
+	}
+}	

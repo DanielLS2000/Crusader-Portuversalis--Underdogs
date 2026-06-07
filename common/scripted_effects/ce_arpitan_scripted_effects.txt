@@ -1,0 +1,123 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# ARPITAN - FRANCO-PROVENCAL 
+#
+##############################################
+ce_arpitan_1066_setup_effect = {	
+	# Scopes
+	culture:occitan = { save_scope_as = occitan }
+
+	# Innovations
+	culture:arpitan_ce = {
+		get_all_innovations_from = scope:occitan
+	}
+
+	# County Culture Shifts
+	title:c_besancon = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_dole = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_bresse = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_lyon = {
+		set_county_culture = culture:arpitan_ce
+	}	
+	title:c_forez = {
+		set_county_culture = culture:arpitan_ce
+	}	
+	title:c_geneva = {
+		set_county_culture = culture:arpitan_ce
+	}	
+	title:c_aosta = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_savoie = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_viennois = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_neuchatel = {
+		set_county_culture = culture:arpitan_ce
+	}							
+}
+
+ce_arpitan_1178_setup_effect = {	
+	# Scopes
+	culture:occitan = { save_scope_as = occitan }
+
+	# Innovations
+	culture:arpitan_ce = {
+		get_all_innovations_from = scope:occitan
+	}
+
+	# County Culture Shifts
+	title:c_besancon = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_dole = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_bresse = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_lyon = {
+		set_county_culture = culture:arpitan_ce
+	}	
+	title:c_forez = {
+		set_county_culture = culture:arpitan_ce
+	}	
+	title:c_geneva = {
+		set_county_culture = culture:arpitan_ce
+	}	
+	title:c_aosta = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_savoie = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_viennois = {
+		set_county_culture = culture:arpitan_ce
+	}
+	title:c_neuchatel = {
+		set_county_culture = culture:arpitan_ce
+	}
+	#Arpitan character set up
+	character:213110 = {
+		set_culture = culture:arpitan_ce
+		every_courtier_or_guest = {
+			set_culture = culture:arpitan_ce
+		}
+	}
+	character:challant_3 = {
+		set_culture = culture:arpitan_ce
+		every_courtier_or_guest = {
+			set_culture = culture:arpitan_ce
+		}
+	}	
+	character:213111 = {
+		set_culture = culture:arpitan_ce
+	}
+	character:70889 = {
+		set_culture = culture:arpitan_ce
+	}
+	character:212672 = {
+		set_culture = culture:arpitan_ce
+	}
+	character:212671 = {
+		set_culture = culture:arpitan_ce
+	}
+	character:challant_2 = {
+		set_culture = culture:arpitan_ce
+	}
+}	

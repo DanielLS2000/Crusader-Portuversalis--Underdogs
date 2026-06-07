@@ -1,0 +1,63 @@
+﻿#############################################################
+# 
+# 
+# 
+# Characters in the Balkans and Pannonia
+# 
+# 
+# 
+#############################################################
+
+# Filler Characters 
+# These are unattested and the actual rulers are unknown
+
+# Dudleb
+ce_balaton_001 = {
+	name="Mislav"
+	dynasty = CE_dynn_dudleby
+	religion="catholic"
+	culture="dudlebian"
+	847.4.9={
+		birth=yes
+	}
+	867.1.1 = {
+		employer = 187012
+	}
+	902.1.1={
+		death=yes
+	}
+}
+
+# Carantanian Principality of Etgar Dude - Also fictional
+ce_balaton_002 = {
+	name="Jaroslav"
+	dynasty = carantanian_krajnc
+	religion="catholic"
+	culture="carantanian"
+	844.2.3={
+		birth=yes
+	}
+	867.1.1 = {
+		employer = 187012
+	}
+	902.1.1={
+		death=yes
+	}
+}
+
+# Vesprim's etymology goes back to a Slavic personal name
+ce_balaton_003 = {
+	name="Bezprym"
+	dynasty = CE_dynn_besprem
+	religion="catholic"
+	culture="blatno_slavic"
+	840.8.6={
+		birth=yes
+	}
+	867.1.1 = {
+		employer = 187012
+	}
+	902.1.1={
+		death=yes
+	}
+}

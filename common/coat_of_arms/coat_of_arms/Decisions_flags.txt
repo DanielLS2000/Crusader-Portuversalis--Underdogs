@@ -1,0 +1,383 @@
+﻿k_grand_saxony = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	colored_emblem = {
+		texture = "ce_horizontal_stripes_03.dds"
+		color1 = "yellow"
+		color2 = "black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+k_grand_swabia = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "black"
+	colored_emblem = {
+		texture = "ce_lion_passant_small.dds"
+		color1 = "black"
+		color2 = "black"
+		instance = { position = { 0.5 0.22 } scale = { 0.9 0.8 }  }
+		instance = { position = { 0.5 0.48 } scale = { 0.9 0.8 }  }
+		instance = { position = { 0.5 0.74 } scale = { 0.9 0.8 }  }
+	}
+}
+
+k_grand_franconia = {
+	pattern = "pattern_solid.dds"
+	color1 = "black"
+	color2 = "yellow"
+	colored_emblem = {
+		texture = "ce_lion_rampant_crown.dds"
+		color1 = "yellow"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+e_bulgarian_empire = {
+	pattern = "pattern_solid.dds"
+	color1 = "purple"
+	color2 = "purple"
+	colored_emblem = {
+		texture = "ce_leopard_passant_guardant.dds"
+		color1 = "yellow"
+		color2 = "purple"
+		instance = { position = { 0.5 0.16 } scale = { 0.85 0.85 }  }
+		instance = { position = { 0.5 0.415 } scale = { 0.85 0.85 }  }
+		instance = { position = { 0.5 0.67 } scale = { 0.85 0.85 }  }
+	}
+}
+
+# e_seljuk = { # Seljuk
+# 	pattern = "pattern_solid.dds"
+# 	color1 = "blue"
+# 	color2 = "white"		
+# 	colored_emblem = {
+# 		texture = "ce_eagle_islamic_double.dds"
+# 		color1 = "white"
+# 		color2 = "yellow"
+# 		instance = { position = { 0.5 0.48 } scale = { 0.90 0.90 }  }			
+# 	}
+# }
+
+k_illyria = {
+	pattern = "pattern_solid.dds"
+		color1 = { 35 50 120 }
+		color2 = { 35 50 120 }
+	colored_emblem = {
+		texture = "ce_illyrian_boat.dds"
+		color1 = "yellow"
+		color2 = { 80 50 0 }
+		instance = { position = { 0.48 0.43 } scale = { 0.81 0.81 }  }
+	}
+}
+
+k_wendia = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "black"
+	colored_emblem = {
+		texture = "ce_bull_head.dds"
+		color1 = "black"
+		color2 = "black"
+		color3 = "white"
+		instance = { position = { 0.5 0.52 } scale = { 1.0 1.0 }  }
+	}
+}
+
+k_sorbia = {
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "black"
+	colored_emblem = {
+		texture = "ce_sorbian_tree.dds"
+		color1 = "red"
+		color2 = "white"
+		color3 = "grey"
+		instance = { position = { 0.5 0.46 } scale = { 1.0 1.0 }  }
+	}
+}
+
+k_balaton = {
+	pattern = "pattern_solid.dds"
+		color1 = "red"
+		color2 = "red"
+	colored_emblem = {
+		texture = "ce_pannonian_lion.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.48 } scale = { 0.95 0.95 }  }
+	}
+	colored_emblem = {
+		texture = "ce_crown_small.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.15 } scale = { 0.3 0.3 }  }
+	}
+}
+
+d_szekesfehervar = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"
+	color2 = "blue"
+	colored_emblem = {
+		texture = "ce_lion_rampant.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+d_talysh = {
+	pattern = "pattern_solid.dds"
+	color1 = "white"
+	color2 = "white"
+	colored_emblem = {
+		texture = "ce_talysh_sun.dds"
+		color1 = "blue"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 0.75 0.75 }  }
+	}
+}
+
+k_adharistan = {
+	pattern = "pattern_solid.dds"
+	color1 = blue_light
+	color2 = green
+
+	colored_emblem = {
+		texture = "ce_block_03.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.16 } scale = { 1 1 }  }
+	}
+
+	colored_emblem = {
+		texture = "ce_iranian_floral_pattern.dds"
+		color1 = "yellow"
+		color2 = "yellow_dark"
+		color3 = "yellow"
+		instance = { position = { 0.5 0.15 } scale = { 0.86 0.86 }  }
+	}
+
+	colored_emblem={
+		color1 = "red"
+		color2 = "red"
+		texture="ce_circle.dds"
+		instance={
+			position = { 0.5 0.6 }
+			scale = { 0.8 0.8 }
+		}
+
+	}
+	
+	colored_emblem={
+		color1=yellow
+		color2=yellow_dark
+		color3=yellow_dark
+		texture="ce_huma.dds"
+		instance={
+			position={ 0.5 0.6 }
+			scale={ 0.5 0.5 }
+		}
+
+	}
+
+	colored_emblem = {
+		texture = "ce_frame_circle_urnes_pitney.dds"
+		color1 = "yellow"
+		color2 = "yellow_dark"
+		instance = { position = { 0.5 0.6 } scale = { 0.7 0.7 }  }
+	}
+}
+
+k_cumbria = {
+	pattern="pattern_solid.dds"
+	color1=white
+	color2=white
+	color3=white
+	colored_emblem={
+		color1= "grey"
+		color2= "black"
+		texture="ce_urien_crow.dds"
+		instance={
+			position={ 0.500000 0.7500000 }
+			scale={ 0.300000 0.30000 }
+		}
+
+		instance={
+			position={ 0.750000 0.2500000 }
+			scale={ 0.300000 0.300000 }
+			depth=1.010000
+		}
+
+		instance={
+			position={ 0.250000 0.2500000 }
+			scale={ 0.300000 0.300000 }
+			depth=2.010000
+		}
+
+	}
+	colored_emblem={
+		color1= "black"
+		color2= "black"
+		texture="ce_chevron_in_chief.dds"
+		instance={
+			position={ 0.500000 0.7500000 }
+			scale={ 1 1 }
+		}
+
+	}
+}
+
+d_cumbria = {
+	pattern="pattern_solid.dds"
+	color1=green
+	color2=green
+	color3=green
+	colored_emblem={
+		color1= "white"
+		color2= "blue"
+		texture="ce_barry_undy.dds"
+		instance={
+			position={ 0.5 0.7 }
+			scale={ 1 1 }
+			depth=2.010000
+		}
+
+	}
+	colored_emblem={
+		color1= "green"
+		color2= "green"
+		texture="ce_chief_random.dds"
+		instance={
+			position={ 0.5 0.5 }
+			scale={ 1 1 }
+		}
+
+	}
+	colored_emblem={
+		color1= "white"
+		color2= "white"
+		texture="ce_cinquefoil_01.dds"
+		instance={
+			position={ 0.500000 0.1700000 }
+			scale={ 0.300000 0.30000 }
+		}
+
+		instance={
+			position={ 0.80000 0.1700000 }
+			scale={ 0.300000 0.300000 }
+		}
+
+		instance={
+			position={ 0.20000 0.1700000 }
+			scale={ 0.300000 0.300000 }
+		}
+
+	}
+}
+
+k_khwarazm = {
+	pattern="pattern_solid.dds"
+	color1=white
+	color2=green
+	color3=white
+	colored_emblem={
+		color1=green
+		color2=white
+		texture="ce_per_bend.dds"
+	}
+
+}
+
+d_galloway = {
+	pattern="pattern_solid.dds"
+	color1=red
+	color2=white
+	color3=blue
+	colored_emblem={
+		color1=white
+		texture="ce_cinquefoil_01.dds"
+		instance={
+			position={ 0.500000 0.700000 }
+			scale={ 0.500000 0.500000 }
+		}
+
+		instance={
+			position={ 0.750000 0.300000 }
+			scale={ 0.500000 0.500000 }
+			depth=1.010000
+		}
+
+		instance={
+			position={ 0.250000 0.300000 }
+			scale={ 0.500000 0.500000 }
+			depth=2.010000
+		}
+
+	}
+
+}
+
+d_galloway_strathclyde = {
+	pattern = "pattern_solid.dds"
+	color1 = "yellow"	
+	color2 = "red"
+	colored_emblem = {
+		texture = "ce_ordinary_saltire_5.dds"
+		color1 = "red"
+		color2 = "red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+d_ergyng = {
+	pattern = "pattern_vertical_split_01.dds"
+	color1 = "black"	
+	color2 = "blue"
+	colored_emblem = {
+		texture = "ce_dragon.dds"
+		color1 = "yellow"
+		color2 = "yellow"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 }  }
+	}
+}
+
+e_transcaucasia = {
+	pattern="pattern_solid.dds"
+	color1=red
+	color2=white
+	colored_emblem={
+		color1=yellow
+		color2=white
+		texture="ce_cross_patty.dds"
+		instance={
+			position={ 0.500000 0.140000 }
+			scale={ 0.240000 0.240000 }
+		}
+
+	}
+
+	colored_emblem={
+		color1=yellow
+		color2=yellow
+		color3=black
+		texture="ce_lion_passant_small.dds"
+		instance={
+			position={ 0.500000 0.710000 }
+			scale={ 0.900000 0.900000 }
+			depth=1.010000
+		}
+
+		instance={
+			position={ 0.500000 0.430000 }
+			scale={ 0.900000 0.900000 }
+			depth=2.010000
+		}
+
+	}
+
+}

@@ -1,0 +1,47 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# HIMYARITE CULTURE
+#
+##############################################
+ce_himyarite_setup_effect = {	
+	# Scopes
+	culture:yemeni = { save_scope_as = yemeni }
+
+	# Innovations
+	culture:himyarite = {
+		get_all_innovations_from = scope:yemeni
+	}
+
+	# County Culture Shifts
+	if = {
+		limit = {
+			current_date < 1000.1.1
+			current_date > 700.1.1
+		}
+		title:c_zabid = {
+			set_county_culture = culture:himyarite
+		}
+		title:c_taizz = {
+			set_county_culture = culture:himyarite
+		}
+		title:c_mandab = {
+			set_county_culture = culture:himyarite
+		}
+	}
+	if = {
+		limit = {
+			current_date > 700.1.1
+		}
+		# Closest to the locations of Razihi and Faifi, possible sole descendants of Old South Arabian languages
+		title:c_tihamat-al-yamani = {
+			set_county_culture = culture:himyarite
+		}
+	}
+}	

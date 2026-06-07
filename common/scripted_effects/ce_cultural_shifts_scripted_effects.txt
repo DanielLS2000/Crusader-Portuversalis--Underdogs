@@ -1,0 +1,2557 @@
+﻿# Effects to swift county cultures
+
+ce_cultural_shifts_scripted_effect_867 = {
+    every_county_in_region = { # Northumbrian
+		region = ce_anglish_867_northumbrian_region
+        limit = {
+            NOT = { culture = culture:northumbrian }
+        }
+		set_county_culture = culture:northumbrian
+	}
+
+    every_county_in_region = { # Mercian
+		region = ce_anglish_867_mercian_region
+        limit = {
+            NOT = { culture = culture:mercian }
+        }
+		set_county_culture = culture:mercian
+	}
+
+    every_county_in_region = { # East Anglian
+		region = ce_anglish_867_east_anglian_region
+        limit = {
+            NOT = { culture = culture:east_anglian }
+        }
+		set_county_culture = culture:east_anglian
+	}
+
+    every_county_in_region = { # East Saxon
+		region = ce_anglish_867_east_saxon_region
+        limit = {
+            NOT = { culture = culture:east_saxon }
+        }
+		set_county_culture = culture:east_saxon
+	}
+
+    every_county_in_region = { # West Saxon
+		region = ce_anglish_867_west_saxon_region
+        limit = {
+            NOT = { culture = culture:west_saxon }
+        }
+		set_county_culture = culture:west_saxon
+	}
+
+    every_county_in_region = { # South Saxon
+		region = ce_anglish_867_south_saxon_region
+        limit = {
+            NOT = { culture = culture:south_saxon }
+        }
+		set_county_culture = culture:south_saxon
+	}
+
+    every_county_in_region = { # Kentish
+		region = ce_anglish_867_kentish_region
+        limit = {
+            NOT = { culture = culture:kentish }
+        }
+		set_county_culture = culture:kentish
+	}
+
+    every_county_in_region = { # Vlach
+		region = ce_balkans_867_vlach_region
+        limit = {
+            NOT = { culture = culture:vlach }
+        }
+		set_county_culture = culture:vlach
+	}
+
+    every_county_in_region = { # Bavarian
+		region = ce_balkans_867_bavarian_region
+        limit = {
+            NOT = { culture = culture:bavarian }
+        }
+		set_county_culture = culture:bavarian
+	}
+
+    every_county_in_region = { # Blatno Slavic
+		region = ce_balkans_867_blatno_slavic_region
+        limit = {
+            NOT = { culture = culture:blatno_slavic }
+        }
+		set_county_culture = culture:blatno_slavic
+	}
+
+    every_county_in_region = { # Dudlebian
+		region = ce_balkans_867_dudlebian_region
+        limit = {
+            NOT = { culture = culture:dudlebian }
+        }
+		set_county_culture = culture:dudlebian
+	}
+
+    every_county_in_region = { # Nitravan
+		region = ce_balkans_867_nitravan_region
+        limit = {
+            NOT = { culture = culture:nitravan }
+        }
+		set_county_culture = culture:nitravan
+	}
+
+    every_county_in_region = { # Abotrite
+		region = ce_balkans_867_abotrite_region
+        limit = {
+            NOT = { culture = culture:abotrite }
+        }
+		set_county_culture = culture:abotrite
+	}
+
+    every_county_in_region = { # Severian
+		region = ce_balkans_867_severian_region
+        limit = {
+            NOT = { culture = culture:severian }
+        }
+		set_county_culture = culture:severian
+	}
+
+    every_county_in_region = { # Slavonian
+		region = ce_balkans_867_slavonian_region
+        limit = {
+            NOT = { culture = culture:slavonian }
+        }
+		set_county_culture = culture:slavonian
+	}
+
+    every_county_in_region = { # Branichian
+		region = ce_balkans_867_branichian_region
+        limit = {
+            NOT = { culture = culture:branichian }
+        }
+		set_county_culture = culture:branichian
+	}
+
+    every_county_in_region = { # Paganian/ Neretljanian/ Neretanian
+		region = ce_balkans_867_neretljanian_region
+        limit = {
+            NOT = { culture = culture:neretljanian }
+        }
+		set_county_culture = culture:neretljanian
+	}
+
+    every_county_in_region = { # Zachlumian
+		region = ce_balkans_867_zachlumian_region
+        limit = {
+            NOT = { culture = culture:zachlumian }
+        }
+		set_county_culture = culture:zachlumian
+	}
+
+    every_county_in_region = { # Docleans/ Dukljans
+		region = ce_balkans_867_doclean_region
+        limit = {
+            NOT = { culture = culture:doclean }
+        }
+		set_county_culture = culture:doclean
+	}
+
+    every_county_in_region = { # Travunian
+		region = ce_balkans_867_travunian_region
+        limit = {
+            NOT = { culture = culture:travunian }
+        }
+		set_county_culture = culture:travunian
+	}
+
+    every_county_in_region = { # Avar
+		region = ce_balkans_867_avar_region
+        limit = {
+            NOT = { culture = culture:avar }
+        }
+		set_county_culture = culture:avar
+	}
+
+    every_county_in_region = { # Carantanians/ Slovenes
+		region = ce_balkans_867_carantanian_region
+        limit = {
+            NOT = { culture = culture:carantanian }
+        }
+		set_county_culture = culture:carantanian
+	}
+
+    every_county_in_region = { # Croatian
+		region = ce_balkans_867_croatian_region
+        limit = {
+            NOT = { culture = culture:croatian }
+        }
+		set_county_culture = culture:croatian
+	}
+
+    every_county_in_region = { # Serbian
+		region = ce_balkans_867_serbian_region
+        limit = {
+            NOT = { culture = culture:serbian }
+        }
+		set_county_culture = culture:serbian
+	}
+
+    every_county_in_region = { # Bulgarian
+		region = ce_balkans_867_bulgarian_region
+        limit = {
+            NOT = { culture = culture:bulgarian }
+        }
+		set_county_culture = culture:bulgarian
+	}
+
+    every_county_in_region = { # Belocroat
+		region = ce_balkans_867_belocroat_region
+        limit = {
+            NOT = { culture = culture:belocroat }
+        }
+		set_county_culture = culture:belocroat
+	}
+
+    every_county_in_region = { # Livonian
+		region = ce_baltic_867_livonian_region
+        limit = {
+            NOT = { culture = culture:livonian }
+        }
+		set_county_culture = culture:livonian
+	}
+
+    every_county_in_region = { # Curonian
+		region = ce_baltic_867_curonian_region
+        limit = {
+            NOT = { culture = culture:curonian }
+        }
+		set_county_culture = culture:curonian
+	}
+
+    every_county_in_region = { # Galindian
+		region = ce_baltic_867_galindian_region
+        limit = {
+            NOT = { culture = culture:galindian }
+        }
+		set_county_culture = culture:galindian
+	}
+
+    every_county_in_region = { # Goliad
+		region = ce_baltic_867_goliad_region
+        limit = {
+            NOT = { culture = culture:goliad }
+        }
+		set_county_culture = culture:goliad
+	}
+
+    every_county_in_region = { # Zemgalian
+		region = ce_baltic_867_zemgalian_region
+        limit = {
+            NOT = { culture = culture:zemgalian }
+        }
+		set_county_culture = culture:zemgalian
+	}
+
+    every_county_in_region = { # Selonian
+		region = ce_baltic_867_selonian_region
+        limit = {
+            NOT = { culture = culture:selonian }
+        }
+		set_county_culture = culture:selonian
+	}
+
+    every_county_in_region = { # Latgalian
+		region = ce_baltic_867_latgalian_region
+        limit = {
+            NOT = { culture = culture:latgalian }
+        }
+		set_county_culture = culture:latgalian
+	}
+
+    every_county_in_region = { # Sudovian
+		region = ce_baltic_867_sudovian_region
+        limit = {
+            NOT = { culture = culture:sudovian }
+        }
+		set_county_culture = culture:sudovian
+	}
+
+    every_county_in_region = { # Ingrian
+		region = ce_baltic_867_ingrian_region
+        limit = {
+            NOT = { culture = culture:ingrian }
+        }
+		set_county_culture = culture:ingrian
+	}
+
+    every_county_in_region = { # Pictish
+		region = ce_britain_867_pictish_region
+        limit = {
+            NOT = { culture = culture:pictish }
+        }
+		set_county_culture = culture:pictish
+	}
+
+    every_county_in_region = { # Cumbrian
+        region = ce_britain_867_cumbrian_region
+        limit = {
+            NOT = { culture = culture:cumbrian }
+        }
+        set_county_culture = culture:cumbrian
+    }
+
+    every_county_in_region = { # Welsh
+        region = ce_britain_867_welsh_region
+        limit = {
+            NOT = { culture = culture:welsh }
+        }
+        set_county_culture = culture:welsh
+    }
+
+    every_county_in_region = { # Wylish
+        region = ce_britain_867_wylish_region
+        limit = {
+            NOT = { culture = culture:wylish }
+        }
+        set_county_culture = culture:wylish
+    }
+
+    every_county_in_region = { # Pyu
+        region = ce_burman_867_pyu_region
+        limit = {
+            NOT = { culture = culture:pyu }
+        }
+        set_county_culture = culture:pyu
+    }
+
+    every_county_in_region = { # Rakhine
+        region = ce_burman_867_rakhine_region
+        limit = {
+            NOT = { culture = culture:rakhine }
+        }
+        set_county_culture = culture:rakhine
+    }
+
+    every_county_in_region = { # Meitei
+        region = ce_burman_867_meitei_region
+        limit = {
+            NOT = { culture = culture:meitei }
+        }
+        set_county_culture = culture:meitei
+    }
+	
+	every_county_in_region = { # Gandhari
+        region = ce_punjab_867_gandhari_region
+        limit = {
+            NOT = { culture = culture:gandhari }
+        }
+        set_county_culture = culture:gandhari
+    }
+	
+	every_county_in_region = { # Multani
+        region = ce_punjab_867_multani_region
+        limit = {
+            NOT = { culture = culture:multani }
+        }
+        set_county_culture = culture:multani
+    }
+
+    every_county_in_region = { # Abkhaz
+        region = ce_byzantine_867_abkhaz_region
+        limit = {
+            NOT = { culture = culture:abkhaz }
+        }
+        set_county_culture = culture:abkhaz
+    }
+
+    every_county_in_region = { # Lazi
+        region = ce_byzantine_867_lazi_region
+        limit = {
+            NOT = { culture = culture:lazi }
+        }
+        set_county_culture = culture:lazi
+    }
+
+    every_county_in_region = { # Crimean Gothic
+        region = ce_byzantine_867_crimean_gothic_region
+        limit = {
+            NOT = { culture = culture:crimean_gothic }
+        }
+        set_county_culture = culture:crimean_gothic
+    }
+
+    every_county_in_region = { # Circassian
+        region = ce_byzantine_867_circassian_region
+        limit = {
+            NOT = { culture = culture:circassian }
+        }
+        set_county_culture = culture:circassian
+    }
+
+    every_county_in_region = { # Vlach
+        region = ce_byzantine_867_vlach_region
+        limit = {
+            NOT = { culture = culture:vlach }
+        }
+        set_county_culture = culture:vlach
+    }
+
+    every_county_in_region = { # Greek
+        region = ce_byzantine_867_greek_region
+        limit = {
+            NOT = { culture = culture:greek }
+        }
+        set_county_culture = culture:greek
+    }
+
+    every_county_in_region = { # Udi
+        region = ce_byzantine_867_udi_region
+        limit = {
+            NOT = { culture = culture:udi }
+        }
+        set_county_culture = culture:udi
+    }
+
+    every_county_in_region = { # Georgian
+        region = ce_byzantine_867_georgian_region
+        limit = {
+            NOT = { culture = culture:georgian }
+        }
+        set_county_culture = culture:georgian
+    }
+
+    every_county_in_region = { # Dagestani
+        region = ce_byzantine_867_dagestani_region
+        limit = {
+            NOT = { culture = culture:dagestani }
+        }
+        set_county_culture = culture:dagestani
+    }
+
+    every_county_in_region = { # CE Svan
+        region = ce_byzantine_867_ce_svan_region
+        limit = {
+            NOT = { culture = culture:ce_svan }
+        }
+        set_county_culture = culture:ce_svan
+    }
+
+    every_county_in_region = { # CE Copt
+        region = ce_coptic_867_ce_copt_region
+        limit = {
+            NOT = { culture = culture:ce_copt }
+        }
+        set_county_culture = culture:ce_copt
+    }
+
+    every_county_in_region = { # Frisian
+        region = ce_frisians_exist_867_frisian_region
+        limit = {
+            NOT = { culture = culture:frisian }
+        }
+        set_county_culture = culture:frisian
+    }
+
+    every_county_in_region = { # Dutch
+        region = ce_frisians_exist_867_dutch_region
+        limit = {
+            NOT = { culture = culture:dutch }
+        }
+        set_county_culture = culture:dutch
+    }
+
+    every_county_in_region = { # Saxon
+        region = ce_frisians_exist_867_saxon_region
+        limit = {
+            NOT = { culture = culture:saxon }
+        }
+        set_county_culture = culture:saxon
+    }
+
+    every_county_in_region = { # Harla
+        region = ce_east_africa_867_1066_harla_region
+        limit = {
+            NOT = { culture = culture:harla }
+        }
+        set_county_culture = culture:harla
+    }
+
+    every_county_in_region = { # Somali
+        region = ce_east_africa_867_1066_somali_region
+        limit = {
+            NOT = { culture = culture:somali }
+        }
+        set_county_culture = culture:somali
+    }
+
+    every_county_in_region = { # Argobba
+        region = ce_east_africa_867_1066_argobba_region
+        limit = {
+            NOT = { culture = culture:argobba }
+        }
+        set_county_culture = culture:argobba
+    }
+
+    every_county_in_region = { # Welayta
+        region = ce_east_africa_867_1066_welayta_region
+        limit = {
+            NOT = { culture = culture:welayta }
+        }
+        set_county_culture = culture:welayta
+    }
+
+    every_county_in_region = { # Agaw
+        region = ce_east_africa_867_agaw_region
+        limit = {
+            NOT = { culture = culture:agaw }
+        }
+        set_county_culture = culture:agaw
+    }
+
+    every_county_in_region = { # Ethiopian
+        region = ce_east_africa_867_ethiopian_region
+        limit = {
+            NOT = { culture = culture:ethiopian }
+        }
+        set_county_culture = culture:ethiopian
+    }
+
+    every_county_in_region = { # Sidama
+        region = ce_east_africa_867_1066_sidama_region
+        limit = {
+            NOT = { culture = culture:sidama }
+        }
+        set_county_culture = culture:sidama
+    }
+
+    every_county_in_region = { # Tigray
+        region = ce_east_africa_867_tigray_region
+        limit = {
+            NOT = { culture = culture:tigray }
+        }
+        set_county_culture = culture:tigray
+    }
+
+    every_county_in_region = { # Afar
+        region = ce_east_africa_867_afar_region
+        limit = {
+            NOT = { culture = culture:afar }
+        }
+        set_county_culture = culture:afar
+    }
+
+    every_county_in_region = { # Yemeni
+        region = ce_east_africa_867_yemeni_region
+        limit = {
+            NOT = { culture = culture:yemeni }
+        }
+        set_county_culture = culture:yemeni
+    }
+
+    every_county_in_region = { # Beja
+        region = ce_east_africa_867_beja_region
+        limit = {
+            NOT = { culture = culture:beja }
+        }
+        set_county_culture = culture:beja
+    }
+
+    every_county_in_region = { # Guan
+        region = ce_east_africa_867_guan_region
+        limit = {
+            NOT = { culture = culture:guan }
+        }
+        set_county_culture = culture:guan
+    }
+
+    every_county_in_region = { # Kru
+        region = ce_east_africa_867_kru_region
+        limit = {
+            NOT = { culture = culture:kru }
+        }
+        set_county_culture = culture:kru
+    }
+
+    every_county_in_region = { # Oromo
+        region = ce_east_africa_867_1066_oromo_region
+        limit = {
+            NOT = { culture = culture:oromo }
+        }
+        set_county_culture = culture:oromo
+    }
+
+    every_county_in_region = { # Khotanese
+        region = ce_east_iranian_867_khotanese_region
+        limit = {
+            NOT = { culture = culture:khotanese }
+        }
+        set_county_culture = culture:khotanese
+    }
+
+    every_county_in_region = { # Polyan
+        region = ce_east_slavic_867_polyan_region
+        limit = {
+            NOT = { culture = culture:polyan }
+        }
+        set_county_culture = culture:polyan
+    }
+
+    every_county_in_region = { # Volhynian
+        region = ce_east_slavic_867_volhynian_region
+        limit = {
+            NOT = { culture = culture:volhynian }
+        }
+        set_county_culture = culture:volhynian
+    }
+
+    every_county_in_region = { # Tiverian
+        region = ce_east_slavic_867_tiverian_region
+        limit = {
+            NOT = { culture = culture:tiverian }
+        }
+        set_county_culture = culture:tiverian
+    }
+
+    every_county_in_region = { # Drevlian
+        region = ce_east_slavic_867_drevlian_region
+        limit = {
+            NOT = { culture = culture:drevlian }
+        }
+        set_county_culture = culture:drevlian
+    }
+
+    every_county_in_region = { # Dregovich
+        region = ce_east_slavic_867_dregovich_region
+        limit = {
+            NOT = { culture = culture:dregovich }
+        }
+        set_county_culture = culture:dregovich
+    }
+
+    every_county_in_region = { # Poloch
+        region = ce_east_slavic_867_poloch_region
+        limit = {
+            NOT = { culture = culture:poloch }
+        }
+        set_county_culture = culture:poloch
+    }
+
+    every_county_in_region = { # Ilmenian
+        region = ce_east_slavic_867_ilmenian_region
+        limit = {
+            NOT = { culture = culture:ilmenian }
+        }
+        set_county_culture = culture:ilmenian
+    }
+
+    every_county_in_region = { # Severian
+        region = ce_east_slavic_867_severian_region
+        limit = {
+            NOT = { culture = culture:severian }
+        }
+        set_county_culture = culture:severian
+    }
+
+    every_county_in_region = { # Krivich
+        region = ce_east_slavic_867_krivich_region
+        limit = {
+            NOT = { culture = culture:krivich }
+        }
+        set_county_culture = culture:krivich
+    }
+
+    every_county_in_region = { # Vyatichi
+        region = ce_east_slavic_867_vyatichi_region
+        limit = {
+            NOT = { culture = culture:vyatichi }
+        }
+        set_county_culture = culture:vyatichi
+    }
+
+    every_county_in_region = { # Himyarite
+        region = ce_himyarite_867_himyarite_region
+        limit = {
+            NOT = { culture = culture:himyarite }
+        }
+        set_county_culture = culture:himyarite
+    }
+
+    every_county_in_region = { # Asturleonese
+        region = ce_iberia_867_asturleonese_region
+        limit = {
+            NOT = { culture = culture:asturleonese }
+        }
+        set_county_culture = culture:asturleonese
+    }
+
+    every_county_in_region = { # Aragonese
+        region = ce_iberia_867_navarro_aragonese_region
+        limit = {
+            NOT = { culture = culture:aragonese }
+        }
+        set_county_culture = culture:aragonese
+    }
+
+    every_county_in_region = { # Mozarab
+        region = ce_iberia_867_mozarab_region
+        limit = {
+            NOT = { culture = culture:mozarab }
+        }
+        set_county_culture = culture:mozarab
+    }
+
+    every_county_in_region = { # Adhari
+        region = ce_iranian_867_adhari_region
+        limit = {
+            NOT = { culture = culture:adhari }
+        }
+        set_county_culture = culture:adhari
+    }
+
+    every_county_in_region = { # Mazandarani
+        region = ce_iranian_867_1066_mazandarani_region
+        limit = {
+            NOT = { culture = culture:mazandarani }
+        }
+        set_county_culture = culture:mazandarani
+    }
+
+    every_county_in_region = { # Semnani
+        region = ce_iranian_867_semnani_region
+        limit = {
+            NOT = { culture = culture:semnani }
+        }
+        set_county_culture = culture:semnani
+    }
+
+    every_county_in_region = { # Turkish
+        region = ce_iranian_867_turkish_region
+        limit = {
+            NOT = { culture = culture:turkish }
+        }
+        set_county_culture = culture:turkish
+    }
+
+    every_county_in_region = { # Tat
+        region = ce_iranian_867_tat_region
+        limit = {
+            NOT = { culture = culture:tat }
+        }
+        set_county_culture = culture:tat
+    }
+
+    every_county_in_region = { # Baloch
+        region = ce_iranian_867_baloch_region
+        limit = {
+            NOT = { culture = culture:baloch }
+        }
+        set_county_culture = culture:baloch
+    }
+
+    every_county_in_region = { # Persian
+        region = ce_iranian_867_persian_region
+        limit = {
+            NOT = { culture = culture:persian }
+        }
+        set_county_culture = culture:persian
+    }
+
+    every_county_in_region = { # Jat
+        region = ce_iranian_867_jat_region
+        limit = {
+            NOT = { culture = culture:jat }
+        }
+        set_county_culture = culture:jat
+    }
+
+    every_county_in_region = { # Kaikani
+        region = ce_iranian_867_kaikani_region
+        limit = {
+            NOT = { culture = culture:kaikani }
+        }
+        set_county_culture = culture:kaikani
+    }
+
+    every_county_in_region = { # Tajik
+        region = ce_iranian_867_tajik_region
+        limit = {
+            NOT = { culture = culture:tajik }
+        }
+        set_county_culture = culture:tajik
+    }
+
+    every_county_in_region = { # Afghan
+        region = ce_iranian_867_afghan_region
+        limit = {
+            NOT = { culture = culture:afghan }
+        }
+        set_county_culture = culture:afghan
+    }
+
+    every_county_in_region = { # Tokhari
+        region = ce_iranian_867_tokhari_region
+        limit = {
+            NOT = { culture = culture:tokhari }
+        }
+        set_county_culture = culture:tokhari
+    }
+
+    every_county_in_region = { # Venetian ce
+        region = ce_venetian_867_1066_venetian_ce_region
+        limit = {
+            NOT = { culture = culture:venetian_ce }
+        }
+        set_county_culture = culture:venetian_ce
+    }
+
+    every_county_in_region = { # Cisalpine
+        region = ce_venetian_867_1066_cisalpine_region
+        limit = {
+            NOT = { culture = culture:cisalpine }
+        }
+        set_county_culture = culture:cisalpine
+    }
+
+    every_county_in_region = { # Dalmatian ce
+        region = ce_venetian_867_dalmatian_ce_region
+        limit = {
+            NOT = { culture = culture:dalmatian_ce }
+        }
+        set_county_culture = culture:dalmatian_ce
+    }
+
+    every_county_in_region = { # Italian
+        region = ce_italia_867_italian_region
+        limit = {
+            NOT = { culture = culture:italian }
+        }
+        set_county_culture = culture:italian
+    }
+
+    every_county_in_region = { # African Roman
+        region = ce_italia_867_african_roman_region
+        limit = {
+            NOT = { culture = culture:african_roman }
+        }
+        set_county_culture = culture:african_roman
+    }
+
+    every_county_in_region = { # Assyrian
+        region = ce_mid_east_867_assyrian_region
+        limit = {
+            NOT = { culture = culture:assyrian }
+        }
+        set_county_culture = culture:assyrian
+    }
+
+    every_county_in_region = { # Syriac
+        region = ce_mid_east_867_syriac_region
+        limit = {
+            NOT = { culture = culture:syriac }
+        }
+        set_county_culture = culture:syriac
+    }
+
+    every_county_in_region = { # Kurdish
+        region = ce_mid_east_867_kurdish_region
+        limit = {
+            NOT = { culture = culture:kurdish }
+        }
+        set_county_culture = culture:kurdish
+    }
+
+    every_county_in_region = { # Persian
+        region = ce_mid_east_867_persian_region
+        limit = {
+            NOT = { culture = culture:persian }
+        }
+        set_county_culture = culture:persian
+    }
+
+    every_county_in_region = { # Armenian
+        region = ce_mid_east_867_armenian_region
+        limit = {
+            NOT = { culture = culture:armenian }
+        }
+        set_county_culture = culture:armenian
+    }
+
+    every_county_in_region = { # Bedouin
+        region = ce_mid_east_867_bedouin_region
+        limit = {
+            NOT = { culture = culture:bedouin }
+        }
+        set_county_culture = culture:bedouin
+    }
+
+    every_county_in_region = { # Levantine
+        region = ce_mid_east_867_levantine_region
+        limit = {
+            NOT = { culture = culture:levantine }
+        }
+        set_county_culture = culture:levantine
+    }
+
+    every_county_in_region = { # Greek
+        region = ce_mid_east_867_greek_region
+        limit = {
+            NOT = { culture = culture:greek }
+        }
+        set_county_culture = culture:greek
+    }
+
+    every_county_in_region = { # Mandaic
+        region = ce_mid_east_867_1066_mandaic_region
+        limit = {
+            NOT = { culture = culture:mandaic }
+        }
+        set_county_culture = culture:mandaic
+    }
+
+    every_county_in_region = { # Pamiri
+        region = ce_pamiri_867_1066_pamiri_region
+        limit = {
+            NOT = { culture = culture:pamiri }
+        }
+        set_county_culture = culture:pamiri
+    }
+
+    every_county_in_region = { # Mahri
+        region = ce_mahri_867_mahri_region
+        limit = {
+            NOT = { culture = culture:mahri }
+        }
+        set_county_culture = culture:mahri
+    }
+
+    every_county_in_region = { # South Arabian
+        region = ce_mahri_867_south_arabian_region
+        limit = {
+            NOT = { culture = culture:south_arabian }
+        }
+        set_county_culture = culture:south_arabian
+    }
+
+    every_county_in_region = { # Jute
+        region = ce_north_germanic_867_jute_region
+        limit = {
+            NOT = { culture = culture:jute }
+        }
+        set_county_culture = culture:jute
+    }
+
+    every_county_in_region = { # Dane
+        region = ce_north_germanic_867_dane_region
+        limit = {
+            NOT = { culture = culture:dane }
+        }
+        set_county_culture = culture:dane
+    }
+
+    every_county_in_region = { # Geat
+        region = ce_north_germanic_867_geat_region
+        limit = {
+            NOT = { culture = culture:geat }
+        }
+        set_county_culture = culture:geat
+    }
+
+    every_county_in_region = { # Got
+        region = ce_north_germanic_867_got_region
+        limit = {
+            NOT = { culture = culture:got }
+        }
+        set_county_culture = culture:got
+    }
+
+    every_county_in_region = { # Svear
+        region = ce_north_germanic_867_svear_region
+        limit = {
+            NOT = { culture = culture:svear }
+        }
+        set_county_culture = culture:svear
+    }
+
+    every_county_in_region = { # Sami
+        region = ce_north_germanic_867_sami_region
+        limit = {
+            NOT = { culture = culture:sami }
+        }
+        set_county_culture = culture:sami
+    }
+
+    every_county_in_region = { # Norse
+        region = ce_north_germanic_867_norse_region
+        limit = {
+            NOT = { culture = culture:norse }
+        }
+        set_county_culture = culture:norse
+    }
+
+    every_county_in_region = { # Buryat
+        region = ce_siberia_867_buryat_region
+        limit = {
+            NOT = { culture = culture:buryat }
+        }
+        set_county_culture = culture:buryat
+    }
+
+    every_county_in_region = { # Evenk
+        region = ce_siberia_867_evenk_region
+        limit = {
+            NOT = { culture = culture:evenk }
+        }
+        set_county_culture = culture:evenk
+    }
+
+    every_county_in_region = { # Karelian
+        region = ce_siberia_867_karelian_region
+        limit = {
+            NOT = { culture = culture:karelian }
+        }
+        set_county_culture = culture:karelian
+    }
+
+    every_county_in_region = { # Laktan
+        region = ce_siberia_867_laktan_region
+        limit = {
+            NOT = { culture = culture:laktan }
+        }
+        set_county_culture = culture:laktan
+    }
+
+    every_county_in_region = { # Mansi
+        region = ce_siberia_867_mansi_region
+        limit = {
+            NOT = { culture = culture:mansi }
+        }
+        set_county_culture = culture:mansi
+    }
+
+    every_county_in_region = { # Sami
+        region = ce_siberia_867_sami_region
+        limit = {
+            NOT = { culture = culture:sami }
+        }
+        set_county_culture = culture:sami
+    }
+
+    every_county_in_region = { # Samoyed
+        region = ce_siberia_867_samoyed_region
+        limit = {
+            NOT = { culture = culture:samoyed }
+        }
+        set_county_culture = culture:samoyed
+    }
+
+    every_county_in_region = { # Tavastian
+        region = ce_siberia_867_tavastian_region
+        limit = {
+            NOT = { culture = culture:tavastian }
+        }
+        set_county_culture = culture:tavastian
+    }
+
+    every_county_in_region = { # Uriankhai
+        region = ce_siberia_867_uriankhai_region
+        limit = {
+            NOT = { culture = culture:uriankhai }
+        }
+        set_county_culture = culture:uriankhai
+    }
+
+    every_county_in_region = { # Vepsian
+        region = ce_siberia_867_vepsian_region
+        limit = {
+            NOT = { culture = culture:vepsian }
+        }
+        set_county_culture = culture:vepsian
+    }
+
+    every_county_in_region = { # Yakut
+        region = ce_siberia_867_yakut_region
+        limit = {
+            NOT = { culture = culture:yakut }
+        }
+        set_county_culture = culture:yakut
+    }
+
+    every_county_in_region = { # Yeniseian
+        region = ce_siberia_867_yeniseian_region
+        limit = {
+            NOT = { culture = culture:yeniseian }
+        }
+        set_county_culture = culture:yeniseian
+    }
+
+    every_county_in_region = { # Basmyl
+        region = ce_cumania_867_basmyl_region
+        limit = {
+            NOT = { culture = culture:basmyl }
+        }
+        set_county_culture = culture:basmyl
+    }
+
+    every_county_in_region = { # Naiman
+        region = ce_cumania_867_naiman_region
+        limit = {
+            NOT = { culture = culture:naiman }
+        }
+        set_county_culture = culture:naiman
+    }
+
+    every_county_in_region = { # Uyghur
+        region = ce_cumania_867_uyghur_region
+        limit = {
+            NOT = { culture = culture:uyghur }
+        }
+        set_county_culture = culture:uyghur
+    }
+
+    every_county_in_region = { # Kurumba
+        region = ce_west_africa_867_kurumba_region
+        limit = {
+            NOT = { culture = culture:kurumba }
+        }
+        set_county_culture = culture:kurumba
+    }
+
+    every_county_in_region = { # Lilse
+        region = ce_west_africa_867_lilse_region
+        limit = {
+            NOT = { culture = culture:lilse }
+        }
+        set_county_culture = culture:lilse
+    }
+
+    every_county_in_region = { # Senufo
+        region = ce_west_africa_867_senufo_region
+        limit = {
+            NOT = { culture = culture:senufo }
+        }
+        set_county_culture = culture:senufo
+    }
+
+    every_county_in_region = { # Tuareg
+        region = ce_west_africa_867_tuareg_region
+        limit = {
+            NOT = { culture = culture:tuareg }
+        }
+        set_county_culture = culture:tuareg
+    }
+
+    every_county_in_region = { # Gur
+        region = ce_west_africa_867_gur_region
+        limit = {
+            NOT = { culture = culture:gur }
+        }
+        set_county_culture = culture:gur
+    }
+
+    every_county_in_region = { # Guan
+        region = ce_west_africa_867_guan_region
+        limit = {
+            NOT = { culture = culture:guan }
+        }
+        set_county_culture = culture:guan
+    }
+
+    every_county_in_region = { # Kru
+        region = ce_west_africa_867_kru_region
+        limit = {
+            NOT = { culture = culture:kru }
+        }
+        set_county_culture = culture:kru
+    }
+
+    every_county_in_region = { # Beja
+        region = ce_west_africa_867_beja_region
+        limit = {
+            NOT = { culture = culture:beja }
+        }
+        set_county_culture = culture:beja
+    }
+
+    every_county_in_region = { # Yoruba
+        region = ce_west_africa_867_yoruba_region
+        limit = {
+            NOT = { culture = culture:yoruba }
+        }
+        set_county_culture = culture:yoruba
+    }
+
+    every_county_in_region = { # Baatonu
+        region = ce_west_africa_867_baatonu_region
+        limit = {
+            NOT = { culture = culture:baatonu }
+        }
+        set_county_culture = culture:baatonu
+    }
+
+    every_county_in_region = { # Zarma
+        region = ce_west_africa_867_zarma_region
+        limit = {
+            NOT = { culture = culture:zarma }
+        }
+        set_county_culture = culture:zarma
+    }
+
+    every_county_in_region = { # Konkomba
+        region = ce_west_africa_867_konkomba_region
+        limit = {
+            NOT = { culture = culture:konkomba }
+        }
+        set_county_culture = culture:konkomba
+    }
+
+    every_county_in_region = { # Sorko
+        region = ce_west_africa_867_sorko_region
+        limit = {
+            NOT = { culture = culture:sorko }
+        }
+        set_county_culture = culture:sorko
+    }
+
+    every_county_in_region = { # Gaw
+        region = ce_west_africa_867_gaw_region
+        limit = {
+            NOT = { culture = culture:gaw }
+        }
+        set_county_culture = culture:gaw
+    }
+
+    every_county_in_region = { # Kulango
+        region = ce_west_africa_867_kulango_region
+        limit = {
+            NOT = { culture = culture:kulango }
+        }
+        set_county_culture = culture:kulango
+    }
+
+    every_county_in_region = { # Ewe
+        region = ce_west_africa_867_ewe_region
+        limit = {
+            NOT = { culture = culture:ewe }
+        }
+        set_county_culture = culture:ewe
+    }
+
+    every_county_in_region = { # Serer
+        region = ce_west_africa_867_serer_region
+        limit = {
+            NOT = { culture = culture:serer }
+        }
+        set_county_culture = culture:serer
+    }
+
+    every_county_in_region = { # Sao
+        region = ce_west_africa_867_sao_region
+        limit = {
+            NOT = { culture = culture:sao }
+        }
+        set_county_culture = culture:sao
+    }
+
+    every_county_in_region = { # Zaghawa
+        region = ce_west_africa_867_zaghawa_region
+        limit = {
+            NOT = { culture = culture:zaghawa }
+        }
+        set_county_culture = culture:zaghawa
+    }
+
+    every_county_in_region = { # Kibsi
+        region = ce_west_africa_867_kibsi_region
+        limit = {
+            NOT = { culture = culture:kibsi }
+        }
+        set_county_culture = culture:kibsi
+    }
+
+    every_county_in_region = { # Akpoto
+        region = ce_west_africa_867_akpoto_region
+        limit = {
+            NOT = { culture = culture:akpoto }
+        }
+        set_county_culture = culture:akpoto
+    }
+
+    every_county_in_region = { # Ijaw
+        region = ce_west_africa_867_ijaw_region
+        limit = {
+            NOT = { culture = culture:ijaw }
+        }
+        set_county_culture = culture:ijaw
+    }
+
+    every_county_in_region = { # Jukun
+        region = ce_west_africa_867_jukun_region
+        limit = {
+            NOT = { culture = culture:jukun }
+        }
+        set_county_culture = culture:jukun
+    }
+
+    every_county_in_region = { # Franconian
+        region = ce_west_europe_867_franconian_region
+        limit = {
+            NOT = { culture = culture:franconian }
+        }
+        set_county_culture = culture:franconian
+    }
+
+    every_county_in_region = { # French
+        region = ce_west_europe_867_french_region
+        limit = {
+            NOT = { culture = culture:french }
+        }
+        set_county_culture = culture:french
+    }
+
+    every_county_in_region = { # Basque
+        region = ce_west_europe_867_basque_region
+        limit = {
+            NOT = { culture = culture:basque }
+        }
+        set_county_culture = culture:basque
+    }
+
+    every_county_in_region = { # Obotrite
+        region = ce_west_slavic_867_obotrite_region
+        limit = {
+            NOT = { culture = culture:obotrite }
+        }
+        set_county_culture = culture:obotrite
+    }
+
+    every_county_in_region = { # Thuringian
+        region = ce_west_slavic_867_thuringian_region
+        limit = {
+            NOT = { culture = culture:thuringian }
+        }
+        set_county_culture = culture:thuringian
+    }
+
+    every_county_in_region = { # Saxon
+        region = ce_west_slavic_867_saxon_region
+        limit = {
+            NOT = { culture = culture:saxon }
+        }
+        set_county_culture = culture:saxon
+    }
+
+    every_county_in_region = { # Sorbian
+        region = ce_west_slavic_867_sorbian_region
+        limit = {
+            NOT = { culture = culture:sorbian }
+        }
+        set_county_culture = culture:sorbian
+    }
+
+    every_county_in_region = { # Czech
+        region = ce_west_slavic_867_czech_region
+        limit = {
+            NOT = { culture = culture:czech }
+        }
+        set_county_culture = culture:czech
+    }
+
+    every_county_in_region = { # Pommeranian
+        region = ce_west_slavic_867_pommeranian_region
+        limit = {
+            NOT = { culture = culture:pommeranian }
+        }
+        set_county_culture = culture:pommeranian
+    }
+
+    every_county_in_region = { # Silesian
+        region = ce_west_slavic_867_silesian_region
+        limit = {
+            NOT = { culture = culture:silesian }
+        }
+        set_county_culture = culture:silesian
+    }
+
+    every_county_in_region = { # Vistulan
+        region = ce_west_slavic_867_vistulan_region
+        limit = {
+            NOT = { culture = culture:vistulan }
+        }
+        set_county_culture = culture:vistulan
+    }
+
+    every_county_in_region = { # Lendian
+        region = ce_west_slavic_867_lendian_region
+        limit = {
+            NOT = { culture = culture:lendian }
+        }
+        set_county_culture = culture:lendian
+    }
+
+    every_county_in_region = { # Masovian
+        region = ce_west_slavic_867_masovian_region
+        limit = {
+            NOT = { culture = culture:masovian }
+        }
+        set_county_culture = culture:masovian
+    }
+
+    every_county_in_region = { # Sudovian
+        region = ce_west_slavic_867_sudovian_region
+        limit = {
+            NOT = { culture = culture:sudovian }
+        }
+        set_county_culture = culture:sudovian
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ce_cultural_shifts_scripted_effect_1066 = {
+
+    every_county_in_region = { # Arpitan
+		region = ce_arpitan_1066_arpitan_ce_region
+        limit = {
+            NOT = { culture = culture:arpitan_ce }
+        }
+		set_county_culture = culture:arpitan_ce
+	}
+
+    every_county_in_region = { # Nitravan
+		region = ce_balkans_1066_nitravan_region
+        limit = {
+            NOT = { culture = culture:nitravan }
+        }
+		set_county_culture = culture:nitravan
+	}
+
+    every_county_in_region = { # Moravians
+		region = ce_balkans_1066_slovien_region
+        limit = {
+            NOT = { culture = culture:slovien }
+        }
+		set_county_culture = culture:slovien
+	}
+
+    every_county_in_region = { # Croatian
+		region = ce_balkans_1066_croatian_region
+        limit = {
+            NOT = { culture = culture:croatian }
+        }
+		set_county_culture = culture:croatian
+	}
+
+    every_county_in_region = { # Serbian
+		region = ce_balkans_1066_serbian_region
+        limit = {
+            NOT = { culture = culture:serbian }
+        }
+		set_county_culture = culture:serbian
+	}
+
+    every_county_in_region = { # Vlach
+		region = ce_balkans_1066_vlach_region
+        limit = {
+            NOT = { culture = culture:vlach }
+        }
+		set_county_culture = culture:vlach
+	}
+
+    every_county_in_region = { # Bulgarian
+		region = ce_balkans_1066_bulgarian_region
+        limit = {
+            NOT = { culture = culture:bulgarian }
+        }
+		set_county_culture = culture:bulgarian
+	}
+
+    every_county_in_region = { # Pecheneg
+		region = ce_balkans_1066_pecheneg_region
+        limit = {
+            NOT = { culture = culture:pecheneg }
+        }
+		set_county_culture = culture:pecheneg
+	}
+
+    every_county_in_region = { # Slavonian
+		region = ce_balkans_1066_slavonian_region
+        limit = {
+            NOT = { culture = culture:slavonian }
+        }
+		set_county_culture = culture:slavonian
+	}
+
+    every_county_in_region = { # Belocroat
+		region = ce_balkans_1066_belocroat_region
+        limit = {
+            NOT = { culture = culture:belocroat }
+        }
+		set_county_culture = culture:belocroat
+	}
+
+    every_county_in_region = { # Mogyer
+		region = ce_balkans_1066_mogyer_region
+        limit = {
+            NOT = { culture = culture:mogyer }
+        }
+		set_county_culture = culture:mogyer
+	}
+
+    every_county_in_region = { # Livonian
+		region = ce_baltic_1066_livonian_region
+        limit = {
+            NOT = { culture = culture:livonian }
+        }
+		set_county_culture = culture:livonian
+	}
+
+    every_county_in_region = { # Curonian
+		region = ce_baltic_1066_curonian_region
+        limit = {
+            NOT = { culture = culture:curonian }
+        }
+		set_county_culture = culture:curonian
+	}
+
+    every_county_in_region = { # Latgalian
+		region = ce_baltic_1066_latgalian_region
+        limit = {
+            NOT = { culture = culture:latgalian }
+        }
+		set_county_culture = culture:latgalian
+	}
+
+    every_county_in_region = { # Galindian
+		region = ce_baltic_1066_galindian_region
+        limit = {
+            NOT = { culture = culture:galindian }
+        }
+		set_county_culture = culture:galindian
+	}
+
+    every_county_in_region = { # Goliad
+		region = ce_baltic_1066_goliad_region
+        limit = {
+            NOT = { culture = culture:goliad }
+        }
+		set_county_culture = culture:goliad
+	}
+
+    every_county_in_region = { # Zemgalian
+		region = ce_baltic_1066_zemgalian_region
+        limit = {
+            NOT = { culture = culture:zemgalian }
+        }
+		set_county_culture = culture:zemgalian
+	}
+
+    every_county_in_region = { # Sudovian / Jotvingian
+		region = ce_baltic_1066_sudovian_region
+        limit = {
+            NOT = { culture = culture:sudovian }
+        }
+		set_county_culture = culture:sudovian
+	}
+
+    every_county_in_region = { # Ingrian
+        region = ce_baltic_1066_ingrian_region
+        limit = {
+            NOT = { culture = culture:ingrian }
+        }
+        set_county_culture = culture:ingrian
+    }
+
+    every_county_in_region = { # Welsh
+        region = ce_britain_1066_welsh_region
+        limit = {
+            NOT = { culture = culture:welsh }
+        }
+        set_county_culture = culture:welsh
+    }
+
+    every_county_in_region = { # Wylish
+        region = ce_britain_1066_wylish_region
+        limit = {
+            NOT = { culture = culture:wylish }
+        }
+        set_county_culture = culture:wylish
+    }
+
+    every_county_in_region = { # Anglo-Saxon
+        region = ce_britain_1066_anglo_saxon_region
+        limit = {
+            NOT = { culture = culture:anglo_saxon }
+        }
+        set_county_culture = culture:anglo_saxon
+    }
+
+    every_county_in_region = { # Pyu
+        region = ce_burman_1066_pyu_region
+        limit = {
+            NOT = { culture = culture:pyu }
+        }
+        set_county_culture = culture:pyu
+    }
+
+    every_county_in_region = { # Rakhine
+        region = ce_burman_1066_rakhine_region
+        limit = {
+            NOT = { culture = culture:rakhine }
+        }
+        set_county_culture = culture:rakhine
+    }
+
+    every_county_in_region = { # Meitei
+        region = ce_burman_1066_meitei_region
+        limit = {
+            NOT = { culture = culture:meitei }
+        }
+        set_county_culture = culture:meitei
+    }
+	
+	every_county_in_region = { # Gandhari
+        region = ce_punjab_1066_gandhari_region
+        limit = {
+            NOT = { culture = culture:gandhari }
+        }
+        set_county_culture = culture:gandhari
+    }
+	
+	every_county_in_region = { # Multani
+        region = ce_punjab_1066_multani_region
+        limit = {
+            NOT = { culture = culture:multani }
+        }
+        set_county_culture = culture:multani
+    }
+
+    every_county_in_region = { # Abkhaz
+        region = ce_byzantine_1066_abkhaz_region
+        limit = {
+            NOT = { culture = culture:abkhaz }
+        }
+        set_county_culture = culture:abkhaz
+    }
+
+    every_county_in_region = { # Lazi
+        region = ce_byzantine_1066_lazi_region
+        limit = {
+            NOT = { culture = culture:lazi }
+        }
+        set_county_culture = culture:lazi
+    }
+
+    every_county_in_region = { # Crimean Gothic
+        region = ce_byzantine_1066_crimean_gothic_region
+        limit = {
+            NOT = { culture = culture:crimean_gothic }
+        }
+        set_county_culture = culture:crimean_gothic
+    }
+
+    every_county_in_region = { # Circassian
+        region = ce_byzantine_1066_circassian_region
+        limit = {
+            NOT = { culture = culture:circassian }
+        }
+        set_county_culture = culture:circassian
+    }
+
+    every_county_in_region = { # Vlach
+        region = ce_byzantine_1066_vlach_region
+        limit = {
+            NOT = { culture = culture:vlach }
+        }
+        set_county_culture = culture:vlach
+    }
+
+    every_county_in_region = { # Udi
+        region = ce_byzantine_1066_udi_region
+        limit = {
+            NOT = { culture = culture:udi }
+        }
+        set_county_culture = culture:udi
+    }
+
+    every_county_in_region = { # Persian
+        region = ce_byzantine_1066_persian_region
+        limit = {
+            NOT = { culture = culture:persian }
+        }
+        set_county_culture = culture:persian
+    }
+
+    every_county_in_region = { # Dagestani
+        region = ce_byzantine_1066_dagestani_region
+        limit = {
+            NOT = { culture = culture:dagestani }
+        }
+        set_county_culture = culture:dagestani
+    }
+
+    every_county_in_region = { # CE Svan
+        region = ce_byzantine_1066_ce_svan_region
+        limit = {
+            NOT = { culture = culture:ce_svan }
+        }
+        set_county_culture = culture:ce_svan
+    }
+
+    every_county_in_region = { # CE Copt
+        region = ce_coptic_1066_ce_copt_region
+        limit = {
+            NOT = { culture = culture:ce_copt }
+        }
+        set_county_culture = culture:ce_copt
+    }
+
+    every_county_in_region = { # Frisian
+        region = ce_frisians_exist_1066_frisian_region
+        limit = {
+            NOT = { culture = culture:frisian }
+        }
+        set_county_culture = culture:frisian
+    }
+
+    every_county_in_region = { # Dutch
+        region = ce_frisians_exist_1066_dutch_region
+        limit = {
+            NOT = { culture = culture:dutch }
+        }
+        set_county_culture = culture:dutch
+    }
+
+    every_county_in_region = { # Saxon
+        region = ce_frisians_exist_1066_saxon_region
+        limit = {
+            NOT = { culture = culture:saxon }
+        }
+        set_county_culture = culture:saxon
+    }
+
+    every_county_in_region = { # Harla
+        region = ce_east_africa_867_1066_harla_region
+        limit = {
+            NOT = { culture = culture:harla }
+        }
+        set_county_culture = culture:harla
+    }
+
+    every_county_in_region = { # Somali
+        region = ce_east_africa_867_1066_somali_region
+        limit = {
+            NOT = { culture = culture:somali }
+        }
+        set_county_culture = culture:somali
+    }
+
+    every_county_in_region = { # Argobba
+        region = ce_east_africa_867_1066_argobba_region
+        limit = {
+            NOT = { culture = culture:argobba }
+        }
+        set_county_culture = culture:argobba
+    }
+
+    every_county_in_region = { # Welayta
+        region = ce_east_africa_867_1066_welayta_region
+        limit = {
+            NOT = { culture = culture:welayta }
+        }
+        set_county_culture = culture:welayta
+    }
+
+    every_county_in_region = { # Agaw
+        region = ce_east_africa_1066_agaw_region
+        limit = {
+            NOT = { culture = culture:agaw }
+        }
+        set_county_culture = culture:agaw
+    }
+
+    every_county_in_region = { # Ethiopian
+        region = ce_east_africa_1066_ethiopian_region
+        limit = {
+            NOT = { culture = culture:ethiopian }
+        }
+        set_county_culture = culture:ethiopian
+    }
+
+    every_county_in_region = { # Sidama
+        region = ce_east_africa_867_1066_sidama_region
+        limit = {
+            NOT = { culture = culture:sidama }
+        }
+        set_county_culture = culture:sidama
+    }
+
+    every_county_in_region = { # Tigray
+        region = ce_east_africa_1066_tigray_region
+        limit = {
+            NOT = { culture = culture:tigray }
+        }
+        set_county_culture = culture:tigray
+    }
+
+    every_county_in_region = { # Afar
+        region = ce_east_africa_1066_afar_region
+        limit = {
+            NOT = { culture = culture:afar }
+        }
+        set_county_culture = culture:afar
+    }
+
+    every_county_in_region = { # Yemeni
+        region = ce_east_africa_1066_yemeni_region
+        limit = {
+            NOT = { culture = culture:yemeni }
+        }
+        set_county_culture = culture:yemeni
+    }
+
+    every_county_in_region = { # Oromo
+        region = ce_east_africa_867_1066_oromo_region
+        limit = {
+            NOT = { culture = culture:oromo }
+        }
+        set_county_culture = culture:oromo
+    }
+
+    every_county_in_region = { # Khotanese
+        region = ce_east_iranian_1066_khotanese_region
+        limit = {
+            NOT = { culture = culture:khotanese }
+        }
+        set_county_culture = culture:khotanese
+    }
+
+    every_county_in_region = { # Sogdian
+        region = ce_east_iranian_1066_sogdian_region
+        limit = {
+            NOT = { culture = culture:sogdian }
+        }
+        set_county_culture = culture:sogdian
+    }
+
+    every_county_in_region = { # Mordvin
+        region = ce_east_slavic_1066_mordvin_region
+        limit = {
+            NOT = { culture = culture:mordvin }
+        }
+        set_county_culture = culture:mordvin
+    }
+
+    every_county_in_region = { # Cuman
+        region = ce_east_slavic_1066_cuman_region
+        limit = {
+            NOT = { culture = culture:cuman }
+        }
+        set_county_culture = culture:cuman
+    }
+
+    every_county_in_region = { # Kimek
+        region = ce_east_slavic_1066_kimek_region
+        limit = {
+            NOT = { culture = culture:kimek }
+        }
+        set_county_culture = culture:kimek
+    }
+
+    every_county_in_region = { # Pecheneg
+        region = ce_east_slavic_1066_pecheneg_region
+        limit = {
+            NOT = { culture = culture:pecheneg }
+        }
+        set_county_culture = culture:pecheneg
+    }
+
+    every_county_in_region = { # Torkil
+        region = ce_east_slavic_1066_torkil_region
+        limit = {
+            NOT = { culture = culture:torkil }
+        }
+        set_county_culture = culture:torkil
+    }
+
+    every_county_in_region = { # Himyarite
+        region = ce_himyarite_1066_himyarite_region
+        limit = {
+            NOT = { culture = culture:himyarite }
+        }
+        set_county_culture = culture:himyarite
+    }
+
+    every_county_in_region = { # Aragonese
+        region = ce_iberia_1066_aragonese_region
+        limit = {
+            NOT = { culture = culture:aragonese }
+        }
+        set_county_culture = culture:aragonese
+    }
+
+    every_county_in_region = { # Mozarab
+        region = ce_iberia_1066_mozarab_region
+        limit = {
+            NOT = { culture = culture:mozarab }
+        }
+        set_county_culture = culture:mozarab
+    }
+
+    every_county_in_region = { # Mazandarani
+        region = ce_iranian_867_1066_mazandarani_region
+        limit = {
+            NOT = { culture = culture:mazandarani }
+        }
+        set_county_culture = culture:mazandarani
+    }
+
+    every_county_in_region = { # Tajik
+        region = ce_iranian_1066_tajik_region
+        limit = {
+            NOT = { culture = culture:tajik }
+        }
+        set_county_culture = culture:tajik
+    }
+
+    every_county_in_region = { # Semnani
+        region = ce_iranian_1066_semnani_region
+        limit = {
+            NOT = { culture = culture:semnani }
+        }
+        set_county_culture = culture:semnani
+    }
+
+    every_county_in_region = { # Gilani
+        region = ce_iranian_1066_gilani_region
+        limit = {
+            NOT = { culture = culture:gilani }
+        }
+        set_county_culture = culture:gilani
+    }
+
+    every_county_in_region = { # Persian
+        region = ce_iranian_1066_persian_region
+        limit = {
+            NOT = { culture = culture:persian }
+        }
+        set_county_culture = culture:persian
+    }
+
+    every_county_in_region = { # Tat
+        region = ce_iranian_1066_tat_region
+        limit = {
+            NOT = { culture = culture:tat }
+        }
+        set_county_culture = culture:tat
+    }
+
+    every_county_in_region = { # Adhari
+        region = ce_iranian_1066_adhari_region
+        limit = {
+            NOT = { culture = culture:adhari }
+        }
+        set_county_culture = culture:adhari
+    }
+
+    every_county_in_region = { # Khwarezmian
+        region = ce_iranian_1066_khwarezmian_region
+        limit = {
+            NOT = { culture = culture:khwarezmian }
+        }
+        set_county_culture = culture:khwarezmian
+    }
+
+    every_county_in_region = { # Jat
+        region = ce_iranian_1066_jat_region
+        limit = {
+            NOT = { culture = culture:jat }
+        }
+        set_county_culture = culture:jat
+    }
+
+    every_county_in_region = { # Kaikani
+        region = ce_iranian_1066_kaikani_region
+        limit = {
+            NOT = { culture = culture:kaikani }
+        }
+        set_county_culture = culture:kaikani
+    }
+
+    every_county_in_region = { # Venetian ce
+        region = ce_venetian_867_1066_venetian_ce_region
+        limit = {
+            NOT = { culture = culture:venetian_ce }
+        }
+        set_county_culture = culture:venetian_ce
+    }
+
+    every_county_in_region = { # Cisalpine
+        region = ce_venetian_867_1066_cisalpine_region
+        limit = {
+            NOT = { culture = culture:cisalpine }
+        }
+        set_county_culture = culture:cisalpine
+    }
+
+    every_county_in_region = { # Dalmatian ce
+        region = ce_venetian_1066_dalmatian_ce_region
+        limit = {
+            NOT = { culture = culture:dalmatian_ce }
+        }
+        set_county_culture = culture:dalmatian_ce
+    }
+
+    every_county_in_region = { # croatian
+        region = ce_venetian_1066_croatian_ce_region
+        limit = {
+            NOT = { culture = culture:croatian }
+        }
+        set_county_culture = culture:croatian
+    }
+
+    every_county_in_region = { # Italian
+        region = ce_italia_1066_italian_region
+        limit = {
+            NOT = { culture = culture:italian }
+        }
+        set_county_culture = culture:italian
+    }
+
+    every_county_in_region = { # Greek
+        region = ce_italia_1066_greek_region
+        limit = {
+            NOT = { culture = culture:greek }
+        }
+        set_county_culture = culture:greek
+    }
+
+    every_county_in_region = { # Sicilian
+        region = ce_italia_1066_sicilian_region
+        limit = {
+            NOT = { culture = culture:sicilian }
+        }
+        set_county_culture = culture:sicilian
+    }
+
+    every_county_in_region = { # African Roman
+        region = ce_italia_1066_african_roman_region
+        limit = {
+            NOT = { culture = culture:african_roman }
+        }
+        set_county_culture = culture:african_roman
+    }
+
+    every_county_in_region = { # Maghrebi
+        region = ce_afri_1066_maghrebi_region
+        limit = {
+            NOT = { culture = culture:maghrebi }
+        }
+        set_county_culture = culture:maghrebi
+    }
+
+    every_county_in_region = { # Assyrian
+        region = ce_mid_east_1066_assyrian_region
+        limit = {
+            NOT = { culture = culture:assyrian }
+        }
+        set_county_culture = culture:assyrian
+    }
+
+    every_county_in_region = { # Syriac
+        region = ce_mid_east_1066_syriac_region
+        limit = {
+            NOT = { culture = culture:syriac }
+        }
+        set_county_culture = culture:syriac
+    }
+
+    every_county_in_region = { # Armenian
+        region = ce_mid_east_1066_armenian_region
+        limit = {
+            NOT = { culture = culture:armenian }
+        }
+        set_county_culture = culture:armenian
+    }
+
+    every_county_in_region = { # Bedouin
+        region = ce_mid_east_1066_bedouin_region
+        limit = {
+            NOT = { culture = culture:bedouin }
+        }
+        set_county_culture = culture:bedouin
+    }
+	
+	every_county_in_region = { # Mahri
+        region = ce_mahri_1066_mahri_region
+        limit = {
+            NOT = { culture = culture:mahri }
+        }
+        set_county_culture = culture:mahri
+    }
+
+    every_county_in_region = { # South Arabian
+        region = ce_mahri_1066_south_arabian_region
+        limit = {
+            NOT = { culture = culture:south_arabian }
+        }
+        set_county_culture = culture:south_arabian
+    }
+
+    every_county_in_region = { # Levantine
+        region = ce_mid_east_1066_levantine_region
+        limit = {
+            NOT = { culture = culture:levantine }
+        }
+        set_county_culture = culture:levantine
+    }
+
+    every_county_in_region = { # Persian
+        region = ce_mid_east_1066_persian_region
+        limit = {
+            NOT = { culture = culture:persian }
+        }
+        set_county_culture = culture:persian
+    }
+
+    every_county_in_region = { # Mandaic
+        region = ce_mid_east_867_1066_mandaic_region
+        limit = {
+            NOT = { culture = culture:mandaic }
+        }
+        set_county_culture = culture:mandaic
+    }
+
+    every_county_in_region = { # Pamiri
+        region = ce_pamiri_867_1066_pamiri_region
+        limit = {
+            NOT = { culture = culture:pamiri }
+        }
+        set_county_culture = culture:pamiri
+    }
+
+    every_county_in_region = { # Geat
+        region = ce_north_germanic_1066_geat_region
+        limit = {
+            NOT = { culture = culture:geat }
+        }
+        set_county_culture = culture:geat
+    }
+
+    every_county_in_region = { # Got
+        region = ce_north_germanic_1066_got_region
+        limit = {
+            NOT = { culture = culture:got }
+        }
+        set_county_culture = culture:got
+    }
+
+    every_county_in_region = { # Svear
+        region = ce_north_germanic_1066_svear_region
+        limit = {
+            NOT = { culture = culture:svear }
+        }
+        set_county_culture = culture:svear
+    }
+
+    every_county_in_region = { # Buryat
+        region = ce_siberia_1066_buryat_region
+        limit = {
+            NOT = { culture = culture:buryat }
+        }
+        set_county_culture = culture:buryat
+    }
+
+    every_county_in_region = { # Evenk
+        region = ce_siberia_1066_evenk_region
+        limit = {
+            NOT = { culture = culture:evenk }
+        }
+        set_county_culture = culture:evenk
+    }
+
+    every_county_in_region = { # Karelian
+        region = ce_siberia_1066_karelian_region
+        limit = {
+            NOT = { culture = culture:karelian }
+        }
+        set_county_culture = culture:karelian
+    }
+
+    every_county_in_region = { # Kirghiz
+        region = ce_siberia_1066_kirghiz_region
+        limit = {
+            NOT = { culture = culture:kirghiz }
+        }
+        set_county_culture = culture:kirghiz
+    }
+
+    every_county_in_region = { # Laktan
+        region = ce_siberia_1066_laktan_region
+        limit = {
+            NOT = { culture = culture:laktan }
+        }
+        set_county_culture = culture:laktan
+    }
+
+    every_county_in_region = { # Mansi
+        region = ce_siberia_1066_mansi_region
+        limit = {
+            NOT = { culture = culture:mansi }
+        }
+        set_county_culture = culture:mansi
+    }
+
+    every_county_in_region = { # Mari
+        region = ce_siberia_1066_mari_region
+        limit = {
+            NOT = { culture = culture:mari }
+        }
+        set_county_culture = culture:mari
+    }
+
+    every_county_in_region = { # Oirat
+        region = ce_siberia_1066_oirat_region
+        limit = {
+            NOT = { culture = culture:oirat }
+        }
+        set_county_culture = culture:oirat
+    }
+
+    every_county_in_region = { # Sami
+        region = ce_siberia_1066_sami_region
+        limit = {
+            NOT = { culture = culture:sami }
+        }
+        set_county_culture = culture:sami
+    }
+
+    every_county_in_region = { # Samoyed
+        region = ce_siberia_1066_samoyed_region
+        limit = {
+            NOT = { culture = culture:samoyed }
+        }
+        set_county_culture = culture:samoyed
+    }
+
+    every_county_in_region = { # Tavastian
+        region = ce_siberia_1066_tavastian_region
+        limit = {
+            NOT = { culture = culture:tavastian }
+        }
+        set_county_culture = culture:tavastian
+    }
+
+    every_county_in_region = { # Uriankhai
+        region = ce_siberia_1066_uriankhai_region
+        limit = {
+            NOT = { culture = culture:uriankhai }
+        }
+        set_county_culture = culture:uriankhai
+    }
+
+    every_county_in_region = { # Vepsian
+        region = ce_siberia_1066_vepsian_region
+        limit = {
+            NOT = { culture = culture:vepsian }
+        }
+        set_county_culture = culture:vepsian
+    }
+
+    every_county_in_region = { # Yakut
+        region = ce_siberia_1066_yakut_region
+        limit = {
+            NOT = { culture = culture:yakut }
+        }
+        set_county_culture = culture:yakut
+    }
+
+    every_county_in_region = { # Yeniseian
+        region = ce_siberia_1066_yeniseian_region
+        limit = {
+            NOT = { culture = culture:yeniseian }
+        }
+        set_county_culture = culture:yeniseian
+    }
+
+   every_county_in_region = { # Cuman
+        region = ce_cumania_1066_cuman_region
+        limit = {
+            NOT = { culture = culture:cuman }
+        }
+        set_county_culture = culture:cuman
+    }
+
+    every_county_in_region = { # Karluk
+        region = ce_cumania_1066_karluk_region
+        limit = {
+            NOT = { culture = culture:karluk }
+        }
+        set_county_culture = culture:karluk
+    }
+
+    every_county_in_region = { # Kurumba
+        region = ce_west_africa_1066_kurumba_region
+        limit = {
+            NOT = { culture = culture:kurumba }
+        }
+        set_county_culture = culture:kurumba
+    }
+
+    every_county_in_region = { # Lilse
+        region = ce_west_africa_1066_lilse_region
+        limit = {
+            NOT = { culture = culture:lilse }
+        }
+        set_county_culture = culture:lilse
+    }
+
+    every_county_in_region = { # Senufo
+        region = ce_west_africa_1066_senufo_region
+        limit = {
+            NOT = { culture = culture:senufo }
+        }
+        set_county_culture = culture:senufo
+    }
+
+    every_county_in_region = { # Tuareg
+        region = ce_west_africa_1066_tuareg_region
+        limit = {
+            NOT = { culture = culture:tuareg }
+        }
+        set_county_culture = culture:tuareg
+    }
+
+    every_county_in_region = { # Gur
+        region = ce_west_africa_1066_gur_region
+        limit = {
+            NOT = { culture = culture:gur }
+        }
+        set_county_culture = culture:gur
+    }
+
+    every_county_in_region = { # Guan
+        region = ce_west_africa_1066_guan_region
+        limit = {
+            NOT = { culture = culture:guan }
+        }
+        set_county_culture = culture:guan
+    }
+
+    every_county_in_region = { # Kru
+        region = ce_west_africa_1066_kru_region
+        limit = {
+            NOT = { culture = culture:kru }
+        }
+        set_county_culture = culture:kru
+    }
+
+    every_county_in_region = { # Beja
+        region = ce_west_africa_1066_beja_region
+        limit = {
+            NOT = { culture = culture:beja }
+        }
+        set_county_culture = culture:beja
+    }
+
+    every_county_in_region = { # Yoruba
+        region = ce_west_africa_1066_yoruba_region
+        limit = {
+            NOT = { culture = culture:yoruba }
+        }
+        set_county_culture = culture:yoruba
+    }
+
+    every_county_in_region = { # Baatonu
+        region = ce_west_africa_1066_baatonu_region
+        limit = {
+            NOT = { culture = culture:baatonu }
+        }
+        set_county_culture = culture:baatonu
+    }
+
+    every_county_in_region = { # Zarma
+        region = ce_west_africa_1066_zarma_region
+        limit = {
+            NOT = { culture = culture:zarma }
+        }
+        set_county_culture = culture:zarma
+    }
+
+    every_county_in_region = { # Konkomba
+        region = ce_west_africa_1066_konkomba_region
+        limit = {
+            NOT = { culture = culture:konkomba }
+        }
+        set_county_culture = culture:konkomba
+    }
+
+    every_county_in_region = { # Sorko
+        region = ce_west_africa_1066_sorko_region
+        limit = {
+            NOT = { culture = culture:sorko }
+        }
+        set_county_culture = culture:sorko
+    }
+
+    every_county_in_region = { # Gaw
+        region = ce_west_africa_1066_gaw_region
+        limit = {
+            NOT = { culture = culture:gaw }
+        }
+        set_county_culture = culture:gaw
+    }
+
+    every_county_in_region = { # Kulango
+        region = ce_west_africa_1066_kulango_region
+        limit = {
+            NOT = { culture = culture:kulango }
+        }
+        set_county_culture = culture:kulango
+    }
+
+    every_county_in_region = { # Ewe
+        region = ce_west_africa_1066_ewe_region
+        limit = {
+            NOT = { culture = culture:ewe }
+        }
+        set_county_culture = culture:ewe
+    }
+
+    every_county_in_region = { # Serer
+        region = ce_west_africa_1066_serer_region
+        limit = {
+            NOT = { culture = culture:serer }
+        }
+        set_county_culture = culture:serer
+    }
+
+    every_county_in_region = { # Sao
+        region = ce_west_africa_1066_sao_region
+        limit = {
+            NOT = { culture = culture:sao }
+        }
+        set_county_culture = culture:sao
+    }
+
+    every_county_in_region = { # Zaghawa
+        region = ce_west_africa_1066_zaghawa_region
+        limit = {
+            NOT = { culture = culture:zaghawa }
+        }
+        set_county_culture = culture:zaghawa
+    }
+
+    every_county_in_region = { # Kibsi
+        region = ce_west_africa_1066_kibsi_region
+        limit = {
+            NOT = { culture = culture:kibsi }
+        }
+        set_county_culture = culture:kibsi
+    }
+
+    every_county_in_region = { # Akpoto
+        region = ce_west_africa_1066_akpoto_region
+        limit = {
+            NOT = { culture = culture:akpoto }
+        }
+        set_county_culture = culture:akpoto
+    }
+
+    every_county_in_region = { # Ijaw
+        region = ce_west_africa_1066_ijaw_region
+        limit = {
+            NOT = { culture = culture:ijaw }
+        }
+        set_county_culture = culture:ijaw
+    }
+
+    every_county_in_region = { # Jukun
+        region = ce_west_africa_1066_jukun_region
+        limit = {
+            NOT = { culture = culture:jukun }
+        }
+        set_county_culture = culture:jukun
+    }
+
+    every_county_in_region = { # French
+        region = ce_west_europe_1066_french_region
+        limit = {
+            NOT = { culture = culture:french }
+        }
+        set_county_culture = culture:french
+    }
+
+    every_county_in_region = { # Franconian
+        region = ce_west_slavic_1066_franconian_region
+        limit = {
+            NOT = { culture = culture:franconian }
+        }
+        set_county_culture = culture:franconian
+    }
+
+    every_county_in_region = { # Ranian
+        region = ce_west_slavic_1066_ranian_region
+        limit = {
+            NOT = { culture = culture:ranian }
+        }
+        set_county_culture = culture:ranian
+    }
+
+    every_county_in_region = { # Saxon
+        region = ce_west_slavic_1066_saxon_region
+        limit = {
+            NOT = { culture = culture:saxon }
+        }
+        set_county_culture = culture:saxon
+    }
+
+    every_county_in_region = { # Lutician
+        region = ce_west_slavic_1066_lutician_region
+        limit = {
+            NOT = { culture = culture:lutician }
+        }
+        set_county_culture = culture:lutician
+    }
+
+    every_county_in_region = { # Pommeranian
+        region = ce_west_slavic_1066_pommeranian_region
+        limit = {
+            NOT = { culture = culture:pommeranian }
+        }
+        set_county_culture = culture:pommeranian
+    }
+
+    every_county_in_region = { # Obotrite
+        region = ce_west_slavic_1066_obotrite_region
+        limit = {
+            NOT = { culture = culture:obotrite }
+        }
+        set_county_culture = culture:obotrite
+    }
+
+    every_county_in_region = { # Sorbian
+        region = ce_west_slavic_1066_sorbian_region
+        limit = {
+            NOT = { culture = culture:sorbian }
+        }
+        set_county_culture = culture:sorbian
+    }
+
+    every_county_in_region = { # Polish
+        region = ce_west_slavic_1066_polish_region
+        limit = {
+            NOT = { culture = culture:polish }
+        }
+        set_county_culture = culture:polish
+    }
+
+}

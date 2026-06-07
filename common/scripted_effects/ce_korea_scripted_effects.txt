@@ -1,0 +1,20 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# KOREA CULTURES - FIXES
+#
+##############################################
+
+# ce_korea_1066_setup_effect = {	
+# 	#Goryeo
+# 	culture:goryeo = {
+# 		remove_culture_tradition = tradition_martial_admiration # The term "Martial Admiration" is misleading because Goryeo's military officials were consistently discriminated against throughout the dynasty, which ultimately led to them staging a military coup in the later period.
+# 		add_culture_tradition = tradition_sanseong
+# 	}
+# }

@@ -1,0 +1,1547 @@
+﻿##############################################
+#
+# CULTURE
+#
+##############################################
+	
+
+##############################################
+#
+# ANGLISH - FIXES
+#
+##############################################
+ce_anglish_867_effect = {	
+
+	# Scopes
+	culture:anglo_saxon = { save_scope_as = anglo_saxon }
+
+	# Innovations
+	culture:west_saxon = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+	culture:northumbrian = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+	culture:mercian = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+	culture:kentish = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+	culture:east_anglian = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+	culture:east_saxon = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+	culture:south_saxon = {
+		get_all_innovations_from = scope:anglo_saxon
+	}
+
+	#Vanilla Culture Fixes
+	title:c_west_riding = {
+		set_county_culture = culture:northumbrian
+	}		
+	title:c_east_riding = {
+		set_county_culture = culture:northumbrian
+	}		
+	title:c_lancashire = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_north_riding = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_durham = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_northumberland = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_teviotdale = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_dunbar = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_lothian = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_linlithgowshire = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_cheshire = {
+		set_county_culture = culture:northumbrian
+	}
+	title:c_buckinghamshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_oxfordshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_gloucestershire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_bedford = {
+		set_county_culture = culture:mercian
+	}
+	title:c_hereford = {
+		set_county_culture = culture:mercian
+	}
+	title:c_northamptonshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_huntingdonshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_warwickshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_worcestershire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_hertfordshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_lincolnshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_nottinghamshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_derby = {
+		set_county_culture = culture:mercian
+	}
+	title:c_staffordshire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_leicestershire = {
+		set_county_culture = culture:mercian
+	}
+	title:c_cambridgeshire = {
+		set_county_culture = culture:east_anglian
+	}
+	title:c_suffolk = {
+		set_county_culture = culture:east_anglian
+	}
+	title:c_norfolk = {
+		set_county_culture = culture:east_anglian
+	}
+	title:c_essex = {
+		set_county_culture = culture:east_saxon
+	}
+	title:c_middlesex = {
+		set_county_culture = culture:east_saxon
+	}
+	title:c_dorset = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_somerset = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_wiltshire = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_hampton = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_berkshire = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_isle_of_wight = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_surrey = {
+		set_county_culture = culture:west_saxon
+	}
+	title:c_sussex = {
+		set_county_culture = culture:south_saxon
+	}
+	title:c_kent = {
+		set_county_culture = culture:kentish
+	}
+
+	# #History Character Changes
+	# character:163102 = {
+	# 	set_culture = culture:mercian
+	# }
+
+	character:33355 = {
+		set_culture = culture:west_saxon
+	}		
+	character:33354 = {
+		set_culture = culture:west_saxon
+	}
+	character:33357 = {
+		set_culture = culture:west_saxon
+	}	
+	character:33356 = {
+		set_culture = culture:west_saxon
+	}					
+	character:194041 = {
+		set_culture = culture:west_saxon
+	}
+	character:194094 = {
+		set_culture = culture:old_saxon
+	}
+	character:194095 = {
+		set_culture = culture:old_saxon
+	}
+	character:194096 = {
+		set_culture = culture:west_saxon
+	}
+	character:194097 = {
+		set_culture = culture:west_saxon
+	}
+	character:194098 = {
+		set_culture = culture:west_saxon
+	}
+	character:194099 = {
+		set_culture = culture:west_saxon
+	}
+	character:194100 = {
+		set_culture = culture:west_saxon
+	}
+	character:194101 = {
+		set_culture = culture:west_saxon
+	}
+	character:194102 = {
+		set_culture = culture:west_saxon
+	}
+	character:194103 = {
+		set_culture = culture:west_saxon
+	}			
+
+
+	character:205000 = {
+		set_culture = culture:old_anglian
+	}
+	character:205001 = {
+		set_culture = culture:old_anglian
+	}
+	character:205002 = {
+		set_culture = culture:old_anglian
+	}
+	character:205003 = {
+		set_culture = culture:east_anglian
+	}
+	character:205004 = {
+		set_culture = culture:east_anglian
+	}
+	character:205005 = {
+		set_culture = culture:east_anglian
+	}
+	character:205006 = {
+		set_culture = culture:east_anglian
+	}
+	character:205007 = {
+		set_culture = culture:east_anglian
+	}
+	character:205008 = {
+		set_culture = culture:east_anglian
+	}
+	character:205009 = {
+		set_culture = culture:east_anglian
+	}
+	character:205010 = {
+		set_culture = culture:east_anglian
+	}
+	character:205011 = {
+		set_culture = culture:east_anglian
+	}
+	character:205012 = {
+		set_culture = culture:east_anglian
+	}
+	character:205013 = {
+		set_culture = culture:east_anglian
+	}
+	character:205014 = {
+		set_culture = culture:east_anglian
+	}
+	character:205015 = {
+		set_culture = culture:east_anglian
+	}
+	character:205016 = {
+		set_culture = culture:east_anglian
+	}
+	character:205017 = {
+		set_culture = culture:east_anglian
+	}
+	character:205018 = {
+		set_culture = culture:east_anglian
+	}
+	character:205019 = {
+		set_culture = culture:east_anglian
+	}
+	character:205020 = {
+		set_culture = culture:east_anglian
+	}
+	character:205021 = {
+		set_culture = culture:east_anglian
+	}
+	character:205022 = {
+		set_culture = culture:east_anglian
+	}
+	character:205025 = {
+		set_culture = culture:jute
+	}
+	character:205026 = {
+		set_culture = culture:jute
+	}	
+	character:205027 = {
+		set_culture = culture:jute
+	}
+	character:205028 = {
+		set_culture = culture:kentish
+	}	
+	character:205029 = {
+		set_culture = culture:kentish
+	}
+	character:205030 = {
+		set_culture = culture:kentish
+	}
+	character:205031 = {
+		set_culture = culture:kentish
+	}
+	character:205032 = {
+		set_culture = culture:kentish
+	}
+	character:205033 = {
+		set_culture = culture:kentish
+	}
+	character:205034 = {
+		set_culture = culture:kentish
+	}
+	character:205035 = {
+		set_culture = culture:kentish
+	}
+	character:205036 = {
+		set_culture = culture:kentish
+	}
+	character:205037 = {
+		set_culture = culture:kentish
+	}				
+	character:205038 = {
+		set_culture = culture:kentish
+	}	
+	character:205039 = {
+		set_culture = culture:kentish
+	}
+	character:205040 = {
+		set_culture = culture:kentish
+	}	
+	character:205041 = {
+		set_culture = culture:kentish
+	}	
+	character:205042 = {
+		set_culture = culture:kentish
+	}
+	character:205043 = {
+		set_culture = culture:kentish
+	}	
+	character:205044 = {
+		set_culture = culture:kentish
+	}	
+	character:205045 = {
+		set_culture = culture:kentish
+	}	
+	character:205046 = {
+		set_culture = culture:kentish
+	}	
+	character:205047 = {
+		set_culture = culture:kentish
+	}	
+	character:205048 = {
+		set_culture = culture:kentish
+	}	
+	character:205049 = {
+		set_culture = culture:kentish
+	}	
+	character:205050 = {
+		set_culture = culture:kentish
+	}	
+	character:205051 = {
+		set_culture = culture:old_anglian
+	}
+	character:205052 = {
+		set_culture = culture:east_anglian
+	}
+	character:205053 = {
+		set_culture = culture:east_anglian
+	}
+	character:205054 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205055 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205056 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205057 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205058 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205059 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205060 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205061 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205062 = {
+		set_culture = culture:middle_anglian
+	}
+	character:205063 = {
+		set_culture = culture:mercian
+	}	
+	character:205064 = {
+		set_culture = culture:mercian
+	}	
+	character:205065 = {
+		set_culture = culture:mercian
+	}
+
+	character:205079 = {
+		set_culture = culture:mercian
+	}	
+	character:205080 = {
+		set_culture = culture:mercian
+	}
+	character:205081 = {
+		set_culture = culture:mercian
+	}
+	character:205082 = {
+		set_culture = culture:mercian
+	}
+	character:205083 = {
+		set_culture = culture:mercian
+	}	
+	character:205084 = {
+		set_culture = culture:mercian
+	}
+	character:205085 = {
+		set_culture = culture:west_saxon
+	}
+	character:205086 = {
+		set_culture = culture:west_saxon
+	}			
+	character:205089 = {
+		set_culture = culture:mercian
+	}
+	character:205090 = {
+		set_culture = culture:mercian
+	}
+	character:205091 = {
+		set_culture = culture:mercian
+	}	
+	character:205092 = {
+		set_culture = culture:mercian
+	}
+	character:205093 = {
+		set_culture = culture:mercian
+	}
+	character:205094 = {
+		set_culture = culture:mercian
+	}
+	character:205097 = {
+		set_culture = culture:mercian
+	}
+	character:205098 = {
+		set_culture = culture:mercian
+	}
+	character:205099 = {
+		set_culture = culture:mercian
+	}	
+	character:205100 = {
+		set_culture = culture:mercian
+	}
+	character:205101 = {
+		set_culture = culture:mercian
+	}	
+	character:205102 = {
+		set_culture = culture:mercian
+	}	
+	character:205103 = {
+		set_culture = culture:mercian
+	}	
+	character:205113 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205114 = {
+		set_culture = culture:west_saxon
+	}
+	character:205115 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205116 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205117 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205118 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205119 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205120 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205121 = {
+		set_culture = culture:west_saxon
+	}
+	character:205122 = {
+		set_culture = culture:west_saxon
+	}
+	character:205123 = {
+		set_culture = culture:west_saxon
+	}
+	character:205124 = {
+		set_culture = culture:west_saxon
+	}				
+	character:205125 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205126 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205127 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205128 = {
+		set_culture = culture:west_saxon
+	}			
+	character:205129 = {
+		set_culture = culture:mercian
+	}		
+	character:205130 = {
+		set_culture = culture:mercian
+	}		
+	character:205131 = {
+		set_culture = culture:mercian
+	}		
+	character:205132 = {
+		set_culture = culture:mercian
+	}		
+	character:205133 = {
+		set_culture = culture:mercian
+	}		
+	character:205134 = {
+		set_culture = culture:mercian
+	}				
+	character:205135 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205136 = {
+		set_culture = culture:mercian
+	}		
+	character:205139 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205191 = {
+		set_culture = culture:kentish
+	}
+	character:205130 = {
+		set_culture = culture:west_saxon
+	}
+	character:205135 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205136 = {
+		set_culture = culture:mercian
+	}	
+	character:205139 = {
+		set_culture = culture:west_saxon
+	}
+
+	character:205141 = {
+		set_culture = culture:old_saxon
+	}
+	character:205142 = {
+		set_culture = culture:gewisse
+	}
+	character:205143 = {
+		set_culture = culture:gewisse
+	}
+	character:205144 = {
+		set_culture = culture:gewisse
+	}		
+	character:205166 = {
+		set_culture = culture:gewisse
+	}
+	character:205167 = {
+		set_culture = culture:gewisse
+	}
+	character:205168 = {
+		set_culture = culture:west_saxon
+	}
+	character:205169 = {
+		set_culture = culture:west_saxon
+	}
+	character:205170 = {
+		set_culture = culture:west_saxon
+	}			
+	character:205171 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205172 = {
+		set_culture = culture:west_saxon
+	}				
+	character:205173 = {
+		set_culture = culture:west_saxon
+	}
+	character:205174 = {
+		set_culture = culture:west_saxon
+	}
+	character:205175 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205176 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205177 = {
+		set_culture = culture:west_saxon
+	}				
+	character:205178 = {
+		set_culture = culture:west_saxon
+	}
+	character:205179 = {
+		set_culture = culture:west_saxon
+	}				
+	character:205180 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205181 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205182 = {
+		set_culture = culture:west_saxon
+	}				
+	character:205183 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205184 = {
+		set_culture = culture:west_saxon
+	}
+	character:205185 = {
+		set_culture = culture:west_saxon
+	}				
+	character:205186 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205187 = {
+		set_culture = culture:west_saxon
+	}			
+	character:205188 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205189 = {
+		set_culture = culture:west_saxon
+	}					
+	character:205192 = {
+		set_culture = culture:old_anglian
+	}
+	character:205193 = {
+		set_culture = culture:bernician
+	}
+	character:205197 = {
+		set_culture = culture:bernician
+	}
+	character:205198 = {
+		set_culture = culture:bernician
+	}
+
+	character:205199 = {
+		set_culture = culture:old_anglian
+	}
+	character:205200 = {
+		set_culture = culture:old_anglian
+	}
+	character:205201 = {
+		set_culture = culture:old_anglian
+	}
+
+	character:205202 = {
+		set_culture = culture:deiran
+	}
+	character:205203 = {
+		set_culture = culture:deiran
+	}
+	character:205204 = {
+		set_culture = culture:deiran
+	}
+	character:205205 = {
+		set_culture = culture:deiran
+	}
+	character:205206 = {
+		set_culture = culture:deiran
+	}
+	character:205207 = {
+		set_culture = culture:deiran
+	}
+	character:205208 = {
+		set_culture = culture:deiran
+	}
+	character:205209 = {
+		set_culture = culture:deiran
+	}	
+	character:205210 = {
+		set_culture = culture:deiran
+	}
+	character:205211 = {
+		set_culture = culture:deiran
+	}
+	character:205212 = {
+		set_culture = culture:deiran
+	}
+	character:205213 = {
+		set_culture = culture:deiran
+	}
+	character:205214 = {
+		set_culture = culture:bernician
+	}		
+	character:205215 = {
+		set_culture = culture:deiran
+	}
+
+	character:205232 = {
+		set_culture = culture:deiran
+	}
+	character:205233 = {
+		set_culture = culture:deiran
+	}
+	character:205234 = {
+		set_culture = culture:deiran
+	}
+
+	character:205235 = {
+		set_culture = culture:northumbrian
+	}
+	character:205236 = {
+		set_culture = culture:northumbrian
+	}
+	character:205237 = {
+		set_culture = culture:northumbrian
+	}
+	character:205238 = {
+		set_culture = culture:northumbrian
+	}
+	character:205239 = {
+		set_culture = culture:northumbrian
+	}
+
+	character:205240 = {
+		set_culture = culture:northumbrian
+	}
+	character:205241 = {
+		set_culture = culture:northumbrian
+	}
+	character:205242 = {
+		set_culture = culture:northumbrian
+	}
+	character:205243 = {
+		set_culture = culture:northumbrian
+	}
+	character:205244 = {
+		set_culture = culture:northumbrian
+	}			
+	character:205252 = {
+		set_culture = culture:northumbrian
+	}
+	character:205253 = {
+		set_culture = culture:northumbrian
+	}
+	character:205245 = {
+		set_culture = culture:northumbrian
+	}
+	character:205246 = {
+		set_culture = culture:northumbrian
+	}
+	character:205249 = {
+		set_culture = culture:northumbrian
+	}
+	character:205250 = {
+		set_culture = culture:northumbrian
+	}
+	character:205256 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205257 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205258 = {
+		set_culture = culture:west_saxon
+	}
+	character:205259 = {
+		set_culture = culture:west_saxon
+	}
+	character:205260 = {
+		set_culture = culture:west_saxon
+	}		
+	character:205261 = {
+		set_culture = culture:west_saxon
+	}
+	character:205262 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205263 = {
+		set_culture = culture:west_saxon
+	}
+	character:205264 = {
+		set_culture = culture:west_saxon
+	}
+	character:205265 = {
+		set_culture = culture:west_saxon
+	}
+	character:205266 = {
+		set_culture = culture:west_saxon
+	}	
+	character:205268 = {
+		set_culture = culture:south_saxon
+	}
+
+	every_living_character = {
+		limit = {
+			culture = culture:anglo_saxon
+			is_lowborn = yes
+			is_landed = no
+			OR = {
+				NOT = {
+					exists = liege
+				}
+				AND = {
+					exists = liege
+					liege = {
+						OR = {
+							has_government = mercenary_government
+							culture = {
+								NOT = {
+									has_cultural_pillar = heritage_west_germanic
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		random_list = {
+			1 = {
+				set_culture = culture:west_saxon
+			}
+			1 = {
+				set_culture = culture:mercian
+			}
+			1 = {
+				set_culture = culture:northumbrian
+			}
+			1 = {
+				set_culture = culture:east_anglian
+			}
+			1 = {
+				set_culture = culture:kentish
+			}
+		}	
+	}
+
+	# # Culture Name Changes
+	# culture:anglo_saxon = {
+	# 	set_culture_name = {
+    #         noun = "west_saxon"
+    #         collective_noun = "west_saxon_collective_noun"
+    #         prefix = "west_saxon_prefix"
+	# 	}
+	# }
+
+	# Character and Family Culture Change Effect 
+	if = {
+		limit = {
+			title:c_warwickshire.holder = {
+				highest_held_title_tier = tier_duchy
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_warwickshire.holder = {
+			make_mercian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_lincolnshire.holder = {
+				highest_held_title_tier = tier_county
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_lincolnshire.holder = {
+			make_mercian_culture_effect = yes
+		}
+	}		
+	if = {
+		limit = {
+			title:c_norfolk.holder = {
+				highest_held_title_tier = tier_duchy
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_norfolk.holder = {
+			make_east_anglian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_suffolk.holder = {
+				highest_held_title_tier = tier_duchy
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_suffolk.holder = {
+			make_east_anglian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_northumberland.holder = {
+				highest_held_title_tier = tier_duchy
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_northumberland.holder = {
+			make_northumbrian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_cumberland.holder = {
+				highest_held_title_tier = tier_county
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_cumberland.holder = {
+			make_northumbrian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_westmorland.holder = {
+				highest_held_title_tier = tier_county
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_westmorland.holder = {
+			make_northumbrian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_durham.holder = {
+				highest_held_title_tier = tier_county
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_durham.holder = {
+			make_northumbrian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_lancashire.holder = {
+				highest_held_title_tier = tier_county
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_lancashire.holder = {
+			make_northumbrian_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_hampton.holder = {
+				highest_held_title_tier = tier_duchy
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_hampton.holder = {
+			make_west_saxon_culture_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:c_dorset.holder = {
+				highest_held_title_tier = tier_county
+				culture = { has_cultural_pillar = heritage_west_germanic }
+			}
+		}
+		title:c_dorset.holder = {
+			make_west_saxon_culture_effect = yes
+		}
+	}
+	
+	# Targeted Character Changes
+	character:306019 = {
+		set_culture = culture:mercian
+	}
+	character:306020 = {
+		set_culture = culture:mercian
+	}
+	character:306021 = {
+		set_culture = culture:mercian
+	}
+
+}
+
+ce_anglish_1066_effect = {
+	#Tradition Addition
+	culture:anglo_saxon = {
+		add_culture_tradition = tradition_poetry #Old English epic poetry and prose
+		add_culture_tradition = tradition_monastic_communities # Monasticism was a major part of Anglo-Saxon society
+		remove_variable = tradition_cooldown
+	}	
+}
+
+make_mercian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:mercian
+	if = {
+		limit = {
+			knows_language = language_anglic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:mercian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_landed = no
+			}
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = {
+				is_landed = no
+			}
+			set_culture = culture:mercian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = {
+					is_ai = yes
+				}
+				any_courtier = {
+					is_ai = yes
+				}			
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:mercian
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:mercian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:mercian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier_or_guest = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:mercian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:mercian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:mercian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+make_west_saxon_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:west_saxon
+	if = {
+		limit = {
+			knows_language = language_anglic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:west_saxon
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_landed = no
+			}
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = {
+				is_landed = no
+			}
+			set_culture = culture:west_saxon
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = {
+					is_ai = yes
+				}
+				any_courtier = {
+					is_ai = yes
+				}			
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:west_saxon
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:west_saxon
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:west_saxon
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier_or_guest = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:west_saxon
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:west_saxon
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:west_saxon
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+make_northumbrian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:northumbrian
+	if = {
+		limit = {
+			knows_language = language_anglic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:northumbrian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_landed = no
+			}
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = {
+				is_landed = no
+			}
+			set_culture = culture:northumbrian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = {
+					is_ai = yes
+				}
+				any_courtier = {
+					is_ai = yes
+				}			
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:northumbrian
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:northumbrian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:northumbrian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier_or_guest = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:northumbrian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:northumbrian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:northumbrian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+make_east_anglian_culture_effect = {
+	#Convert your, and your whole family's, culture
+	set_culture = culture:east_anglian
+	if = {
+		limit = {
+			knows_language = language_anglic
+		}
+	}
+	if = {
+		limit = {
+			is_married = yes
+			any_spouse = { is_landed = no }
+		}
+		every_spouse = {
+			set_culture = culture:east_anglian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			any_close_family_member = {
+				is_landed = no
+			}
+		}
+		every_close_family_member = {
+			custom = all_family_members
+			limit = {
+				is_landed = no
+			}
+			set_culture = culture:east_anglian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+		}
+	}
+
+	#Convert appropriate vassals, and their family
+	if = {
+		limit = {
+			OR = {
+				any_vassal = {
+					is_ai = yes
+				}
+				any_courtier = {
+					is_ai = yes
+				}			
+			}
+		}
+		every_vassal = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:east_anglian
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:east_anglian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:east_anglian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+		every_courtier_or_guest = {
+			limit = {
+				is_ai = yes
+			}
+			set_culture = culture:east_anglian
+			if = {
+				limit = {
+					knows_language = language_anglic
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = { any_spouse = { is_landed = no } }
+					every_spouse = {
+						set_culture = culture:east_anglian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						any_close_family_member = {
+							is_landed = no
+						}
+					}
+					every_close_family_member = {
+						limit = {
+							is_landed = no
+						}
+						set_culture = culture:east_anglian
+						if = {
+							limit = {
+								knows_language = language_anglic
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

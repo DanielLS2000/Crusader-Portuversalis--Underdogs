@@ -1,0 +1,51 @@
+﻿on_game_start = {
+	on_actions = {
+		hafsid_special_troops_onaction
+		norman_special_troops_onaction
+	}
+}
+
+hafsid_special_troops_onaction = {
+    trigger = {
+        game_start_date = 867.1.1
+    }
+	effect = {
+		### 867 - HAFSID SPECIAL TROOPS ###
+		character:159525 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+				}
+				trigger_event = troop_spawn.0100
+			}
+		}
+	}
+}
+
+norman_special_troops_onaction = {
+    trigger = {
+        game_start_date = 1066.9.15
+    }
+	effect = {
+		### 867 - HAUTEVILLE SPECIAL TROOPS ###
+		character:1128 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+				}
+				trigger_event = troop_spawn.0200
+			}
+		}
+		character:1132 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_landed = yes
+				}
+				trigger_event = troop_spawn.0250
+			}
+		}
+	}
+}

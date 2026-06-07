@@ -1,0 +1,60 @@
+﻿##### WEST SLAVIC DECISIONS #####
+
+##### GENERAL DECISIONS #####
+
+embrace_upper_saxon_identity = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+    title = embrace_upper_saxon_identity_txt
+    decision_group_type = major
+    desc = embrace_upper_saxon_identity_desc
+    confirm_text = embrace_upper_saxon_identity_confirm
+	ai_check_interval = 120
+	
+    is_shown = {
+        is_ruler = yes
+		is_landed = yes
+		highest_held_title_tier > tier_duchy
+		capital_province = {
+			geographical_region = ce_custom_upper_saxonia
+		}
+		culture = culture:meissener
+    }
+    is_valid = {
+		prestige_level >= 3
+    }
+
+	is_valid_showing_failures_only = {
+		is_capable_adult = yes
+		is_imprisoned = no
+		is_at_war = no
+	}
+
+    effect = {
+		custom_tooltip = embrace_upper_saxon_identity.preview.tta
+		custom_tooltip = embrace_upper_saxon_identity.preview.ttb
+        culture:meissener = {
+			set_culture_name = {
+				noun = "upper_saxon_noun"
+				collective_noun = "upper_saxon_collective_noun"
+				prefix = "upper_saxon_prefix"
+			}
+		}
+		culture:saxon = {
+			set_culture_name = {
+				noun = "low_saxon_noun"
+				collective_noun = "low_saxon_collective_noun"
+				prefix = "low_saxon_prefix"
+			}
+		}
+    }
+
+	ai_potential = {
+		always = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

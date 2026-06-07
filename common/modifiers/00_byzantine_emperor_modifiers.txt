@@ -1,0 +1,9 @@
+﻿# Modifiers applied so Emperor isn't affected by title creation penalty.
+
+# ce_byzantine_emperor_modifier = {
+# 	icon = prestige_positive
+# 	religious_head_opinion = 10
+# 	title_creation_cost_mult = -5
+	
+# }
+

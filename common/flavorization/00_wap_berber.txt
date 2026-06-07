@@ -1,0 +1,168 @@
+﻿## Berber_culture_group ##
+###############################################
+##
+
+# barony_feudal_berber_group = {
+# 	type = title
+# 	tier = barony
+# 	priority = 8
+# 	governments = { feudal_government clan_government tribal_government }
+# 	heritages = { heritage_berber }
+# }
+
+# duke_feudal_male_berber_group_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 124
+# 	heritages = { heritage_berber }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# 	only_independent = yes
+# }
+
+# duke_feudal_female_berber_group_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 124
+# 	heritages = { heritage_berber }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# 	only_independent = yes
+# }
+
+# duchy_berber_group_independent = {
+# 	type = title
+# 	tier = duchy
+# 	priority = 124
+# 	heritages = { heritage_berber }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# 	only_independent = yes
+# }
+# baron_republic_male_berber_group = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { republic_government }
+# 	heritages = { heritage_berber }
+# }
+
+# baron_republic_female_berber_group = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = barony
+# 	priority = 103
+# 	governments = { republic_government }
+# 	heritages = { heritage_berber }
+# }
+
+# barony_city_berber_group = {
+# 	type = title
+# 	tier = barony
+# 	priority = 153
+# 	governments = { republic_government }
+# 	heritages = { heritage_berber }
+# }
+
+# title_prince_male_berber_group = {
+# 	type = character
+# 	gender = male
+# 	special = ruler_child
+# 	tier = kingdom
+# 	priority = 130
+# 	heritages = { heritage_berber }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+
+# queen_mother_berber_group = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = kingdom
+# 	priority = 130
+# 	heritages = { heritage_berber }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+
+# empress_mother_berber_group = {
+# 	type = character
+# 	gender = female
+# 	special = queen_mother
+# 	tier = empire
+# 	priority = 150
+# 	heritages = { heritage_berber }
+# 	governments = { feudal_government clan_government tribal_government }
+# 	top_liege = no
+# }
+
+# ####Tuareg
+
+# duke_feudal_male_tuareg = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_tuareg }
+# 	top_liege = no
+# }
+# duke_feudal_male_tuareg_independent = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_tuareg }
+# }
+# duke_feudal_female_tuareg = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_tuareg }
+# 	top_liege = no
+# }
+# duke_feudal_female_tuareg_independent = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = duchy
+# 	priority = 123
+# 	only_independent = yes
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_tuareg }
+# }
+# king_feudal_male_tuareg = {
+# 	type = character
+# 	gender = male
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_tuareg }
+# 	top_liege = no
+# }
+# king_feudal_female_tuareg = {
+# 	type = character
+# 	gender = female
+# 	special = holder
+# 	tier = kingdom
+# 	priority = 143
+# 	governments = { feudal_government clan_government tribal_government }
+# 	name_lists = { name_list_tuareg }
+# 	top_liege = no
+# }
