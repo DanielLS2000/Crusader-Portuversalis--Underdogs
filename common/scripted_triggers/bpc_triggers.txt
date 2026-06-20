@@ -1,0 +1,408 @@
+﻿bpc_enable_population_control = {
+	exists = global_var:enable_population_control
+	any_living_character = {
+		count >= global_var:global_population_target
+	}
+}
+dynasty_protection_target = {
+	is_visibly_fertile = yes
+	trigger_if = {
+		limit = {
+			is_married = yes
+		}
+		trigger_if = {
+			limit = {
+				is_female = yes
+			}
+			matrilinear_marriage = yes
+		}
+		trigger_else = {
+			matrilinear_marriage = no
+		}
+	}
+	fertility > 0
+	health >= define:NOldAge|DIE_HEALTH_TRESHOLD
+	is_concubine = no
+}
+historical_character_trigger = {
+	OR = {
+		has_trait = historical_character
+		has_character_flag = special_laamp_char
+		has_character_flag = immune_to_disease
+		has_variable = historical_character
+		trigger_if = {
+			limit = {
+				exists = global_var:hmi_immersion_pack_loaded
+			}
+			hm_historical_character_trigger = yes
+		}
+		trigger_if = {
+			limit = {
+				exists = global_var:historical_figure_mod_version
+			}
+			OR = {
+				has_trait_with_flag = historical_figure
+				has_trait_with_flag = historical_figure_famous
+			}
+		}
+	}
+}
+
+# sort in optimized order
+bpc_death_trigger = {
+	is_councillor = no
+
+	# it's rare.. but common in some special mods
+	trigger_if = {
+		limit = {
+			is_immortal = yes
+		}
+		hunjian_fake_immortal = yes
+	}
+
+	# there are many anime characters if any anime mod loaded
+	trigger_if = {
+		limit = {
+			exists = global_var:waifu_protection
+		}
+		waifu_portrait_trigger = no
+	}
+	trigger_if = {
+		limit = {
+			is_ruler = yes
+		}
+		OR = {
+			trigger_if = {
+				limit = {
+					is_landless_adventurer = yes
+				}
+				NOT = { exists = global_var:adventurer_protection }
+			}
+			trigger_if = {
+				limit = {
+					primary_title = {
+						is_noble_family_title = yes
+					}
+				}
+				NOT = { exists = global_var:noble_family_protection }
+			}
+			trigger_if = {
+				limit = {
+					primary_title = {
+						is_nomad_title = yes
+					}
+				}
+				NOT = { exists = global_var:nomad_protection }
+			}
+			always = no
+		}
+	}
+	trigger_else = {
+		trigger_if = {
+			limit = {
+				global_var:ruler_protection_tier != 0
+			}
+			NOR = {
+				any_close_family_member = {
+					highest_held_title_tier >= global_var:ruler_protection_tier
+				}
+				any_consort = {
+					highest_held_title_tier >= global_var:ruler_protection_tier
+				}
+				betrothed ?= {
+					highest_held_title_tier >= global_var:ruler_protection_tier
+				}
+				any_claim = {
+					tier >= global_var:ruler_protection_tier
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			global_var:heir_protection_count != 0
+		}
+		NOT = {
+			any_heir_title = {
+				tier >= global_var:ruler_protection_tier
+				prev = {
+					place_in_line_of_succession = {
+						target = prev
+						value <= global_var:heir_protection_count
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			exists = dynasty
+			dynasty.dynasty_protection_value > 0
+		}
+		NAND = {
+			dynasty_protection_target = yes
+			dynasty = {
+				save_temporary_scope_as = dynasty_temp
+				any_dynasty_member = {
+					dynasty_protection_target = yes
+					count <= scope:dynasty_temp.dynasty_protection_value
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			any_player = {
+				count > 0
+			}
+		}
+		trigger_if = {
+			limit = {
+				global_var:player_family_protection_level > 0
+			}
+			NOR = {
+				any_close_family_member = {
+					is_ai = no
+				}
+				any_consort = {
+					is_ai = no
+				}
+				betrothed ?= {
+					is_ai = no
+				}
+			}
+			trigger_if = {
+				limit = {
+					global_var:player_family_protection_level = 2
+				}
+				NOT = {
+					any_extended_family_member = {
+						is_ai = no
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				global_var:player_dynasty_protection_level > 0
+				exists = dynasty
+			}
+			trigger_if = {
+				limit = {
+					global_var:player_dynasty_protection_level >= 3
+				}
+				trigger_if = {
+					limit = {
+						any_player = {
+							dynasty ?= prev.dynasty
+						}
+					}
+					trigger_if = {
+						limit = {
+							global_var:player_dynasty_protection_level = 3
+						}
+						dynasty = {
+							any_dynasty_member = {
+								count > global_var:player_dynasty_population_target
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = {
+						any_player = {
+							house ?= prev.house
+						}
+					}
+					trigger_if = {
+						limit = {
+							global_var:player_dynasty_protection_level = 1
+						}
+						house = {
+							any_house_member = {
+								count > global_var:player_dynasty_population_target
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				global_var:player_relation_protection_level > 0
+			}
+			any_player = {
+				count = all
+				NOR = {
+					has_any_scripted_relation = ROOT
+					any_scheme = {
+						any_scheme_agent_character = {
+							this = ROOT
+						}
+					}
+					is_scheming_against = { target = ROOT }
+					ROOT = { is_scheming_against = { target = prev } }
+					any_pinned_character = { this = ROOT }
+				}
+				trigger_if = {
+					limit = {
+						global_var:player_relation_protection_level = 2
+					}
+					any_close_family_member = {
+						count = all
+						NOR = {
+							has_any_scripted_relation = ROOT
+							is_scheming_against = { target = ROOT }
+							ROOT = { is_scheming_against = { target = prev } }
+							any_consort = { this = ROOT }
+							betrothed ?= ROOT
+						}
+					}
+					any_consort = {
+						count = all
+						NOR = {
+							has_any_scripted_relation = ROOT
+							is_scheming_against = { target = ROOT }
+							ROOT = { is_scheming_against = { target = prev } }
+						}
+					}
+					NOT = {
+						betrothed ?= {
+							OR = {
+								has_any_scripted_relation = ROOT
+								is_scheming_against = { target = ROOT }
+								ROOT = { is_scheming_against = { target = prev } }
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				global_var:player_realm_protection_level > 0
+			}
+			NOR = {
+				host ?= { is_ai = no }
+				home_court ?= { is_ai = no }
+				imprisoner ?= { is_ai = no }
+			}
+			trigger_if = {
+				limit = {
+					global_var:player_realm_protection_level > 1
+				}
+				trigger_if = {
+					limit = {
+						global_var:player_realm_protection_level = 3
+					}
+					any_player = {
+						count = all
+						top_liege != prev.top_liege
+					}
+				}
+				trigger_else = {
+					any_liege_or_above = {
+						count = all
+						is_ai = yes
+					}
+				}
+			}
+			trigger_else = {
+				NOT = { liege_or_court_owner ?= { is_ai = no } }
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			global_var:positive_genetic_protection_level > 0
+		}
+		NOR = {
+			# this is not "genetic"
+			has_trait = pure_blooded
+			trigger_if = {
+				limit = {
+					global_var:positive_genetic_protection_level = 2
+				}
+				OR = {
+					has_trait = beauty_good_3
+					has_trait = intellect_good_3
+					has_trait = physique_good_3
+					has_trait = fecund
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					global_var:positive_genetic_protection_level = 3
+				}
+				num_of_good_genetic_traits > 0
+			}
+			trigger_else = {
+				always = no
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			exists = global_var:historical_character_protection
+		}
+		historical_character_trigger = no
+	}
+	trigger_if = {
+		limit = {
+			global_var:inspiration_protection > 0
+		}
+		NOR = {
+			exists = inspiration
+			AND = {
+				global_var:inspiration_protection = 2
+				has_completed_inspiration = yes
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			exists = global_var:court_position_protection
+		}
+		has_any_court_position = no
+	}
+	trigger_if = {
+		limit = {
+			global_var:activity_protection > 0
+		}
+		NOT = { exists = involved_activity }
+		trigger_if = {
+			limit = {
+				global_var:activity_protection = 2
+			}
+			NOT = { exists = current_travel_plan }
+		}
+	}
+
+	trigger_if = {
+		limit = {
+			exists = global_var:GH_magic_protection
+		}
+		gh_know_magic_or_spell = no
+	}
+	# dragon related characters is rare, so check least
+	trigger_if = {
+		limit = {
+			exists = global_var:AGOT_dragon_protection
+		}
+		NOR = {
+			has_trait = dragon
+			has_trait = dragonrider
+			has_trait = dragonless_dragonrider
+			has_trait = dragonwidowed
+			has_trait = dragonslayer
+		}
+	}
+}

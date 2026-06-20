@@ -1,0 +1,10 @@
+﻿bpc_reduced_fertility_modifier = {
+	icon = treatment_negative
+	fertility = -0.5
+}
+
+bpc_block_stress_change_modifier = {
+	icon = stress_positive
+	stress_gain_mult = -100
+	stress_loss_mult = -100
+}
